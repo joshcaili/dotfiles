@@ -1,0 +1,51 @@
+# pack-refs with: peeled fully-peeled sorted 
+eecac19e9f00e70e16749c7e8e093607f0e941be refs/remotes/origin/feat/avoid-outline
+89a97e8873582f1edfff47272264b061ae6d0d9c refs/remotes/origin/feat/buffer-local-math
+9fc166abf93a5c277650a2a2744887805840a062 refs/remotes/origin/feat/electric-markup
+4f0e6f67f0f97ddc35477a5f67dc174d36254789 refs/remotes/origin/feat/expand-region
+91e75313dc87af058cd1e801b43fed73c79c92c1 refs/remotes/origin/feat/fetch-page-title
+bb99617e0a2bf97b98ac9984f63c7b9158288e75 refs/remotes/origin/feat/fix-list-movement
+6f222deb11133a5757717267d6906c06b25475ec refs/remotes/origin/feat/formatted-yank
+49f55c1b0a1dace4995f173abad6b65ab9d50440 refs/remotes/origin/feat/list-editing
+df2b4df9b87b38f12bcd87dfe9fe70034518f03a refs/remotes/origin/feat/mathjax
+b98ba49c678dd4b03643748e8e93440d3bf215a6 refs/remotes/origin/feat/subtree-as-defun
+427fa1c8ef229d3b37287f89d16ac0e4aed6a2f7 refs/remotes/origin/feat/subtree-movement
+a4f633fc38d37bc8d04f90d0bacf931c1bbe91bb refs/remotes/origin/feat/unify-heading-cycling
+4a58dde7d54e264f51a60e38d567448b6750941e refs/remotes/origin/issue-683
+b19446928034420d64a591f5a3f0fb1bc9d938b6 refs/remotes/origin/issue-885
+f441e8bc9951e73b12c61e9198658488dd8e86e1 refs/remotes/origin/master
+e9bb47d8d87ae8205ed935a3b485e12c12e43aa9 refs/remotes/origin/stable
+1ffcc68ea09299fd0e8e77b5926baaad962e047c refs/tags/v1.1
+^7ab1aa27ce319fcd619e21ff76d9426a65b39e90
+7ecbcdf7aee8d613e0a1027af5bec0f7de7f9506 refs/tags/v1.2
+^93c5f17330c689f54e910b538096a5a0618d8182
+bc7abf1c358c408e2010728c5f617a5125ead1ad refs/tags/v1.3
+^86a5ecf8b26b1bea1dd6ea298e638043bfe77ac6
+f9924e2fe446b740cd740d2295ad5eb5878f9a14 refs/tags/v1.4
+^7c1bf831dc80070325c8ee7b4c7ef19b98c11d06
+be68689228ea74d16ead0b4e321103365b7aa581 refs/tags/v1.5
+^93ff78a112f5c0a03504e7e79cb5317b8faf8513
+77a249e4ce9fd745573f8e5e948fbe0d144cda1a refs/tags/v1.6
+^f63861f97b4cf08089b3eeb854384576abd9b68b
+1d5a3f7a0220b231ac8103c43bb5b57f0d9f63a1 refs/tags/v1.7
+^46115314945ca3c93959ef53eaa90788e4726e75
+0bfe821ed2786dc63a31ee063ce801257e735c46 refs/tags/v1.8
+^e3882ebbc416ebb3dd83006aec153b0df6ed56e4
+07a524898ba609831d99032a824bba5e41ec08d7 refs/tags/v1.8.1
+^859d8fa12813e4b69433dcf1c1852a84ca287ebb
+cd7e47e90f38c7aef10517b0ef7bdf5228870cfc refs/tags/v1.9
+^f81b9858cc59858fc92ba34e6e2a47a54b4d24fd
+f61c2a89fac11b6f244957301840397a8b503131 refs/tags/v2.0
+^a3f710de163ec729090ecc13d03e400793fb9e95
+0509e71d45406d54d7acc1bdaf65bcf9c14c2c74 refs/tags/v2.1
+^c6eb56eff31f7961c9a00a5d18eaf939c2c40b7d
+516955bc8d5e5ee1d37ad92f5cbad7f3b11c8471 refs/tags/v2.2
+^e9bb47d8d87ae8205ed935a3b485e12c12e43aa9
+397f895bfc7f12b0a4bed77c61c8ee27f1c9cf93 refs/tags/v2.3
+^cde5c5d2bcce470c494b76e23cfe1364b6291c20
+b1d4bc9c4a54719f67bd409d430a9fcda5c829d2 refs/tags/v2.4
+^7b854c8e70b6d6edee12aec4194f4eb239586804
+eecf2f20b097f9e6a0eaf938af967122fbec35dd refs/tags/v2.5
+193b61605f44c85d261b8bd82e0a213fd8f1ff32 refs/tags/v2.6
+1c7aecba67cc478ca3f6bd7899dc06956e4762f4 refs/tags/v2.7
+f5d520b3ee7722dd2231ab586ba51d8eb166e49b refs/tags/v2.8

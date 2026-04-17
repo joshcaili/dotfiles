@@ -1,0 +1,15 @@
+[core]
+	repositoryformatversion = 1
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
+[remote "origin"]
+	url = https://github.com/emacsmirror/gnu_elpa
+	fetch = +refs/heads/externals/rainbow-mode:refs/remotes/origin/externals/rainbow-mode
+	promisor = true
+	partialclonefilter = tree:0
+[branch "externals/rainbow-mode"]
+	remote = origin
+	merge = refs/heads/externals/rainbow-mode

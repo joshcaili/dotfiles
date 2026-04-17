@@ -1,0 +1,27 @@
+function range = makeRange (lineStart, charStart, lineEnd, charEnd)
+    % Creates a struct representing a range from the given start position
+    % to the given end position.
+    % If the given positions are arrays, the result will be an array of
+    % structs.
+
+    % Copyright 2025 The MathWorks, Inc.
+
+    % Use num2cell to force 'struct' to create an array of structs,
+    % instead of a single struct containing arrays
+
+    % startPos = struct('line', num2cell(lineStart), 'character', num2cell(charStart));
+    % endPos = struct('line', num2cell(lineEnd), 'character', num2cell(charEnd));
+
+    % startPos = struct('line', lineStart, 'character', charStart);
+    % endPos = struct('line', lineEnd, 'character', charEnd);
+    % 
+    % range = struct('start', startPos, 'end', endPos);
+
+    startPos.line = lineStart;
+    startPos.character = charStart;
+
+    endPos.line = lineEnd;
+    endPos.character = c
+
+    range = [lineStart, charStart, lineEnd, charEnd];
+end

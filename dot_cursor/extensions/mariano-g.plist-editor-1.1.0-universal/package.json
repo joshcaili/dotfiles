@@ -1,0 +1,117 @@
+{
+	"name": "plist-editor",
+	"displayName": "Plist Editor",
+	"description": "Visual editor for Apple/NextStep Property List files (.plist, .entitlements) with Spreadsheet-like interface",
+	"version": "1.1.0",
+	"publisher": "mariano-g",
+	"icon": "images/plist_icon_128x128.png",
+	"engines": {
+		"vscode": "^1.46.0"
+	},
+	"categories": [
+		"Formatters",
+		"Other"
+	],
+	"keywords": [
+		"plist",
+		"entitlements",
+		"property list",
+		"apple",
+		"macos",
+		"ios",
+		"xcode",
+		"xml",
+		"editor",
+		"table",
+		"spreadsheet"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/lemoncello/VSCodePlistPlugin.git"
+	},
+	"bugs": {
+		"url": "https://github.com/lemoncello/VSCodePlistPlugin/issues"
+	},
+	"homepage": "https://github.com/lemoncello/VSCodePlistPlugin#readme",
+	"activationEvents": [],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"customEditors": [
+			{
+				"viewType": "plistEditor.editor",
+				"displayName": "Plist Editor",
+				"selector": [
+					{
+						"filenamePattern": "*.plist"
+					},
+					{
+						"filenamePattern": "*.entitlements"
+					}
+				],
+				"priority": "default"
+			}
+		],
+		"commands": [
+			{
+				"command": "plistEditor.refresh",
+				"title": "Refresh",
+				"icon": "$(refresh)"
+			}
+		],
+		"menus": {
+			"editor/title": [
+				{
+					"command": "plistEditor.refresh",
+					"when": "activeCustomEditorId == plistEditor.editor",
+					"group": "navigation"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run package",
+		"compile": "npm run check-types && node esbuild.js",
+		"watch": "npm-run-all -p watch:*",
+		"watch:esbuild": "node esbuild.js --watch",
+		"watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+		"package": "npm run check-types && node esbuild.js --production",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile",
+		"check-types": "tsc --noEmit",
+		"lint": "eslint src",
+		"lint:fix": "eslint src --fix",
+		"test": "vscode-test",
+		"clean": "rm -rf node_modules package-lock.json out dist .vscode-test && npm cache clean --force",
+		"clean:cache": "npm cache clean --force",
+		"clean:builds": "rm -rf out dist",
+		"clean:deps": "rm -rf node_modules package-lock.json",
+		"clean:all": "npm run clean && find . -name '*.log' -delete && find . -name '.DS_Store' -delete",
+		"setup": "npm run clean:all && npm install && npm run compile",
+		"setup:fresh": "./setup.sh",
+		"check-env": "./check-env.sh",
+		"reinstall": "npm run clean:deps && npm install"
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "22.x",
+		"@types/vscode": "^1.46.0",
+		"@types/xmldom": "^0.1.34",
+		"@typescript-eslint/eslint-plugin": "^8.42.0",
+		"@typescript-eslint/parser": "^8.42.0",
+		"@vscode/test-cli": "^0.0.11",
+		"@vscode/test-electron": "^2.5.2",
+		"esbuild": "^0.25.9",
+		"eslint": "^9.34.0",
+		"npm-run-all": "^4.1.5",
+		"typescript": "^5.9.2"
+	},
+	"dependencies": {
+		"xmldom": "^0.6.0"
+	},
+	"__metadata": {
+		"installedTimestamp": 1773537801712,
+		"targetPlatform": "universal",
+		"size": 167328
+	}
+}

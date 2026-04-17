@@ -1,0 +1,20 @@
+---
+pid: 59557
+cwd: "/Users/jesh/Downloads/skool/382lab3"
+command: "g++ -std=c++17 -O2 \"/Users/jesh/Downloads/skool/382lab3/382-p3.cpp\" -o \"/Users/jesh/Downloads/skool/382lab3/382-p3\" && \"/Users/jesh/Downloads/skool/382lab3/382-p3\" | head -n 10"
+started_at: 2026-03-17T01:42:34.275Z
+running_for_ms: 260068   
+---
+Input size   Calculated Average        Real Average
+       100                     2575.00               2629.29
+       500                    62875.00              63114.57
+      1000                   250750.00             251233.83
+      2500                  1564375.00            1566617.70
+      3000                  2252250.00            2267839.43
+      3500                  3065125.00            3082819.41
+
+---
+exit_code: 0
+elapsed_ms: 260438
+ended_at: 2026-03-17T01:46:54.713Z
+---

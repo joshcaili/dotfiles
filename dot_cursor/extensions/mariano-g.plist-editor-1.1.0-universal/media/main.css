@@ -1,0 +1,942 @@
+/* VS Code Plist Editor Styles */
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    font-weight: var(--vscode-font-weight);
+    color: var(--vscode-foreground);
+    background-color: var(--vscode-editor-background);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--vscode-foreground);
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.save-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.save-status-pill.clean {
+    background-color: var(--vscode-inputValidation-infoBackground, rgba(46, 204, 113, 0.15));
+    color: var(--vscode-inputValidation-infoForeground, #6FCF97);
+}
+
+.save-status-pill.clean .status-dot {
+    background-color: var(--vscode-charts-green, #4EC9B0);
+    box-shadow: 0 0 6px rgba(78, 201, 176, 0.6);
+}
+
+.save-status-pill.dirty {
+    background-color: var(--vscode-inputValidation-warningBackground, rgba(255, 204, 0, 0.15));
+    color: var(--vscode-inputValidation-warningForeground, #D19A66);
+}
+
+.save-status-pill.dirty .status-dot {
+    background-color: var(--vscode-charts-orange, #F28B25);
+    box-shadow: 0 0 6px rgba(242, 139, 37, 0.6);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+}
+
+.save-status-pill .status-text {
+    white-space: nowrap;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+}
+
+.toggle-source-btn {
+    position: relative;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.toggle-source-btn.toggle-source-active {
+    background-color: var(--vscode-button-secondaryBackground, rgba(255, 255, 255, 0.08));
+    border-color: var(--vscode-focusBorder, rgba(255, 255, 255, 0.2));
+    color: var(--vscode-button-foreground);
+    box-shadow: 0 0 0 1px var(--vscode-focusBorder, rgba(0, 0, 0, 0.2));
+}
+
+.toggle-source-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: 1px solid var(--vscode-button-border);
+    border-radius: 2px;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    font-size: var(--vscode-font-size);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.btn:focus {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: 2px;
+}
+
+.btn.btn-primary {
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+.btn.btn-secondary {
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+/* Main content area */
+.content {
+    position: relative;
+    height: calc(100vh - 120px);
+    overflow: hidden;
+}
+
+/* Spreadsheet view styles (new fluid editing) */
+.spreadsheet-view {
+    height: 100%;
+    width: 100%;
+    background-color: var(--vscode-editor-background);
+}
+
+/* Smooth transitions and scroll handling for spreadsheet view */
+.spreadsheet-view {
+    height: 100%;
+    width: 100%;
+    background-color: var(--vscode-editor-background);
+    overflow: auto;
+    transition: opacity 0.2s ease-in-out;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.spreadsheet-view::-webkit-scrollbar {
+    display: none;
+}
+
+.btn:active {
+    background-color: var(--vscode-button-secondaryBackground);
+}
+
+.context-menu {
+    position: fixed;
+    background-color: var(--vscode-menu-background, var(--vscode-editor-background));
+    color: var(--vscode-menu-foreground, var(--vscode-foreground));
+    border: 1px solid var(--vscode-menu-border, var(--vscode-panel-border));
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    min-width: 160px;
+    padding: 4px 0;
+    z-index: 1000;
+}
+
+.context-menu.hidden {
+    display: none;
+}
+
+.context-menu-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--vscode-menu-foreground, var(--vscode-foreground));
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+}
+
+.context-menu-item:hover {
+    background-color: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground));
+    color: var(--vscode-menu-selectionForeground, var(--vscode-list-activeSelectionForeground));
+}
+
+.cell-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--vscode-foreground);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    padding: 4px;
+    margin: -4px;
+}
+
+.cell-input:focus {
+    outline: 1px solid var(--vscode-focusBorder);
+    background-color: var(--vscode-input-background);
+}
+
+.type-selector {
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    padding: 4px 8px;
+    font-size: var(--vscode-font-size);
+    width: 100%;
+}
+
+.type-selector:focus {
+    outline: 1px solid var(--vscode-focusBorder);
+}
+
+.actions {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--vscode-foreground);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.action-btn:hover {
+    background-color: var(--vscode-toolbar-hoverBackground);
+}
+
+.action-btn.delete:hover {
+    background-color: var(--vscode-errorBackground);
+    color: var(--vscode-errorForeground);
+}
+
+.error {
+    background-color: var(--vscode-inputValidation-errorBackground);
+    color: var(--vscode-inputValidation-errorForeground);
+    border: 1px solid var(--vscode-inputValidation-errorBorder);
+    padding: 12px;
+    margin-top: 16px;
+    border-radius: 4px;
+    font-family: var(--vscode-font-family);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Data type specific styling */
+.value-string {
+    font-family: var(--vscode-editor-font-family);
+}
+
+.value-number {
+    font-family: var(--vscode-editor-font-family);
+    color: var(--vscode-debugTokenExpression-number);
+}
+
+.value-boolean {
+    color: var(--vscode-debugTokenExpression-boolean);
+    font-weight: 600;
+}
+
+.value-date {
+    color: var(--vscode-debugTokenExpression-string);
+    font-family: var(--vscode-editor-font-family);
+}
+
+.value-data {
+    color: var(--vscode-debugTokenExpression-string);
+    font-family: var(--vscode-editor-font-family);
+    font-size: 90%;
+}
+
+.value-array,
+.value-dict {
+    color: var(--vscode-debugTokenExpression-name);
+    font-style: italic;
+}
+
+/* Nested items indentation */
+.nested-1 { padding-left: 24px; }
+.nested-2 { padding-left: 48px; }
+.nested-3 { padding-left: 72px; }
+.nested-4 { padding-left: 96px; }
+
+/* Loading state */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--vscode-descriptionForeground);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--vscode-descriptionForeground);
+}
+
+/* Icons */
+.icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.icon-delete {
+    fill: var(--vscode-errorForeground);
+}
+
+.icon-edit {
+    fill: var(--vscode-foreground);
+}
+
+.icon-add {
+    fill: var(--vscode-foreground);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .toolbar {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .title-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+    
+/* ========================================================================== */
+/* CUSTOM SPREADSHEET MODE STYLES - PROFESSIONAL UI */
+/* ========================================================================== */
+
+/* DEBUG: Test CSS loading */
+.spreadsheet-container {
+    height: calc(100vh - 120px);
+    width: 100%;
+    overflow: auto;
+    background-color: var(--vscode-editor-background);
+    border: 1px solid var(--vscode-panel-border);
+    border-radius: 4px;
+}
+
+.spreadsheet-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    margin-top: 8px;
+    border: 1px dashed var(--vscode-panel-border);
+    border-radius: 4px;
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+}
+
+.custom-spreadsheet {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--vscode-font-family);
+    font-size: 14px;
+    background-color: var(--vscode-editor-background);
+    table-layout: fixed;
+    border: 2px solid var(--vscode-panel-border);
+    
+    /* Excel-like outer border */
+    box-shadow: 0 0 0 1px var(--vscode-editorWidget-border, rgba(204, 204, 204, 0.2));
+}
+
+/* Professional header styling */
+.spreadsheet-header {
+    background: linear-gradient(180deg, 
+        var(--vscode-editorGroupHeader-tabsBackground) 0%, 
+        var(--vscode-tab-inactiveBackground) 100%);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--vscode-foreground);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    cursor: default;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    
+    /* Excel-like header grid lines */
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 2px solid var(--vscode-panel-border);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.spreadsheet-header:hover {
+    background: var(--vscode-list-hoverBackground);
+}
+
+/* Resizable columns */
+.spreadsheet-header.resizable {
+    resize: horizontal;
+    overflow: hidden;
+    min-width: 80px;
+}
+
+/* Professional cell styling */
+.spreadsheet-cell {
+    padding: 8px 10px;
+    outline: none;
+    color: var(--vscode-foreground);
+    vertical-align: top;
+    cursor: cell;
+    position: relative;
+    transition: all 0.15s ease;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: var(--vscode-editor-background);
+    box-sizing: border-box;
+    
+    /* Excel-like grid lines - now more visible */
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* First column special styling for better definition */
+.spreadsheet-cell:first-child {
+    border-left: 2px solid var(--vscode-panel-border);
+}
+
+/* Last column special styling */
+.spreadsheet-cell:last-child {
+    border-right: 2px solid var(--vscode-panel-border);
+}
+
+/* Add stronger grid lines for better visibility */
+.custom-spreadsheet {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--vscode-font-family);
+    font-size: 14px;
+    background-color: var(--vscode-editor-background);
+    table-layout: fixed;
+    border: 2px solid var(--vscode-panel-border);
+    
+    /* Excel-like outer border */
+    box-shadow: 0 0 0 1px var(--vscode-editorWidget-border, rgba(204, 204, 204, 0.2));
+}
+
+.spreadsheet-cell:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.spreadsheet-cell:focus {
+    background-color: var(--vscode-list-activeSelectionBackground) !important;
+    color: var(--vscode-list-activeSelectionForeground) !important;
+    border-color: var(--vscode-focusBorder);
+    box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+
+.spreadsheet-cell.selected {
+    background-color: var(--vscode-list-activeSelectionBackground) !important;
+    color: var(--vscode-list-activeSelectionForeground) !important;
+    border-color: var(--vscode-focusBorder);
+}
+
+/* Cell content styling */
+.cell-content {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Key cell specific styling */
+.key-cell {
+    font-weight: 500;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.key-cell .cell-content {
+    font-family: var(--vscode-editor-font-family, var(--vscode-font-family));
+}
+
+/* Enhanced styling for top-level keys (no indentation) */
+.key-cell-wrapper[style*="padding-left: 0px"] .cell-content,
+.key-cell-wrapper[style="padding-left: 0px;"] .cell-content {
+    font-weight: 700 !important;
+    color: var(--vscode-symbolIcon-keywordForeground, var(--vscode-charts-orange, #FF8C00)) !important;
+    font-size: 15px !important;
+    text-shadow: 0 0 1px rgba(255, 140, 0, 0.3) !important;
+}
+
+/* Enhanced styling for container keys */
+.spreadsheet-row .key-cell-wrapper .cell-content {
+    transition: color 0.15s ease;
+}
+
+.spreadsheet-row:hover .key-cell-wrapper .cell-content {
+    color: var(--vscode-foreground) !important;
+}
+
+/* Type cell specific styling */
+.type-cell {
+    width: 100px;
+    max-width: 120px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.type-cell.editable-type {
+    cursor: pointer;
+}
+
+.type-cell.editable-type:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.type-cell.container-type {
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+    cursor: default;
+}
+
+/* Value cell specific styling */
+.value-cell {
+    min-width: 250px;
+    max-width: 500px;
+}
+
+.value-cell.editable-cell {
+    cursor: text;
+}
+
+.value-cell.container-cell {
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+    cursor: default;
+}
+
+.spreadsheet-cell.non-editable {
+    cursor: default;
+    color: var(--vscode-descriptionForeground);
+}
+
+/* Row styling with alternating colors */
+.spreadsheet-row {
+    transition: background-color 0.15s ease;
+}
+
+.spreadsheet-row:nth-child(even) {
+    background-color: transparent;
+}
+
+.spreadsheet-row:nth-child(odd) {
+    background-color: transparent;
+}
+
+.spreadsheet-row:hover {
+    background-color: var(--vscode-list-hoverBackground) !important;
+}
+
+.spreadsheet-row:hover .spreadsheet-cell {
+    background-color: var(--vscode-list-hoverBackground) !important;
+}
+
+.spreadsheet-row:nth-child(even) .spreadsheet-cell {
+    background-color: var(--vscode-editor-background);
+}
+
+.spreadsheet-row:nth-child(odd) .spreadsheet-cell {
+    background-color: var(--vscode-editor-selectionHighlightBackground, rgba(255, 255, 255, 0.03));
+}
+
+/* Enhanced row separators for Excel-like appearance */
+.spreadsheet-row .spreadsheet-cell {
+    border-bottom: 1px solid var(--excel-grid-color-dark, rgba(255, 255, 255, 0.15));
+}
+
+@media (prefers-color-scheme: light) {
+    .spreadsheet-row .spreadsheet-cell {
+        border-bottom: 1px solid var(--excel-grid-color-light, rgba(0, 0, 0, 0.2));
+    }
+}
+
+.spreadsheet-row.selected-row {
+    background-color: var(--vscode-list-activeSelectionBackground) !important;
+}
+
+.spreadsheet-row.selected-row .spreadsheet-cell {
+    color: var(--vscode-list-activeSelectionForeground) !important;
+    border-color: var(--vscode-focusBorder);
+    background-color: var(--vscode-list-activeSelectionBackground) !important;
+}
+
+.key-cell-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 20px;
+}
+
+.expand-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 16px !important;
+    height: 16px !important;
+    color: var(--vscode-foreground) !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+    border-radius: 2px;
+}
+
+.expand-toggle.placeholder {
+    cursor: default;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.expand-toggle:hover {
+    color: var(--vscode-focusBorder) !important;
+    background-color: var(--vscode-list-hoverBackground) !important;
+    transform: scale(1.1) !important;
+}
+
+/* Different styling for collapsed vs expanded states */
+.expand-toggle.collapsed {
+    color: var(--vscode-charts-blue, #007ACC) !important;
+    text-shadow: 0 0 2px rgba(100, 150, 255, 0.5) !important;
+    font-weight: 900 !important;
+    background-color: rgba(0, 122, 204, 0.1) !important;
+    border: 1px solid rgba(0, 122, 204, 0.3) !important;
+}
+
+.expand-toggle.expanded {
+    color: var(--vscode-charts-green, #4EC9B0) !important;
+    text-shadow: 0 0 2px rgba(100, 255, 150, 0.5) !important;
+    font-weight: 900 !important;
+    background-color: rgba(78, 201, 176, 0.1) !important;
+    border: 1px solid rgba(78, 201, 176, 0.3) !important;
+}
+
+/* Active/focused state for expand toggles */
+.spreadsheet-cell:focus .expand-toggle,
+.spreadsheet-row.selected-row .expand-toggle {
+    color: var(--vscode-list-activeSelectionForeground) !important;
+    background-color: var(--vscode-list-activeSelectionBackground) !important;
+    border-radius: 3px !important;
+    transform: scale(1.2) !important;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.3) !important;
+}
+
+.spreadsheet-cell.non-editable .cell-content {
+    color: var(--vscode-descriptionForeground);
+}
+
+/* Editing state styles */
+.spreadsheet-cell input,
+.spreadsheet-cell select {
+    width: 100%;
+    border: none;
+    padding: 6px 8px;
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    font-family: inherit;
+    font-size: inherit;
+    border-radius: 2px;
+    outline: none;
+    box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+
+.spreadsheet-cell input:focus,
+.spreadsheet-cell select:focus {
+    box-shadow: 0 0 0 2px var(--vscode-focusBorder);
+}
+
+/* Column resizers */
+.column-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    cursor: col-resize;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.column-resizer:hover {
+    background-color: var(--vscode-focusBorder);
+}
+
+/* Professional scrollbars */
+.spreadsheet-container::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.spreadsheet-container::-webkit-scrollbar-track {
+    background: var(--vscode-scrollbarSlider-background);
+}
+
+.spreadsheet-container::-webkit-scrollbar-thumb {
+    background: var(--vscode-scrollbarSlider-background);
+    border-radius: 6px;
+}
+
+.spreadsheet-container::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+.spreadsheet-container::-webkit-scrollbar-corner {
+    background: var(--vscode-editor-background);
+}
+
+/* Loading and empty states */
+.spreadsheet-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+}
+
+.spreadsheet-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+}
+
+/* Enhanced focus indication for accessibility */
+.spreadsheet-cell:focus-visible {
+    outline: 2px solid var(--vscode-focusBorder);
+    outline-offset: -2px;
+}
+
+/* Enhanced type indicators */
+.type-string { color: var(--vscode-symbolIcon-stringForeground, var(--vscode-foreground)); }
+.type-integer, .type-real { color: var(--vscode-symbolIcon-numberForeground, var(--vscode-foreground)); }
+.type-boolean { color: var(--vscode-symbolIcon-booleanForeground, var(--vscode-foreground)); }
+.type-date { color: var(--vscode-symbolIcon-eventForeground, var(--vscode-foreground)); }
+.type-data { color: var(--vscode-symbolIcon-arrayForeground, var(--vscode-foreground)); }
+.type-dict, .type-array { color: var(--vscode-symbolIcon-objectForeground, var(--vscode-descriptionForeground)); }
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .spreadsheet-cell {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+    
+    .key-cell {
+        min-width: 150px;
+        max-width: 200px;
+    }
+    
+    .type-cell {
+        width: 80px;
+        max-width: 100px;
+    }
+    
+    .value-cell {
+        min-width: 200px;
+        max-width: 350px;
+    }
+}
+
+/* Dark theme enhancements */
+@media (prefers-color-scheme: dark) {
+    .spreadsheet-header {
+        box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1);
+    }
+    
+    .spreadsheet-cell:focus {
+        box-shadow: 0 0 0 1px var(--vscode-focusBorder), 0 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Enhanced grid lines for dark theme */
+    .spreadsheet-cell {
+        border-right-color: rgba(255, 255, 255, 0.25) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+        border-left-color: rgba(255, 255, 255, 0.15) !important;
+        border-top-color: rgba(255, 255, 255, 0.15) !important;
+    }
+    
+    .spreadsheet-header {
+        border-right-color: rgba(255, 255, 255, 0.3);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .custom-spreadsheet {
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* Light theme enhancements */
+@media (prefers-color-scheme: light) {
+    /* Enhanced grid lines for light theme */
+    .spreadsheet-cell {
+        border-right-color: rgba(0, 0, 0, 0.3) !important;
+        border-bottom-color: rgba(0, 0, 0, 0.3) !important;
+        border-left-color: rgba(0, 0, 0, 0.2) !important;
+        border-top-color: rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .spreadsheet-header {
+        border-right-color: rgba(0, 0, 0, 0.35);
+        border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+    }
+    
+    .custom-spreadsheet {
+        border: 2px solid rgba(0, 0, 0, 0.35);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* VS Code theme variables override for grid lines */
+:root {
+    --excel-grid-color-dark: rgba(255, 255, 255, 0.15);
+    --excel-grid-color-light: rgba(0, 0, 0, 0.2);
+    --excel-header-grid-dark: rgba(255, 255, 255, 0.2);
+    --excel-header-grid-light: rgba(0, 0, 0, 0.25);
+}
+
+/* ====================================================================== */
+/* Search Panel Styles                                                    */
+/* ====================================================================== */
+.plist-search-panel {
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    background: var(--vscode-editorWidget-background);
+    color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+    border: 1px solid var(--vscode-editorWidget-border, var(--vscode-panel-border));
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 8px 10px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 320px;
+    animation: plistSearchFadeIn 120ms ease-out;
+    font-family: var(--vscode-font-family);
+}
+
+.plist-search-panel.hidden { display: none; }
+
+@keyframes plistSearchFadeIn { from { opacity: 0; transform: translateY(-4px);} to { opacity:1; transform:none;} }
+
+.plist-search-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+.plist-search-input {
+    flex: 1;
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.plist-search-input:focus {
+    outline: 1px solid var(--vscode-focusBorder);
+    box-shadow: 0 0 0 1px var(--vscode-focusBorder);
+}
+.plist-search-buttons { display: flex; gap: 4px; }
+.plist-search-buttons button {
+    background: var(--vscode-button-secondaryBackground, var(--vscode-editor-background));
+    color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+    border: 1px solid var(--vscode-button-border, var(--vscode-panel-border));
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    min-width: 28px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.plist-search-buttons button:hover { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.plist-search-close { font-weight: 600; }
+.plist-search-counter { font-size: 12px; min-width: 48px; text-align: center; opacity: 0.75; }
+
+/* Highlighting */
+.plist-search-hit {
+    background: var(--vscode-editor-findMatchHighlightBackground, rgba(255, 200, 0, 0.35));
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+}
+.plist-search-current {
+    background: var(--vscode-editor-findMatchBackground, rgba(255, 140, 0, 0.65)) !important;
+    outline: 1px solid var(--vscode-focusBorder);
+}
+
+@media (max-width: 640px) {
+    .plist-search-panel { left: 8px; right: 8px; top: auto; bottom: 8px; }
+}

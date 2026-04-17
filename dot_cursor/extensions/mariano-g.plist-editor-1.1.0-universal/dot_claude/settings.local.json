@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(windsurf:*)",
+      "Read(//Users/mariano/**)",
+      "Bash(npm test)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npx vsce package:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,18 @@
+# pack-refs with: peeled fully-peeled sorted 
+8e53601d06e78dbab074f2bc012d10c9f6f1eeea refs/remotes/origin/fix/snapshot
+8642af9db8c996530ffaed1f56fe95c68b96a36d refs/remotes/origin/master
+4093e2278ca339272e50c5e4dbd1acfda7c65319 refs/tags/1.0.0
+7db073f60a2505bf49e9b94cfedd235f1e01e471 refs/tags/1.0.1
+c81edf4be4b60856075df1a46665003028491df8 refs/tags/1.0.2
+cd9899342bc94e59aa42275554810e50d045aaa4 refs/tags/1.0.3
+f435fd394edc5ad9cf82065ef73b5821e3f93c58 refs/tags/1.2.3
+8594c4f55448148b720eda5b72d51667fb7a8a39 refs/tags/1.2.4
+cf0f441117ec4e085c0526232eea303b6cd3e236 refs/tags/1.2.5
+0bd7e818cbf96cb4dfebe6a3cb7b08e0d8d1fb34 refs/tags/1.3.0
+17accfce424a18c4120ad99dfc1d7d93591dbce0 refs/tags/1.3.1
+aa5d51f6ff36ad4379cd874eb00a1906a8e6bb41 refs/tags/1.4.0
+8494d4fb7e501450abb6e86ad5fcf60b9165fdb6 refs/tags/1.5.0
+5b66b65c4c7536f43e8e58b3f7055e5bd6381cda refs/tags/1.6.0
+62858e0a643e11d887c28b039617f802906fe3f7 refs/tags/1.7.0
+^8dda82fcd4d0954f37a472ad68fb8df55195820e
+a1c29c0bbfca3f6778022628b79e7eef2b9f351d refs/tags/1.8.0
