@@ -1,6 +1,46 @@
 (setq use-package-compute-statistics t)
-; Silence native compilation warnings from popping up
+					; Silence native compilation warnings from popping up
 (setq native-comp-async-report-warnings-errors 'silent)
+
+(defun my/reload-init-file ()
+  "Save and reload the init file, then wait for Elpaca configuration.
+Only save the buffer visiting the init file, if it has unsaved edits."
+  (interactive)
+  (let ((init-file (or user-init-file
+                       (expand-file-name "init.el" user-emacs-directory))))
+    (when-let* ((buffer (get-file-buffer init-file)))
+      (with-current-buffer buffer
+        (when (buffer-modified-p)
+          (save-buffer))))
+    (load-file init-file)
+    ;; `load-file' queues Elpaca-managed use-package forms.  Starting the
+    ;; queues alone can return before those settings have taken effect.
+    (elpaca-wait)
+    (message "Reloaded %s; Elpaca queues finished"
+             (file-name-nondirectory init-file))))
+
+(defun my/kill-other-buffers ()
+  "Kill every other user-visible buffer.
+
+Buffers with names beginning with a space are internal Emacs buffers and are
+left alone.  Modified file buffers and buffers with running processes retain
+Emacs's normal confirmation prompts."
+  (interactive)
+  (let ((current-buffer (current-buffer))
+        (killed 0)
+        (kept 0))
+    (dolist (buffer (buffer-list))
+      (when (and (not (eq buffer current-buffer))
+                 (not (string-prefix-p " " (buffer-name buffer))))
+        (if (kill-buffer buffer)
+            (setq killed (1+ killed))
+          (setq kept (1+ kept)))))
+    (message "Killed %d other buffer%s%s"
+             killed
+             (if (= killed 1) "" "s")
+             (if (> kept 0)
+                 (format "; kept %d" kept)
+               ""))))
 
 ;; Set up PATH for macOS (Homebrew)
 (when (eq system-type 'darwin)
@@ -57,7 +97,7 @@
 (elpaca `(,@elpaca-order))
 
 
- 
+
 
 (elpaca elpaca-use-package
   ;; Enable :elpaca use-package keyword.
@@ -80,32 +120,37 @@
 
 ;; Expands to: (elpaca evil (use-package evil :demand t))
 (use-package evil
-    :init      ;; tweak evil's configuration before loading it
-    (setq evil-want-integration t) ;; This is optional since it's already set to t by default.
-    (setq evil-want-keybinding nil)
-    (setq evil-vsplit-window-right t)
-    (setq evil-split-window-below t)
-    (setq evil-echo-state nil)
-    (global-unset-key (kbd "C-u"))
-    (setq evil-want-C-u-scroll t)
-    (setq evil-undo-system 'undo-redo); jesh. by default it gives error of Customize 'evil-undo-system' for redo functionality
+  :demand t
+  :init      ;; tweak evil's configuration before loading it
+  (setq evil-want-integration t) ;; This is optional since it's already set to t by default.
+  (setq evil-want-keybinding nil)
+  (setq evil-want-minibuffer t)
+  (setq evil-vsplit-window-right t)
+  (setq evil-split-window-below t)
+  (setq evil-echo-state nil)
+  ;; Keep Emacs's universal prefix available outside Evil (and when Evil is
+  ;; disabled).  `evil-want-C-u-scroll' below still makes C-u scroll in Evil
+  ;; normal/motion states.
+  (keymap-global-set "C-u" #'universal-argument)
+  (setq evil-want-C-u-scroll t)
+  (setq evil-undo-system 'undo-redo); jesh. by default it gives error of Customize 'evil-undo-system' for redo functionality
 
-    :config
-    (setq evil-respect-visual-line-mode nil) ;; Move by logical line numbers instead of visual screen lines
-    (evil-mode 1)
-    
-    ;; j/k move by logical line numbers (18 -> 19)
-    (define-key evil-motion-state-map (kbd "j") 'evil-next-line)
-    (define-key evil-motion-state-map (kbd "k") 'evil-previous-line)
+  :config
+  (setq evil-respect-visual-line-mode nil) ;; Move by logical line numbers instead of visual screen lines
+  (evil-mode 1)
+  
+  ;; j/k move by logical line numbers (18 -> 19)
+  (define-key evil-motion-state-map (kbd "j") 'evil-next-line)
+  (define-key evil-motion-state-map (kbd "k") 'evil-previous-line)
 
-    ;; Arrow keys move by visual screen lines
-    (define-key evil-motion-state-map (kbd "<down>") 'evil-next-visual-line)
-    (define-key evil-motion-state-map (kbd "<up>") 'evil-previous-visual-line))
-  (use-package evil-collection
-    :after evil
-    :config
-    (setq evil-collection-mode-list '(dashboard dired ibuffer))
-    (evil-collection-init))
+  ;; Arrow keys move by visual screen lines
+  (define-key evil-motion-state-map (kbd "<down>") 'evil-next-visual-line)
+  (define-key evil-motion-state-map (kbd "<up>") 'evil-previous-visual-line))
+(use-package evil-collection
+  :after evil
+  :config
+  (setq evil-collection-mode-list '(dashboard dired ibuffer))
+  (evil-collection-init))
 
 (use-package evil-motion-trainer
   :ensure (evil-motion-trainer
@@ -113,21 +158,35 @@
            :repo "martinbaillie/evil-motion-trainer"
            :wait t)
   :after evil
-  :demand t
-  :custom
-  (evil-motion-trainer-threshold 9) ;; Stop allowing j/k after 9 presses
+  :defer 1
+  :init
+  ;; The package declares this with `defvar', so `:custom' cannot set it
+  ;; before the deferred package load.  Its counter starts at 2, making an
+  ;; internal threshold of 16 equal 14 permitted presses.
+  (setq evil-motion-trainer-threshold 16)
   :config
   ;; Add suggested alternatives when you hit the limit.
   (emt-add-suggestion 'evil-next-line 'evil-avy-goto-char-timer)
   (global-evil-motion-trainer-mode 1))
 
-  ;; (use-package evil-tutor)
+;; (use-package evil-tutor)
+
+;; Keep an active minibuffer/Vertico session on the frame where it was
+;; opened.  Default t makes the minibuffer follow whichever frame you
+;; select, which feels like all frames share one linked minibuffer.
+(setq minibuffer-follows-selected-frame nil)
 
 ;; Vertico - Vertical completion UI
 (use-package vertico
   :defer t 
   :init
-  (vertico-mode))
+  (vertico-mode)
+  :config
+  ;; Reset any global SPC binding in vertico-map so typing spaces works normally
+  (define-key vertico-map (kbd "SPC") nil)
+  ;; Only bind SPC RET in evil normal mode for exact input exit
+  (with-eval-after-load 'evil
+    (evil-define-key 'normal vertico-map (kbd "SPC RET") #'vertico-exit-input)))
 
 ;; Savehist - Save minibuffer history
 (use-package savehist
@@ -151,10 +210,47 @@
 (use-package orderless
   :custom
   (completion-styles '(orderless basic partial-completion))
-  (completion-category-overrides '((file (styles basic partial-completion)))))
+  (completion-category-overrides '((file (styles basic partial-completion))))
+  (orderless-matching-styles '(orderless-literal orderless-regexp)))
 
 ;; Consult - Search and navigation commands (replaces Counsel/Swiper)
 (use-package consult)
+:custom
+(setq consult-project-function nil)
+
+;; Embark - Act on minibuffer candidates
+(use-package embark
+  :ensure t
+  :custom
+  ;; Present actions in the active minibuffer (and thus Vertico) instead of
+  ;; opening Embark's delayed verbose-actions buffer in another window.
+  (embark-prompter #'embark-completing-read-prompter)
+  (embark-indicators '(embark-minimal-indicator
+                       embark-highlight-indicator
+                       embark-isearch-highlight-indicator))
+  :bind
+  (("C-." . embark-act)         ;; bind this to an easy key
+   ("C-;" . embark-dwim)        ;; good alternative to act
+   ("C-h B" . embark-bindings)  ;; alternative for `describe-bindings'
+   ;; Export a Consult file result set directly to a fully editable Dired
+   ;; buffer, without first entering Embark's action picker.
+   :map minibuffer-local-completion-map
+   ("C-c e" . embark-export))
+  :init
+  ;; Optionally replace the key help with a completing-read interface
+  (setq prefix-help-command #'embark-prefix-help-command)
+  :config
+  ;; Hide the mode line of the Embark live/completions buffers
+  (add-to-list 'display-buffer-alist
+               '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+                 nil
+                 (window-parameters (mode-line-format . none)))))
+
+;; Consult users will also want the embark-consult package.
+(use-package embark-consult
+  :ensure t
+  :hook
+  (embark-collect-mode . consult-preview-at-point-mode))
 
 ;; Consult-dir - Directory switching and insertion in minibuffer
 (use-package consult-dir
@@ -174,17 +270,21 @@
          ("C-x C-d" . consult-dir)
          ("C-x C-j" . consult-dir-jump-file)))
 
-(use-package house-consult-dir
-  :ensure nil
-  :load-path "lisp/"
-  :after (consult-dir vertico)
-  :demand t)
-
-(use-package consult-dir-orderless-path
-  :ensure nil
-  :load-path "lisp/"
-  :after (consult-dir orderless)
-  :demand t)
+;; These explicit interactive autoloads make the local commands valid before
+;; General or Bufferlo inspect their bindings.  The implementation and its
+;; heavier Consult/Dirvish dependencies still load only on first use.
+(add-to-list 'load-path (expand-file-name "lisp/" user-emacs-directory))
+(autoload 'consult-move "consult-move" nil t)
+(autoload 'consult-move-embark "consult-move" nil t)
+(autoload 'minifiles "minifiles" nil t)
+(setq minifiles-width-focus 50
+      minifiles-width-nofocus 15
+      minifiles-width-preview 25
+      minifiles-preview nil)
+(with-eval-after-load 'evil
+  (evil-ex-define-cmd "minifiles" #'minifiles))
+(with-eval-after-load 'embark
+  (define-key embark-file-map (kbd "M") #'consult-move-embark))
 
 (use-package general
   :config
@@ -200,16 +300,72 @@
   (dt/leader-keys
     "SPC" '(execute-extended-command :wk "M-x")
     "." '(find-file :wk "Find file")
-    "=" '(perspective-map :wk "Perspective") ;; Lists all the perspective keybindings
+    ;; "=" '(persp-key-map :wk "Perspective") ;; Disabled with persp-mode
     "TAB TAB" '(comment-line :wk "Comment lines")
     "u" '(universal-argument :wk "Universal argument")
     "C-g" '(keyboard-quit :wk "Quit"))
+
+  ;; Activities keybindings — disabled; replaced by bufferlo (SPC a …)
+  ;; (dt/leader-keys
+  ;;   "a" '(:ignore t :wk "Activities")
+  ;;   "a a" '(activity-groups-resume-dwim :wk "Resume activity/group")
+  ;;   "a d" '(activities-define :wk "Define/save activity")
+  ;;   "a n" '(activities-new :wk "New empty activity")
+  ;;   "a s" '(activities-suspend :wk "Suspend activity")
+  ;;   "a k" '(activities-kill :wk "Kill activity")
+  ;;   "a l" '(activities-list :wk "List activities")
+  ;;   "a b" '(activities-switch-buffer :wk "Switch activity buffer")
+  ;;   "a g" '(activities-revert :wk "Revert activity")
+  ;;   "a RET" '(activities-switch :wk "Switch activity")
+  ;;   "a G" '(activity-groups-define :wk "Define activity group"))
+
+  ;; Bufferlo (replaces Activities + Beframe frame bookmarks / local buffers)
+  (dt/leader-keys
+    "a" '(:ignore t :wk "Bufferlo")
+    "a a" '(bufferlo-load-dwim :wk "Resume bookmark/set")
+    "a d" '(bufferlo-bm-frame-save :wk "Save frame bookmark")
+    "a n" '(make-frame-command :wk "New empty frame")
+    "a s" '(bufferlo-bm-frame-close-curr :wk "Close current frame bookmark")
+    "a k" '(bufferlo-bms-close :wk "Close bookmark(s)")
+    "a l" '(bufferlo-set-list :wk "List active sets")
+    "a b" '(bufferlo-switch-to-buffer :wk "Switch local buffer")
+    "a g" '(bufferlo-bm-frame-load-curr :wk "Reload current frame bookmark")
+    "a RET" '(bufferlo-bm-raise :wk "Raise active bookmark")
+    "a G" '(bufferlo-set-save :wk "Save bookmark set")
+    "a L" '(bufferlo-set-load :wk "Load bookmark set")
+    "a u" '(bufferlo-bm-frame-save-curr :wk "Update current frame bookmark"))
+
+  ;; Beframe keybindings — disabled; replaced by bufferlo (SPC F …)
+  ;; (dt/leader-keys
+  ;;   "F" '(:ignore t :wk "Frames/Beframe")
+  ;;   ;; "F b" '(beframe-switch-buffer :wk "Switch frame buffer") ;; moved to SPC b f
+  ;;   "F B" '(beframe-switch-buffer-in-frame :wk "Switch buffer across frames")
+  ;;   "F r" '(beframe-rename-current-frame :wk "Rename current frame")
+  ;;   "F R" '(beframe-rename-frame :wk "Rename specific frame")
+  ;;   "F m" '(beframe-buffer-menu :wk "Beframe buffer menu")
+  ;;   "F k" '(beframe-kill-frame-buffers :wk "Kill frame buffers")
+  ;;   "F a" '(beframe-assume-frame-buffers :wk "Assume buffers from frame")
+  ;;   "F u" '(beframe-unassume-frame-buffers :wk "Unassume buffers from frame"))
+
+  (dt/leader-keys
+    "F" '(:ignore t :wk "Frames/Bufferlo")
+    "F B" '(switch-to-buffer :wk "Switch buffer (global)")
+    "F r" '((lambda ()
+              (interactive)
+              (set-frame-name (read-string "Frame name: " (frame-parameter nil 'name))))
+            :wk "Rename current frame")
+    "F m" '(bufferlo-list-buffers :wk "Local buffer menu")
+    "F k" '(bufferlo-kill-buffers :wk "Kill local buffers")
+    "F u" '(bufferlo-remove-non-exclusive-buffers :wk "Remove non-exclusive buffers")
+    "F c" '(bufferlo-clear :wk "Clear local buffer list")
+    "F i" '(bufferlo-ibuffer :wk "Ibuffer (local)"))
 
   (global-set-key (kbd "<escape>") 'keyboard-escape-quit)
 
   (dt/leader-keys
     "b" '(:ignore t :wk "Bookmarks/Buffers")
     "b b" '(switch-to-buffer :wk "Switch to buffer")
+    "b f" '(bufferlo-switch-to-buffer :wk "Switch frame buffer")
     "b c" '(clone-indirect-buffer :wk "Create indirect buffer copy in a split")
     "b C" '(clone-indirect-buffer-other-window :wk "Clone indirect buffer in new window")
     "b d" '(bookmark-delete :wk "Delete bookmark")
@@ -219,12 +375,17 @@
     "b l" '(list-bookmarks :wk "List bookmarks")
     "b m" '(bookmark-set :wk "Set bookmark")
     "b n" '(next-buffer :wk "Next buffer")
+    "b o" '(my/kill-other-buffers :wk "Kill other buffers")
     "b p" '(previous-buffer :wk "Previous buffer")
     "b r" '(revert-buffer :wk "Reload buffer")
     "b R" '(rename-buffer :wk "Rename buffer")
     "b s" '(basic-save-buffer :wk "Save buffer")
     "b S" '(save-some-buffers :wk "Save multiple buffers")
     "b w" '(bookmark-save :wk "Save current bookmarks to bookmark file"))
+
+  (dt/leader-keys
+    "m" '(:ignore t :wk "Move")
+    "m v" '(consult-move :wk "Consult move"))
 
   (dt/leader-keys
     "d" '(:ignore t :wk "Dired/Dirvish")
@@ -270,6 +431,10 @@
     "f j" '(consult-find :wk "Jump to a file below current directory")
     "f l" '(consult-locate :wk "Locate a file")
     "f r" '(consult-recent-file :wk "Find recent files")
+    "f s" '(:ignore t :wk "Live Dired search")
+    "f s a" '(dirvish-live-search :wk "Files and directories")
+    "f s d" '(dirvish-live-search-directories :wk "Directories only")
+    "f s f" '(dirvish-live-search-files :wk "Files only")
     "f u" '(sudo-edit-find-file :wk "Sudo find file")
     "f U" '(sudo-edit :wk "Sudo edit file"))
 
@@ -296,7 +461,7 @@
     "g t" '(git-timemachine :wk "Git time machine")
     "g u" '(magit-stage-file :wk "Git unstage file"))
 
- (dt/leader-keys
+  (dt/leader-keys
     "h" '(:ignore t :wk "Help")
     "h a" '(consult-apropos :wk "Apropos")
     "h b" '(describe-bindings :wk "Describe bindings")
@@ -322,10 +487,7 @@
     "h L" '(describe-language-environment :wk "Describe language environment")
     "h m" '(describe-mode :wk "Describe mode")
     "h r" '(:ignore t :wk "Reload")
-    "h r r" '((lambda () (interactive)
-                (load-file "~/.config/emacs/init.el")
-                (ignore (elpaca-process-queues)))
-              :wk "Reload emacs config")
+    "h r r" '(my/reload-init-file :wk "Reload emacs config")
     "h t" '(load-theme :wk "Load theme")
     "h v" '(describe-variable :wk "Describe variable")
     "h w" '(where-is :wk "Prints keybinding for command if set")
@@ -357,7 +519,7 @@
 
   (dt/leader-keys
     "o" '(:ignore t :wk "Open")
-    "o d" '(dashboard-open :wk "Dashboard")
+    ;; "o d" '(dashboard-open :wk "Dashboard") ;; disabled with dashboard
     "o e" '(elfeed :wk "Elfeed RSS")
     "o f" '(make-frame :wk "Open buffer in new frame")
     "o F" '(select-frame-by-name :wk "Select frame by name"))
@@ -403,7 +565,7 @@
     "w J" '(windmove-swap-states-down :wk "Buffer move down")
     "w K" '(windmove-swap-states-up :wk "Buffer move up")
     "w L" '(windmove-swap-states-right :wk "Buffer move right"))
-)
+  )
 
 ;;Turns off elpaca-use-package-mode current declartion
 ;;Note this will cause the declaration to be interpreted immediately (not deferred).
@@ -451,9 +613,9 @@
 ;; The following prevents <> from auto-pairing when electric-pair-mode is on.
 ;; Otherwise, org-tempo is broken when you try to <s TAB...
 (add-hook 'org-mode-hook (lambda ()
-           (setq-local electric-pair-inhibit-predicate
-                   `(lambda (c)
-                  (if (char-equal c ?<) t (,electric-pair-inhibit-predicate c))))))
+			   (setq-local electric-pair-inhibit-predicate
+				       `(lambda (c)
+					  (if (char-equal c ?<) t (,electric-pair-inhibit-predicate c))))))
 (global-auto-revert-mode t)  ;; Automatically show changes if the file has changed
 ;; (setq display-line-numbers-type t)
 (setq display-line-numbers-type 'relative)
@@ -466,30 +628,40 @@
 (setq ring-bell-function 'ignore)
 (global-hl-line-mode t)
 
-;; Smooth scrolling line-by-line instead of jumping half a page
-(setq scroll-conservatively 101)
-(setq scroll-margin 0)
+;; Neovim-style scrolloff: move point and the viewport in one command instead
+;; of letting redisplay perform a second, visibly separate margin correction.
+(setq scroll-conservatively 101
+      scroll-margin 0)
+
+(use-package neovim-scrolloff
+  :ensure nil
+  :load-path "lisp/"
+  :demand t
+  :custom
+  (my/neovim-scrolloff-margin 0)
+  :config
+  (my/neovim-scrolloff-mode 1))
 
 
 
 (use-package which-key
-  :demand t
+  :defer 1
   :diminish
   :config
   (setq which-key-side-window-location 'left
-	  which-key-sort-order #'which-key-key-order-alpha
-	  which-key-allow-imprecise-window-fit nil
-	  which-key-sort-uppercase-first nil
-	  which-key-add-column-padding 1
-	  which-key-max-display-columns nil
-	  which-key-min-display-lines 6
-	  which-key-side-window-slot -10
-	  which-key-side-window-max-height 0.25
-	  which-key-side-window-max-width 40
-	  which-key-idle-delay 0.1
-	  which-key-max-description-length 25
-	  which-key-allow-imprecise-window-fit nil
-	  which-key-separator " → " )
+	which-key-sort-order #'which-key-key-order-alpha
+	which-key-allow-imprecise-window-fit nil
+	which-key-sort-uppercase-first nil
+	which-key-add-column-padding 1
+	which-key-max-display-columns nil
+	which-key-min-display-lines 6
+	which-key-side-window-slot -10
+	which-key-side-window-max-height 0.25
+	which-key-side-window-max-width 40
+	which-key-idle-delay 0.1
+	which-key-max-description-length 25
+	which-key-allow-imprecise-window-fit nil
+	which-key-separator " → " )
   (which-key-mode 1)
   
   ;; Patch to prevent (wrong-type-argument wholenump -2) when window is too narrow
@@ -514,34 +686,41 @@
 
 (use-package wdired
   :ensure nil
+  :defer 1
   :custom
   (wdired-allow-to-change-permissions nil)   ; was t -- keep the editable surface to filenames only
   (wdired-allow-to-redirect-links nil)
-  (wdired-create-parent-directories t))
-
-(use-package wdired-evil
-  :ensure nil
-  :load-path "lisp/"
-  :after (wdired evil)
-  :hook (wdired-mode . wdired-evil-mode)
+  (wdired-create-parent-directories t)
   :config
   (evil-set-initial-state 'wdired-mode 'normal))
+
+(use-package dired-basename-navigation
+  :ensure nil
+  :load-path "lisp/"
+  :after dired
+  :demand t)
+
+(use-package wdired-basename-only
+  :ensure nil
+  :load-path "lisp/"
+  :after wdired
+  :demand t)
 
 (use-package dirvish
   :ensure t
   :init
   (dirvish-override-dired-mode)
   :custom
+  ;; Dirvish replaces ordinary Dired, so use its native icon attribute rather
+  ;; than `nerd-icons-dired' overlays.  House Dired swaps this out for its
+  ;; own avatar renderer.
+  (dirvish-attributes '(nerd-icons file-size))
   (dirvish-quick-access-entries
    '(("h" "~/"                          "Home")
      ("d" "~/Downloads/"                "Downloads")
      ("D" "~/Documents/"                "Documents")
      ("e" "~/.config/emacs/"            "Emacs Config")
      ("t" "~/.Trash/"                   "Trash")))
-  (dirvish-attributes
-   '(nerd-icons file-time file-size collapse subtree-state vc-state git-msg))
-  (dirvish-mode-line-format
-   '(:left (sort symlink) :right (omit yank index)))
   :config
   (setq delete-by-moving-to-trash t)
   (setq dired-listing-switches
@@ -558,7 +737,7 @@
         ("f"   . dirvish-file-info-menu)
         ("y"   . dirvish-yank-menu)
         ("N"   . dirvish-narrow)
-        ("^"   . dirvish-history-last)
+        ("^"   . my/dired-move-to-filename)
         ("h"   . dirvish-history-jump)
         ("s"   . dirvish-quicksort)
         ("v"   . dirvish-vc-menu)
@@ -570,6 +749,12 @@
         ("M-t" . dirvish-layout-toggle)
         ("M-s" . dirvish-setup-menu)
         ("M-e" . dirvish-emerge-menu)))
+
+(use-package dirvish-embark-export
+  :ensure nil
+  :load-path "lisp/"
+  :after (dirvish embark)
+  :demand t)
 
 ;;; Add our custom themes directory to the custom theme load path
 (add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
@@ -606,11 +791,92 @@
                                     (and (fboundp 'dirvish-curr) (dirvish-curr)))
                           (nerd-icons-dired-mode 1)))))
 
+(use-package dired
+  :ensure nil
+  :custom
+  (dired-dwim-target nil)
+  :config
+  (defun my/dired-other-window-target-directories ()
+    "Return target directories from other visible Dired windows.
+Signal a user error when no other Dired window is visible on the
+current frame."
+    (or (dired-dwim-target-next)
+        (user-error "No other visible Dired window")))
+
+  (defun my/dired-do-rename-to-other-window (&optional arg)
+    "Rename marked files to the other visible Dired window.
+With prefix argument ARG, select files as in `dired-do-rename'."
+    (interactive "P")
+    (let ((dired-dwim-target
+           #'my/dired-other-window-target-directories))
+      (dired-do-rename arg)))
+
+  (defun my/dired-do-copy-to-other-window (&optional arg)
+    "Copy marked files to the other visible Dired window.
+With prefix argument ARG, select files as in `dired-do-copy'."
+    (interactive "P")
+    (let ((dired-dwim-target
+           #'my/dired-other-window-target-directories))
+      (dired-do-copy arg)))
+
+  (defun my/dired-move-to-filename ()
+    "Move point to the beginning of the filename on the current line."
+    (interactive)
+    (dired-move-to-filename))
+  (defalias 'my-dired-move-to-filename #'my/dired-move-to-filename)
+
+  (defun my/dired-move-with-consult-dir (&optional arg)
+    "Move marked file(s) or file at point, choosing destination with `consult-dir`."
+    (interactive "P")
+    (minibuffer-with-setup-hook
+        #'consult-dir
+      (dired-do-rename arg)))
+  (defalias 'my-dired-move-with-consult-dir #'my/dired-move-with-consult-dir)
+
+  (evil-define-key '(normal motion) dired-mode-map
+    (kbd "gr") #'wdired-change-to-wdired-mode
+    (kbd "gR") #'my/dired-move-with-consult-dir
+    (kbd "gC") #'my/dired-do-copy-to-other-window
+    (kbd "^")  #'my/dired-move-to-basename
+    (kbd "g^") #'my/dired-move-to-filename
+    (kbd "j")  #'my/dired-next-line-to-basename
+    (kbd "k")  #'my/dired-previous-line-to-basename
+    (kbd "0")  #'my/dired-move-to-filename
+    (kbd "_")  #'my/dired-move-to-filename)
+  (evil-define-key '(normal motion) dirvish-mode-map
+    (kbd "^")  #'my/dired-move-to-basename
+    (kbd "g^") #'my/dired-move-to-filename
+    (kbd "j")  #'my/dired-next-line-to-basename
+    (kbd "k")  #'my/dired-previous-line-to-basename)
+  ;; Wdired replaces the Dired/Dirvish local map wholesale, so it needs its
+  ;; own Evil-state bindings rather than relying on either map above.
+  (evil-define-key '(normal motion) wdired-mode-map
+    (kbd "^") #'my/dired-move-to-basename
+    (kbd "g^") #'my/dired-move-to-filename
+    (kbd "j") #'my/dired-next-line-to-basename
+    (kbd "k") #'my/dired-previous-line-to-basename
+    (kbd "0") #'my/dired-move-to-filename
+    (kbd "_") #'my/dired-move-to-filename))
+
+(use-package house-obsidian-sync
+  :ensure nil
+  :load-path "lisp/"
+  :after (dired wdired)
+  :demand t)
+
 (use-package house-dired
   :ensure nil
   :load-path "lisp/"
   :after (dirvish nerd-icons)
   :commands my/house-dired)
+
+(use-package dirvish-live-search
+  :ensure nil
+  :load-path "lisp/"
+  :after (dirvish orderless)
+  :commands (dirvish-live-search
+             dirvish-live-search-files
+             dirvish-live-search-directories))
 
 (use-package grease
   :ensure (:host github :repo "mwac-dev/grease.el")
@@ -642,7 +908,9 @@
     (setq mode-line-compact nil)) ; Emacs 28
   (when (boundp 'mode-line-right-align-edge)
     (setq mode-line-right-align-edge 'right-margin)) ; Emacs 30
-    
+  
+  ;; (defvar-local prot-modeline-persp ...) -- disabled with persp-mode
+
   (setq-default mode-line-format
                 '("%e"
                   prot-modeline-kbd-macro
@@ -650,6 +918,7 @@
                   prot-modeline-buffer-status
                   prot-modeline-input-method
                   prot-modeline-evil
+                  ;; prot-modeline-activity ;; disabled with activities
                   prot-modeline-buffer-identification
                   "  "
                   prot-modeline-major-mode
@@ -664,7 +933,18 @@
                   mode-line-format-right-align ; Emacs 30
                   prot-modeline-notmuch-indicator
                   "  "
-                  prot-modeline-misc-info))
+                  prot-modeline-misc-info
+                  " "
+                  prot-modeline-bufferlo
+                  " "))
+
+  ;; The Bufferlo label changes colour with frame focus, including when two
+  ;; Emacs frames share a monitor.
+  (defun my/prot-modeline-refresh-on-focus-change ()
+    "Refresh modelines after Emacs learns that frame focus changed."
+    (force-mode-line-update t))
+  (add-function :after after-focus-change-function
+                #'my/prot-modeline-refresh-on-focus-change)
 
   (with-eval-after-load 'spacious-padding
     (defun prot/modeline-spacious-indicators ()
@@ -700,7 +980,9 @@
   :ensure t
   :config
   (setq keycast-mode-line-format "%2s%k%c%R")
-  (setq keycast-mode-line-insert-after 'prot-modeline-vc-branch)
+  ;; Keep Keycast in the right-aligned group, before the Bufferlo label.
+  ;; This prevents a long command name from crowding the bookmark out.
+  (setq keycast-mode-line-insert-after 'prot-modeline-misc-info)
   (setq keycast-mode-line-window-predicate 'mode-line-window-selected-p)
   (setq keycast-mode-line-remove-tail-elements nil)
 
@@ -723,16 +1005,16 @@
 ;;            :chat-model "qwen2.5:7b"
 ;;            :Embedding-model "nomic-embed-text"))) ;; assumes you use nomic-embed-text or similar for embeddings
 
- (use-package transient :ensure t)
+(use-package transient :ensure t)
 
- (use-package gptel
-   :ensure t
-   :config
-   (setq gptel-model 'qwen2.5:7b
-         gptel-backend (gptel-make-ollama "Ollama"
-                                          :host "localhost:11434"
-                                          :stream t
-                                          :models '(qwen2.5:7b))))
+(use-package gptel
+  :ensure t
+  :config
+  (setq gptel-model 'qwen2.5:7b
+        gptel-backend (gptel-make-ollama "Ollama"
+                        :host "localhost:11434"
+                        :stream t
+                        :models '(qwen2.5:7b))))
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -743,7 +1025,7 @@
      "138ed99a323c1b93c52f4b3726caf2bc634b79a76fa63a3d3aff76394db5f28f"
      "10e330880269244ae45ae9e02fe6f55766da9e15036e7c7f07d7ce228195deb5"
      default))
- '(my/house-dired-thumbnail-size 64)
+ '(my/house-dired-thumbnail-size 48)
  '(package-selected-packages '(pulsar)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -774,17 +1056,17 @@
   (setq vterm-toggle-scope 'project)
   (add-to-list 'display-buffer-alist
                '((lambda (buffer-or-name _)
-                     (let ((buffer (get-buffer buffer-or-name)))
-                       (with-current-buffer buffer
-                         (or (equal major-mode 'vterm-mode)
-                             (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
-                  (display-buffer-reuse-window display-buffer-at-bottom)
-                  ;;(display-buffer-reuse-window display-buffer-in-direction)
-                  ;;display-buffer-in-direction/direction/dedicated is added in emacs27
-                  ;;(direction . bottom)
-                  ;;(dedicated . t) ;dedicated is supported in emacs27
-                  (reusable-frames . visible)
-                  (window-height . 0.4))))
+                   (let ((buffer (get-buffer buffer-or-name)))
+                     (with-current-buffer buffer
+                       (or (equal major-mode 'vterm-mode)
+                           (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
+                 (display-buffer-reuse-window display-buffer-at-bottom)
+                 ;;(display-buffer-reuse-window display-buffer-in-direction)
+                 ;;display-buffer-in-direction/direction/dedicated is added in emacs27
+                 ;;(direction . bottom)
+                 ;;(dedicated . t) ;dedicated is supported in emacs27
+                 (reusable-frames . visible)
+                 (window-height . 0.4))))
 
 
 (use-package rainbow-delimiters
@@ -794,27 +1076,171 @@
 (use-package rainbow-mode
   :diminish
   :hook org-mode prog-mode)
-(use-package perspective
-  :custom
-  ;; NOTE! I have also set 'SCP =' to open the perspective menu.
-  ;; I'm only setting the additional binding because setting it
-  ;; helps suppress an annoying warning message.
-  (persp-mode-prefix-key (kbd "C-c M-p"))
-  :init 
-  (persp-mode)
+;; --- Disabled: persp-mode ---
+;; (use-package persp-mode
+;;   :custom
+;;   (persp-auto-save-opt 3)
+;;   :init
+;;   (persp-mode 1)
+;;   :config
+;;   ;; Prevent timer crash by ignoring the temporary frame
+;;   (add-hook 'persp-filter-frame-functions
+;;             (lambda (f)
+;;               (equal (frame-parameter f 'name) "*persp-temp-frame*")))
+;; 
+;;   ;; Group buffers by perspective in ibuffer
+;;   (defun persp-ibuffer-set-filter-groups ()
+;;     (setq ibuffer-filter-groups
+;;           (append (mapcar (lambda (p)
+;;                             (cons p (list (cons 'predicate
+;;                                                 `(lambda (b)
+;;                                                    (persp-contain-buffer-p (buffer-name b) (persp-get-by-name ,p)))))))
+;;                           (persp-names))
+;;                   ibuffer-saved-filter-groups))))
+;; 
+;; ;; This will group buffers by persp-name in ibuffer.
+;; (add-hook 'ibuffer-hook
+;;           (lambda ()
+;;             (when (fboundp 'persp-ibuffer-set-filter-groups)
+;;               (persp-ibuffer-set-filter-groups))
+;;             (unless (eq ibuffer-sorting-mode 'alphabetic)
+;;               (ibuffer-do-sort-by-alphabetic))))
+
+;; --- Disabled: beframe (replaced by bufferlo) ---
+;; (use-package beframe
+;;   :ensure t
+;;   :demand t
+;;   :init
+;;   (beframe-mode 1)
+;;   :config
+;;   ;; Integrate with consult-buffer if consult is loaded
+;;   (with-eval-after-load 'consult
+;;     (defface beframe-buffer
+;;       '((t :inherit font-lock-string-face))
+;;       "Face for `consult' framed buffers.")
+;;
+;;     (defvar beframe-consult-source
+;;       `(:name     "Frame-specific buffers (current frame)"
+;; 		  :narrow   ?F
+;; 		  :category buffer
+;; 		  :face     beframe-buffer
+;; 		  :history  buffer-name-history
+;; 		  :state    ,#'consult--buffer-state
+;; 		  :default  t
+;; 		  :items    ,#'beframe-buffer-names))
+;;
+;;     (add-to-list 'consult-buffer-sources 'beframe-consult-source)))
+
+;; --- Disabled: activities + activity-groups (replaced by bufferlo) ---
+;; (use-package activities
+;;   :ensure t
+;;   :demand t
+;;   :init
+;;   (setq activities-resume-into-frame 'new)
+;;   (activities-mode 1)
+;;   ;; (activities-tabs-mode 1) ; use frames, not tab-bar
+;;   :bind
+;;   (("C-x C-a C-n" . activities-new)
+;;    ("C-x C-a C-d" . activities-define)
+;;    ("C-x C-a C-s" . activities-suspend)
+;;    ("C-x C-a C-k" . activities-kill)
+;;    ("C-x C-a RET" . activities-switch)
+;;    ("C-x C-a b"   . activities-switch-buffer)
+;;    ("C-x C-a g"   . activities-revert)
+;;    ("C-x C-a l"   . activities-list)))
+;;
+;; (use-package activity-groups
+;;   :ensure nil
+;;   :load-path "lisp/"
+;;   :after activities
+;;   :demand t
+;;   :bind
+;;   (("C-x C-a C-a" . activity-groups-resume-dwim))
+;;   :commands (activity-groups-define activity-groups-resume-dwim))
+
+(use-package bufferlo
+  :ensure t
+  :demand t
+  :init
+  ;; Prefer frame bookmarks over tab-bar workflows
+  (setq bufferlo-bookmarks-auto-save-interval 0) ; no timer auto-save
+  (setq bufferlo-bookmark-frame-load-make-frame t) ; default nil
+  ;; Persist all active frame/tab bookmarks (including bookmark-set members)
+  ;; to the bookmark file when Emacs exits.
+  (setq bufferlo-bookmarks-save-at-emacs-exit 'all)
+  ;; Bufferlo defaults to `noload' at startup.  Restore saved bookmarks so
+  ;; their frame/tab associations and local buffer sets resume with Desktop.
+  (setq bufferlo-bookmarks-load-at-emacs-startup 'all)
+  (setq bufferlo-bookmark-frame-save-on-delete t) ; save when frame closes (⌘W / delete-frame)
+  ;; The modeline supplies the active frame bookmark as a purple [NAME]
+  ;; indicator on the right; suppress Bufferlo's separate Bfl[F:NAME] item.
+  (setq bufferlo-mode-line nil)
+  :bind
+  (("C-x C-a C-d" . bufferlo-bm-frame-save)
+   ("C-x C-a C-n" . make-frame-command)
+   ("C-x C-a C-s" . bufferlo-bm-frame-close-curr)
+   ("C-x C-a C-k" . bufferlo-bms-close)
+   ("C-x C-a RET" . bufferlo-bm-raise)
+   ("C-x C-a b"   . bufferlo-switch-to-buffer)
+   ("C-x C-a g"   . bufferlo-bm-frame-load-curr)
+   ("C-x C-a l"   . bufferlo-set-list)
+   ("C-x C-a G"   . bufferlo-set-save)
+   ("C-x C-a L"   . bufferlo-set-load))
   :config
-  ;; Sets a file to write to when we save states
-  (setq persp-state-default-file "~/.config/emacs/sessions"))
+  (bufferlo-mode 1)
+  ;; Remove the old item too when this configuration is reloaded while
+  ;; Bufferlo is already enabled.
+  (bufferlo--reset-mode-line)
+  (force-mode-line-update t)
+  (bufferlo-anywhere-mode 1)
+  ;; Local-first consult-buffer (same role as former beframe consult source)
+  (with-eval-after-load 'consult
+    (defvar my/bufferlo-consult--source-local-buffers
+      (list :name "Bufferlo Local Buffers"
+            :narrow ?l
+            :category 'buffer
+            :face 'consult-buffer
+            :history 'buffer-name-history
+            :state #'consult--buffer-state
+            :default t
+            :items (lambda ()
+                     (consult--buffer-query
+                      :predicate #'bufferlo-local-buffer-p
+                      :sort 'visibility
+                      :as #'buffer-name)))
+      "Local Bufferlo buffers for `consult-buffer'.")
+    (defvar my/bufferlo-consult--source-other-buffers
+      (list :name "Bufferlo Other Buffers"
+            :narrow ?o
+            :category 'buffer
+            :face 'consult-buffer
+            :history 'buffer-name-history
+            :state #'consult--buffer-state
+            :items (lambda ()
+                     (consult--buffer-query
+                      :predicate #'bufferlo-non-local-buffer-p
+                      :sort 'visibility
+                      :as #'buffer-name)))
+      "Non-local Bufferlo buffers for `consult-buffer'.")
+    (add-to-list 'consult-buffer-sources 'my/bufferlo-consult--source-other-buffers)
+    (add-to-list 'consult-buffer-sources 'my/bufferlo-consult--source-local-buffers)))
 
-;; This will group buffers by persp-name in ibuffer.
-(add-hook 'ibuffer-hook
-          (lambda ()
-            (persp-ibuffer-set-filter-groups)
-            (unless (eq ibuffer-sorting-mode 'alphabetic)
-              (ibuffer-do-sort-by-alphabetic))))
+(use-package bufferlo-load-dwim
+  :ensure nil
+  :load-path "lisp/"
+  :after bufferlo
+  :demand t
+  :bind
+  (("C-x C-a C-a" . bufferlo-load-dwim))
+  :commands bufferlo-load-dwim)
 
-;; Automatically save perspective states to file when Emacs exits.
-(add-hook 'kill-emacs-hook #'persp-state-save)
+;; Session restore: frames, buffers, window layouts
+(use-package desktop
+  :ensure nil
+  :init
+  (setq desktop-restore-frames t
+        desktop-load-locked-desktop t)
+  (desktop-save-mode 1))
 
 (global-set-key (kbd "C-=") 'text-scale-increase)
 (global-set-key (kbd "C--") 'text-scale-decrease)
@@ -876,26 +1302,27 @@
 (setq delete-by-moving-to-trash t);dired
 
 
-(use-package dashboard
-  :ensure t 
-  :init
-  (setq initial-buffer-choice 'dashboard-open)
-  (setq dashboard-set-heading-icons t)
-  (setq dashboard-set-file-icons t)
-  (setq dashboard-banner-logo-title "Emacs Is More Than A Text Editor!")
-  ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
-  (setq dashboard-startup-banner "~/.config/emacs/images/dtmacs-logo.png")  ;; use custom image as banner
-  (setq dashboard-center-content nil) ;; set to 't' for centered content
-  (setq dashboard-items '((recents . 5)
-                          (agenda . 5 )
-                          (bookmarks . 3)
-                          (projects . 3)
-                          (registers . 3)))
-  :custom 
-  (dashboard-modify-heading-icons '((recents . "file-text")
-				      (bookmarks . "book")))
-  :config
-  (dashboard-setup-startup-hook))
+;; --- Disabled: dashboard (desktop-save-mode owns session restore) ---
+;; (use-package dashboard
+;;   :ensure t 
+;;   :init
+;;   (setq initial-buffer-choice 'dashboard-open)
+;;   (setq dashboard-set-heading-icons t)
+;;   (setq dashboard-set-file-icons t)
+;;   (setq dashboard-banner-logo-title "Emacs Is More Than A Text Editor!")
+;;   ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
+;;   (setq dashboard-startup-banner "~/.config/emacs/images/dtmacs-logo.png")  ;; use custom image as banner
+;;   (setq dashboard-center-content nil) ;; set to 't' for centered content
+;;   (setq dashboard-items '((recents . 5)
+;;                           (agenda . 5 )
+;;                           (bookmarks . 3)
+;;                           (projects . 3)
+;;                           (registers . 3)))
+;;   :custom 
+;;   (dashboard-modify-heading-icons '((recents . "file-text")
+;; 				    (bookmarks . "book")))
+;;   :config
+;;   (dashboard-setup-startup-hook))
 
 
 
@@ -970,7 +1397,7 @@
  '(org-level-3 ((t (:background "#98FB98" :extend t :height 1.3))))
  '(org-level-4 ((t (:background "#98FB98" :extend t :height 1.1 :family "Monospace")))))
 
- 
+
 
 
 (defun my/org-mode-remove-stars ()
@@ -1009,7 +1436,7 @@
 ;;   ;; Disable annotations (prompts)
 ;;   (defun my-org-download-annotate-default (link) "")
 ;;   (setq org-download-annotate-function #'my-org-download-annotate-default)
-  
+
 ;;   ;; Force exactly the yyyy-MM-dd_HH-mm-ss.png timestamp format
 ;;   (defun my-org-download-fullname (dir)
 ;;     "Generate the exact timestamp filename."
@@ -1304,10 +1731,80 @@ DIMENSION is 'both (default), 'width, or 'height."
                              (append (when w `(:width ,w))
                                      (when h `(:height ,h))
                                      `(:max-width ,max-w
-                                       :max-height ,mark-graf-image-max-height))))
+						  :max-height ,mark-graf-image-max-height))))
                (ov (mark-graf-render--get-overlay start end)))
           (overlay-put ov 'display image)
           (overlay-put ov 'help-echo (format "%s\n%s" alt-text orig-path))
-          (overlay-put ov 'mark-graf-type 'image))))
+          (overlay-put ov 'mark-graf-type 'image)))
+      (advice-add 'mark-graf-render--display-image :override #'my/mark-graf-render--display-image-obsidian))))
 
-    (advice-add 'mark-graf-render--display-image :override #'my/mark-graf-render--display-image-obsidian)))
+;; Reset GC threshold after startup is complete to prevent huge memory spikes
+(add-hook 'emacs-startup-hook
+          (lambda ()
+            (setq gc-cons-threshold (* 16 1024 1024)))) ;; 16MB threshold
+
+
+(use-package treesit-auto
+  :custom
+  (treesit-auto-install t)
+  :init
+  (defvar global-treesit-auto-mode-buffers nil)
+  :config
+  (setq treesit-auto-langs '(javascript typescript tsx css html))
+  (treesit-auto-add-to-auto-mode-alist '(javascript typescript tsx css html))
+  (global-treesit-auto-mode 1))
+
+(use-package lsp-mode
+  :commands (lsp lsp-deferred)
+  :hook ((prog-mode . (lambda ()
+                        (unless (derived-mode-p 'emacs-lisp-mode 'lisp-interaction-mode)
+                          (lsp-deferred))))
+         (lsp-mode . lsp-enable-which-key-integration))
+  :custom
+  (read-process-output-max (* 1024 1024))
+  :init
+  (setq lsp-completion-provider :none)
+  (setq lsp-keymap-prefix "C-c")
+  (setq lsp-diagnostics-provider :flycheck))
+
+(use-package lsp-ui
+  :hook (lsp-mode . lsp-ui-mode))
+
+(use-package flycheck
+  :hook (lsp-mode . flycheck-mode)
+  :bind (:map flycheck-mode-map
+              ("M-n" . flycheck-previous-error)
+              ("M-p" . flycheck-next-error))
+  :custom (flycheck-display-errors-delay .3))
+
+(use-package corfu
+  :custom
+  (corfu-cycle t)
+  (corfu-auto t)
+  (corfu-auto-prefix 2)
+  (corfu-auto-delay 0)
+  (corfu-popupinfo-delay '(0.5 . 0.2))
+  (corfu-preview-current 'insert)
+  (corfu-preselect 'prompt)
+  (corfu-on-exact-match nil)
+  :bind (:map corfu-map
+              ("TAB"        . corfu-next)
+              ([tab]        . corfu-next)
+              ("S-TAB"      . corfu-previous)
+              ([backtab]    . corfu-previous)
+              ("S-<return>" . corfu-insert)
+              ("RET"        . corfu-insert))
+  :init
+  (global-corfu-mode)
+  (corfu-history-mode))
+
+;; Adds icons to the pop-up window
+(use-package nerd-icons-corfu
+  :after corfu
+  :init (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+
+(use-package apheleia
+  :hook (prog-mode . apheleia-mode)
+  :config
+  (setf (alist-get 'prettier apheleia-formatters)
+        '("prettier" "--stdin-filepath" filepath)))

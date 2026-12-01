@@ -1,0 +1,5 @@
+# This directory is a Syncthing folder marker.
+# Do not delete.
+
+folderID: naxu7-jipsr
+created: 2026-09-14T20:48:56-04:00

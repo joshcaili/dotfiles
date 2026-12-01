@@ -322,6 +322,42 @@ The following keys are recognized:
 ;;; Generated autoloads from elpaca-ui.el
 
 (register-definition-prefixes "elpaca-ui" '("elpaca-"))
+
+
+;;; Generated autoloads from extensions/elpaca-use-package.el
+
+(defvar elpaca-use-package-mode nil "\
+Non-nil if Elpaca-Use-Package mode is enabled.
+See the `elpaca-use-package-mode' command
+for a description of this minor mode.
+Setting this variable directly does not take effect;
+either customize it (see the info node `Easy Customization')
+or call the function `elpaca-use-package-mode'.")
+(custom-autoload 'elpaca-use-package-mode "extensions/elpaca-use-package" nil)
+(autoload 'elpaca-use-package-mode "extensions/elpaca-use-package" "\
+Minor mode to enable Elpaca support for `use-package'.
+
+This is a global minor mode.  If called interactively, toggle the
+`Elpaca-Use-Package mode' mode.  If the prefix argument is positive,
+enable the mode, and if it is zero or negative, disable the mode.
+
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable the
+mode if ARG is nil, omitted, or is a positive number.  Disable the mode
+if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate `(default-value \\='elpaca-use-package-mode)'.
+
+The mode's hook is called both when the mode is enabled and when it is
+disabled.
+
+(fn &optional ARG)" t)
+(register-definition-prefixes "extensions/elpaca-use-package" '("elpaca-use-package--" "use-package-"))
+
+
+;;; Generated autoloads from doc/installer.el
+
+(register-definition-prefixes "doc/installer" '("elpaca-"))
 
 ;;; End of scraped data
 

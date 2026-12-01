@@ -12,12 +12,20 @@
 
 (require 'cl-lib)
 (require 'dired)
+(require 'dired-basename-navigation)
 (require 'dirvish)
 (require 'dirvish-icons)
 (require 'nerd-icons)
+(require 'image-mode)
+(require 'evil nil t)
 
 (declare-function evil-make-overriding-map "evil-core"
                   (keymap &optional state copy))
+(declare-function wdired-get-filename "wdired" (&optional no-dir old))
+(declare-function wdired-finish-edit "wdired" ())
+(declare-function wdired-abort-changes "wdired" ())
+(declare-function evil-define-key* "evil-core"
+                  (state keymap key def &rest bindings))
 
 (defgroup my/house-dired nil
   "Browse the House hierarchy with its folder artwork."
@@ -118,21 +126,14 @@ does not wait here for future key presses."
     (define-key map (kbd "C-c -") #'my/house-dired-thumbnail-decrease)
     (define-key map (kbd "C-c 0") #'my/house-dired-thumbnail-reset)
 
-    ;; Evil normal-state keys (z+, z-, z0 and bracket navigation)
-    (define-key map (kbd "z +") #'my/house-dired-thumbnail-increase)
-    (define-key map (kbd "z =") #'my/house-dired-thumbnail-increase)
-    (define-key map (kbd "z -") #'my/house-dired-thumbnail-decrease)
-    (define-key map (kbd "z 0") #'my/house-dired-thumbnail-reset)
-    (define-key map (kbd "z i") #'my/house-toggle-avatars)
+    ;; C-c bindings remain available in every state without claiming plain
+    ;; character prefixes such as z in Wdired insert state.
     (define-key map (kbd "C-c t i") #'my/house-toggle-avatars)
     (define-key map (kbd "] t") #'my/house-dired-thumbnail-increase)
     (define-key map (kbd "[ t") #'my/house-dired-thumbnail-decrease)
     (define-key map (kbd "] 0") #'my/house-dired-thumbnail-reset)
     (define-key map (kbd "[ 0") #'my/house-dired-thumbnail-reset)
 
-    ;; Keep movement logical and drain queued repeats over tall images.
-    (define-key map (kbd "j") #'my/house-dired-next-line)
-    (define-key map (kbd "k") #'my/house-dired-previous-line)
     map))
 
 (defvar my/house-dired-thumbnail-repeat-map
@@ -153,10 +154,6 @@ does not wait here for future key presses."
     (define-key map (kbd "C-c t -") #'my/house-dired-thumbnail-decrease)
     (define-key map (kbd "C-c t 0") #'my/house-dired-thumbnail-reset)
     ;; Repeat with Evil normal keys
-    (define-key map (kbd "z +") #'my/house-dired-thumbnail-increase)
-    (define-key map (kbd "z =") #'my/house-dired-thumbnail-increase)
-    (define-key map (kbd "z -") #'my/house-dired-thumbnail-decrease)
-    (define-key map (kbd "z 0") #'my/house-dired-thumbnail-reset)
     (define-key map (kbd "] t") #'my/house-dired-thumbnail-increase)
     (define-key map (kbd "[ t") #'my/house-dired-thumbnail-decrease)
     (define-key map (kbd "] 0") #'my/house-dired-thumbnail-reset)
@@ -169,8 +166,21 @@ does not wait here for future key presses."
 (put 'my/house-dired-thumbnail-reset 'repeat-map 'my/house-dired-thumbnail-repeat-map)
 
 (with-eval-after-load 'evil
-  (evil-make-overriding-map my/house-dired-mode-map 'normal)
-  (evil-make-overriding-map my/house-dired-mode-map 'motion))
+  ;; The raw minor-mode map is active in Wdired Insert state.  Keep the
+  ;; fullscreen prefix in Evil's Normal/Motion maps only, so spaces remain
+  ;; literal filename characters while editing.
+  (define-key my/house-dired-mode-map (kbd "SPC") nil)
+  (when (fboundp 'evil-define-key*)
+    (evil-define-key* '(normal motion) my/house-dired-mode-map
+      ;; Keep movement logical and drain queued repeats over tall images.
+      ;; These must be Evil-state bindings, not raw minor-mode bindings:
+      ;; Wdired needs literal j/k in insert state for filenames.
+      (kbd "j") #'my/house-dired-next-line
+      (kbd "k") #'my/house-dired-previous-line
+      (kbd "SPC SPC") #'my/house-dired-fullscreen-image))
+  (when (fboundp 'evil-make-overriding-map)
+    (evil-make-overriding-map my/house-dired-mode-map 'normal)
+    (evil-make-overriding-map my/house-dired-mode-map 'motion)))
 
 (defun my/house-dired--plain-key-event-p (event key)
   "Return non-nil when EVENT is the unmodified character KEY."
@@ -208,7 +218,9 @@ does not wait here for future key presses."
               ;; `read-event' already put EVENT in the recording stream.  Let
               ;; the command loop process it without recording it a second time.
               (push (cons 'no-record event) unread-command-events)
-              (throw 'done nil)))))))))
+              (throw 'done nil)))))))
+    (when (derived-mode-p 'dired-mode)
+      (my/dired-move-to-basename))))
 
 (defun my/house-dired-next-line (count)
   "Move down COUNT logical Dired lines without leaking key repeats."
@@ -292,6 +304,8 @@ does not wait here for future key presses."
   "Return the preferred icon image for House FOLDER.
 
 The relative folder path is mirrored below `my/house-dired-icons-root'.
+If not found there, it falls back to checking the root of `my/house-dired-icons-root'
+for an image matching the folder's name.
 Extensions are resolved according to `my/house-dired-icon-extensions'."
   (when (and (file-directory-p folder)
              (my/house-dired--inside-root-p folder))
@@ -299,10 +313,89 @@ Extensions are resolved according to `my/house-dired-icon-extensions'."
            (base (expand-file-name relative my/house-dired-icons-root))
            (directory (file-name-directory base))
            (stem (downcase (file-name-nondirectory base)))
-           (indexed (gethash stem (my/house-dired--directory-index directory))))
-      (or (cdr indexed)
+           (indexed-mirrored (gethash stem (my/house-dired--directory-index directory)))
+           (indexed-flat (gethash stem (my/house-dired--directory-index my/house-dired-icons-root))))
+      (or (cdr indexed-mirrored)
+          (cdr indexed-flat)
           (and (file-regular-p my/house-dired-placeholder)
                my/house-dired-placeholder)))))
+
+(defun my/house-dired--image-file-p (file)
+  "Return non-nil if FILE is an image by extension."
+  (when (and file (stringp file))
+    (let ((ext (downcase (or (file-name-extension file) ""))))
+      (member ext (append '("png" "jpg" "jpeg" "webp" "gif" "svg" "bmp" "tiff" "tif")
+                          my/house-dired-icon-extensions)))))
+
+(defun my/house-dired--item-image-at-point ()
+  "Return the path to the image or folder artwork for the item at point."
+  (when-let* ((file-or-dir (dired-get-filename nil t)))
+    (if (file-directory-p file-or-dir)
+        (my/house-dired-icon-for-folder file-or-dir)
+      (when (my/house-dired--image-file-p file-or-dir)
+        file-or-dir))))
+
+(defvar-local my/house-dired--saved-window-config nil
+  "Saved window configuration before opening fullscreen image view.")
+
+(defun my/house-dired-fullscreen-quit ()
+  "Close fullscreen image view and restore the previous window layout."
+  (interactive)
+  (let ((saved my/house-dired--saved-window-config)
+        (buf (current-buffer)))
+    (kill-buffer buf)
+    (when (window-configuration-p saved)
+      (set-window-configuration saved))))
+
+(defvar my/house-dired-fullscreen-mode-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "q") #'my/house-dired-fullscreen-quit)
+    (define-key map (kbd "<escape>") #'my/house-dired-fullscreen-quit)
+    (define-key map (kbd "SPC SPC") #'my/house-dired-fullscreen-quit)
+    (define-key map (kbd "RET") #'my/house-dired-fullscreen-quit)
+    map)
+  "Keymap for `my/house-dired-fullscreen-image' viewer.")
+
+(define-minor-mode my/house-dired-fullscreen-mode
+  "Minor mode active in the fullscreen image viewer buffer."
+  :init-value nil
+  :lighter " House-Image"
+  :keymap my/house-dired-fullscreen-mode-map)
+
+(with-eval-after-load 'evil
+  (when (fboundp 'evil-define-key*)
+    (evil-define-key* '(normal motion) my/house-dired-fullscreen-mode-map
+      (kbd "q") #'my/house-dired-fullscreen-quit
+      (kbd "<escape>") #'my/house-dired-fullscreen-quit
+      (kbd "SPC SPC") #'my/house-dired-fullscreen-quit
+      (kbd "RET") #'my/house-dired-fullscreen-quit))
+  (when (fboundp 'evil-make-overriding-map)
+    (evil-make-overriding-map my/house-dired-fullscreen-mode-map 'normal)
+    (evil-make-overriding-map my/house-dired-fullscreen-mode-map 'motion)))
+
+;;;###autoload
+(defun my/house-dired-fullscreen-image ()
+  "Display the House folder artwork or image under point full-window."
+  (interactive)
+  (let ((image-path (my/house-dired--item-image-at-point)))
+    (if (not (and image-path (file-exists-p image-path)))
+        (message "No image available for item at point")
+      (let* ((orig-config (current-window-configuration))
+             (buf-name (format "*House Image: %s*" (file-name-nondirectory image-path)))
+             (buf (get-buffer-create buf-name)))
+        (with-current-buffer buf
+          (let ((inhibit-read-only t))
+            (erase-buffer)
+            (insert-file-contents-literally image-path))
+          (image-mode)
+          (setq-local my/house-dired--saved-window-config orig-config)
+          (my/house-dired-fullscreen-mode 1))
+        (switch-to-buffer buf)
+        (delete-other-windows)
+        (when (fboundp 'image-transform-fit-both)
+          (condition-case nil
+              (image-transform-fit-both)
+            (error nil)))))))
 
 (defun my/house-dired--image-string (path)
   "Return a display string for image PATH, or nil when unavailable."
@@ -373,9 +466,19 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
   (cons 'house-icons
         (remove 'house-icons (remove 'nerd-icons dirvish-attributes))))
 
+(defun my/house-dired--remove-plain-overlays ()
+  "Remove temporary avatar overlays owned by the plain/Wdired renderer."
+  (remove-overlays (point-min) (point-max)
+                   'my/house-dired-plain-overlay t))
+
 (defun my/house-dired--configure-dirvish ()
   "Install House attributes in the current Dirvish session."
   (when-let* ((session (dirvish-curr)))
+    ;; Wdired uses the plain renderer because Dirvish suspends its attribute
+    ;; renderer while filenames are editable.  Remove those temporary overlays
+    ;; whenever Dirvish takes ownership again; otherwise saving Wdired can leave
+    ;; both renderers' avatar overlays on the same filename.
+    (my/house-dired--remove-plain-overlays)
     (unless (and my/house-dired--dirvish-configured
                  (equal my/house-dired--configured-size
                         my/house-dired-thumbnail-size)
@@ -383,8 +486,6 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
                      my/house-show-avatars)
                  (cl-find 'house-icons (dv-attributes session)
                           :key #'car))
-      ;; Clear fallback overlays installed before Dirvish created its session.
-      (remove-overlays (point-min) (point-max) 'my/house-dired-overlay t)
       (setf (dv-attributes session)
             (dirvish--attrs-expand (my/house-dired--attributes)))
       (dirvish-prop :attrs (dv-attributes session))
@@ -413,6 +514,88 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
             (setq end (max end (line-end-position))))))
       (cons begin end))))
 
+(defun my/house-dired--render-file-name-at-point ()
+  "Return the on-disk file name represented by the current Dired row.
+
+Wdired's ordinary filename lookup returns the proposed, uncommitted name.
+Use its saved source name instead so an edited directory retains its House
+avatar until the edit is saved or cancelled."
+  (if (derived-mode-p 'wdired-mode)
+      (wdired-get-filename nil t)
+    (dired-get-filename nil t)))
+
+(defun my/house-dired--wdired-file-candidates (&optional abort)
+  "Return current Wdired row paths that may exist after exit.
+
+When ABORT is non-nil, only the original path can survive.  Otherwise prefer
+the proposed name, falling back to the original path if a rename fails."
+  (let ((old (ignore-errors (wdired-get-filename nil t)))
+        (new (unless abort (ignore-errors (wdired-get-filename nil nil)))))
+    (delete-dups (delq nil (if abort (list old) (list new old))))))
+
+(defun my/house-dired--capture-wdired-location (&optional abort)
+  "Capture the selected House Wdired row and viewport before exit.
+
+ABORT selects original paths because Wdired restores the old listing in that
+case."
+  (let ((buffer (current-buffer))
+        (window (selected-window)))
+    (list :buffer buffer
+          :window window
+          :point-files (my/house-dired--wdired-file-candidates abort)
+          :start-files
+          (save-excursion
+            (goto-char (window-start window))
+            (my/house-dired--wdired-file-candidates abort)))))
+
+(defun my/house-dired--goto-first-file (files)
+  "Move point to the first existing Dired row among FILES."
+  (catch 'found
+    (dolist (file files)
+      (when (dired-goto-file file)
+        (throw 'found t)))))
+
+(defun my/house-dired--restore-wdired-location (location)
+  "Restore House Dired LOCATION after Wdired returns to Dired mode."
+  (let ((buffer (plist-get location :buffer))
+        (window (plist-get location :window)))
+    (when (and (buffer-live-p buffer)
+               (window-live-p window)
+               (eq (window-buffer window) buffer))
+      (with-current-buffer buffer
+        (when (and my/house-dired-mode (derived-mode-p 'dired-mode))
+          (with-selected-window window
+            (when (my/house-dired--goto-first-file
+                   (plist-get location :start-files))
+              (set-window-start window (line-beginning-position) t))
+            (when (my/house-dired--goto-first-file
+                   (plist-get location :point-files))
+              (set-window-point window (point)))))))))
+
+(defun my/house-dired--wdired-finish-a (original &rest args)
+  "Preserve the selected House row and viewport around a Wdired save."
+  (let ((location (and my/house-dired-mode
+                       (my/house-dired--capture-wdired-location))))
+    (prog1 (apply original args)
+      (when location
+        (my/house-dired--restore-wdired-location location)))))
+
+(defun my/house-dired--wdired-abort-a (original &rest args)
+  "Preserve the selected House row and viewport around a Wdired cancel."
+  (let ((location (and my/house-dired-mode
+                       (my/house-dired--capture-wdired-location t))))
+    (prog1 (apply original args)
+      (when location
+        (my/house-dired--restore-wdired-location location)))))
+
+(unless (advice-member-p #'my/house-dired--wdired-finish-a
+                         #'wdired-finish-edit)
+  (advice-add #'wdired-finish-edit :around #'my/house-dired--wdired-finish-a))
+
+(unless (advice-member-p #'my/house-dired--wdired-abort-a
+                         #'wdired-abort-changes)
+  (advice-add #'wdired-abort-changes :around #'my/house-dired--wdired-abort-a))
+
 (defun my/house-dired--render-plain-dired ()
   "Render visible House icons outside Dirvish's attribute renderer."
   (remove-overlays (point-min) (point-max) 'my/house-dired-overlay t)
@@ -420,7 +603,7 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
     (save-excursion
       (goto-char (car bounds))
       (while (< (point) (cdr bounds))
-        (when-let* ((file-name (dired-get-filename nil t))
+        (when-let* ((file-name (my/house-dired--render-file-name-at-point))
                     (filename-position (dired-move-to-filename))
                     (display-name (file-name-nondirectory
                                    (directory-file-name file-name))))
@@ -430,7 +613,8 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
                  (overlay (make-overlay (1- filename-position)
                                         filename-position)))
             (overlay-put overlay 'after-string icon)
-            (overlay-put overlay 'my/house-dired-overlay t)))
+            (overlay-put overlay 'my/house-dired-overlay t)
+            (overlay-put overlay 'my/house-dired-plain-overlay t)))
         (forward-line 1)))))
 
 (defun my/house-dired--cancel-viewport-timer ()
@@ -545,8 +729,8 @@ When avatars are enabled and DIRECTORY-P is non-nil, use House artwork."
   (when-let* ((window (active-minibuffer-window))
               (buffer (window-buffer window)))
     (with-current-buffer buffer
-      (when (and (boundp 'my/consult-dir--active)
-                 my/consult-dir--active
+      (when (and (boundp 'consult-move--active)
+                 consult-move--active
                  (fboundp 'vertico--exhibit))
         (vertico--exhibit)))))
 

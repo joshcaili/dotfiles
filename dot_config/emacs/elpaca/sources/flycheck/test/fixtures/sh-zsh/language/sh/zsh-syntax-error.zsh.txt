@@ -1,0 +1,1 @@
+zsh-syntax-error.zsh:5: parse error near `fi'

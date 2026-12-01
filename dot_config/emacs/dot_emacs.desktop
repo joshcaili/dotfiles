@@ -1,0 +1,151 @@
+;; -*- mode: emacs-lisp; lexical-binding:t; coding: utf-8-emacs; -*-
+;; --------------------------------------------------------------------------
+;; Desktop File for Emacs
+;; --------------------------------------------------------------------------
+;; Created Wed Sep 16 00:40:11 2026
+;; Desktop file format version 208
+;; Emacs version 30.2
+
+;; Global section:
+(setq desktop-saved-frameset [frameset 1 (27306 7595 211513 0) (desktop . "208") "jesh@MacBookPro" nil nil ((((minibuffer . t) (fontsize . 0) (font . "-*-Brass Mono Code-bold-normal-normal-*-13-*-*-*-p-0-iso10646-1") (border-width . 0) (internal-border-width . 15) (child-frame-border-width) (right-divider-width . 30) (bottom-divider-width . 0) (vertical-scroll-bars) (horizontal-scroll-bars) (foreground-color . "#000000") (background-color . "#fbf7f0") (line-spacing) (left-fringe . 8) (right-fringe . 8) (no-special-glyphs) (undecorated) (undecorated-round . t) (ns-appearance) (ns-transparent-titlebar) (z-group) (no-focus-on-map) (no-accept-focus) (menu-bar-lines . 0) (tab-bar-lines . 0) (tool-bar-lines . 0) (title) (inhibit-double-buffering) (icon-type) (auto-raise) (auto-lower) (cursor-type . box) (scroll-bar-width . 8) (scroll-bar-height . 17) (alpha) (alpha-background) (fullscreen) (scroll-bar-foreground . "#9f9690") (scroll-bar-background . "#fbf7f0") (display-type . color) (background-mode . light) (cursor-color . "#d00000") (font-parameter . "Brass Mono Code-13:weight=bold") (environment) (display . "MacBookPro") (visibility . t) (last-focus-update . t) (tabs (current-tab (name . ".gitignore") (explicit-name))) (bufferlo-bookmark-frame-name . "CSC") (frameset--id . "E6C9-C140-95AA-FF8C") (frameset--mini t . t) (modeline . t) (unsplittable) (icon-name) (explicit-name) (tool-bar-position . top) (height . 70) (width . 209) (left . 1511) (top . 950)) ((min-height . 4) (min-width . 10) (min-height-ignore . 3) (min-width-ignore . 5) (min-height-safe . 1) (min-width-safe . 2) (min-pixel-height . 52) (min-pixel-width . 70) (min-pixel-height-ignore . 39) (min-pixel-width-ignore . 35) (min-pixel-height-safe . 13) (min-pixel-width-safe . 14)) leaf (pixel-width . 1479) (pixel-height . 897) (total-width . 211) (total-height . 69) (normal-height . 1.0) (normal-width . 1.0) (buffer ".gitignore" (selected) (hscroll . 0) (fringes 8 8 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 1) (start . 1)) (prev-buffers (".gitignore" 1 1) ("*scratch*" 1 1)) (bufferlo-buffer-list (".gitignore" " *Minibuf-1*" "*Messages*" " *which-key*" "PermaDownload" "elpa" "*Embark Export: consult-move - attachments*" "2026-04-08_20-41-51" "2023 SpringAcademic Calendar _ Hunter College.pdf" "20251220182225.pdf" ".localized" "init.el" "SharedVault" "todo.md" " *Echo Area 1*" " *Echo Area 0*" " elpaca--read-file" " *elpaca--finalize-queue*" " *code-converting-work*" " *code-conversion-work*" " *elpaca-activate*" " *elpaca--dependencies*" " *Minibuf-0*" "*scratch*"))))])
+(setq desktop-missing-file-warning nil)
+(setq tags-file-name nil)
+(setq tags-table-list nil)
+(setq search-ring '(#("." 0 1 (isearch-case-fold-search t isearch-regexp-function nil))))
+(setq regexp-search-ring '(#("minifile" 0 8 (isearch-case-fold-search nil)) #("jjjhhh" 0 6 (isearch-case-fold-search t)) #("storag" 0 6 (isearch-case-fold-search t)) #("todo" 0 4 (isearch-case-fold-search t)) #("consult" 0 7 (isearch-case-fold-search t)) #("embark" 0 6 (isearch-case-fold-search t)) #("make-frame" 0 10 (isearch-case-fold-search t)) #("bufferlo" 0 8 (isearch-case-fold-search t)) #("\\<:\\>" 0 5 (isearch-case-fold-search nil)) "" #("scroll" 0 6 (isearch-case-fold-search t)) #("scroll-mar" 0 10 (isearch-case-fold-search t)) #("margin" 0 6 (isearch-case-fold-search t)) #("scroll zz" 0 9 (isearch-case-fold-search t)) #("threshold" 0 9 (isearch-case-fold-search t)) #("train" 0 5 (isearch-case-fold-search t))))
+(setq register-alist '((108) (120) (113 . [105 113 escape])))
+(setq file-name-history '("~/dev/" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/attachments/got/" "~/PermaDownload/SharedVault/Storage/attachments/1787109153859.png" "~/PermaDownload/SharedVault/Storage/ai.md" "priorityreorder.md" "attachments/1788477962481.png" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/SharedVault/Storage/questionstoaskgemini.md" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/SharedVault/Storage/" "todo.md" "Storage/test.md" "~/.config/emacs/init.el" "~/PermaDownload/" "IgnoreTag/Car/" "House/Car/" "~/PermaDownload/" "~/.config/emacs/elpa/" "/Users/jesh/PermaDownload/SharedVault/House/" "~/.config/emacs/init.el" "House/floor1/2026-04-08_20-41-51/" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/SharedVault/Storage/questionstoaskgemini.md" "~/.config/emacs/init.el" "~/.config/emacs/elpa/archives/" "~/.config/emacs/elpa/" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "leetcode/valid-parentheses-visualizer/node_modules/safer-buffer/tests.js" "~/PermaDownload/" "~/PermaDownload/SharedVault/House/" "~/PermaDownload/SharedVault/.vimrc" "~/PermaDownload/SharedVault/spacekeys.yml" "~/PermaDownload/SharedVault/Storage/" "IgnoreTag/Uni/latextest2.md" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/" "~/PermaDownload/SharedVault/" "/Users/jesh/PermaDownload/SharedVault/House/" "~/PermaDownload/SharedVault/Storage/" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/test.md" "~/PermaDownload/SharedVault/spacekeys.yml" "~/.config/emacs/init.el" "~/dev/" "~/PermaDownload/" "~/dev/" "~/PermaDownload/" "~/PermaDownload/SharedVault/Storage/" "~/PermaDownload/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/SharedVault/Storage/" "~/PermaDownload/SharedVault/House/" "~/PermaDownload/SharedVault/" "~/PermaDownload/" "~/dev/__pycache__/" "~/PermaDownload/SharedVault/Storage/" "~/PermaDownload/SharedVault/Storage/todo.md" "~/dev/MATLAB/" "~_lp/" "~/dev/CSC326/Lab 3/" "~/PermaDownload/" "~/dev/" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/PermaDownload/SharedVault/Storage/todo.md" "~/.config/emacs/init.el" "~/Documents/GitHub/CSC436-Session-3-Code/data.js" "~/.config/emacs/init.el" "~/Documents/GitHub/CSC436-Session-3-Code/index.html" "~/Documents/GitHub/CSC436-Session-3-Code/" "~/Documents/GitHub/CSC436-Session-3-Code" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/SharedVault/House/shed/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/SharedVault/Storage/todo.md" "~/PermaDownload/SharedVault/House/MiscETCnotlosttho/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/floor2/BathroomUpper/" "~/PermaDownload/SharedVault/House/floor2/" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/floor2/" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/Lost/" "~/PermaDownload/SharedVault/House/floor1/" "~/PermaDownload/SharedVault/House/floor2/"))
+
+;; Buffer section -- buffers listed in same order as in buffer list:
+(desktop-create-buffer 208
+  "/Users/jesh/.config/karabiner/.gitignore"
+  ".gitignore"
+  'fundamental-mode
+  '(corfu-mode drag-stuff-mode evil-motion-trainer-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  nil
+  nil
+  '((buffer-display-time 27306 7533 532754 0) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/PermaDownload/SharedVault/Storage/todo.md"
+  "todo.md"
+  'fundamental-mode
+  '(corfu-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  820
+  '(744 nil)
+  nil
+  nil
+  '((buffer-display-time 27306 7263 801672 376000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (746 1 1 1 1 1 1))))
+
+(desktop-create-buffer 208
+  nil
+  "SharedVault"
+  'dired-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode dired-hide-details-mode)
+  1100
+  '(1042 nil)
+  t
+  '("/Users/jesh/PermaDownload/SharedVault/")
+  '((buffer-display-time 27305 1975 339060 3000) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1020 1085))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/emacs/init.el"
+  "init.el"
+  'emacs-lisp-mode
+  '(corfu-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode eldoc-mode font-lock-mode evil-local-mode)
+  11287
+  '(11287 nil)
+  nil
+  nil
+  '((buffer-display-time 27304 65051 231289 4000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (11287 11247 11123 11281 11268 11199 11188 11281 11268 11199 11188 11281 11268 11199 11188 11334))))
+
+(desktop-create-buffer 208
+  "/Users/.localized"
+  ".localized"
+  'fundamental-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode font-lock-mode evil-local-mode)
+  1
+  '(nil nil)
+  t
+  nil
+  '((buffer-display-time 27304 58428 445391 839000) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/PermaDownload/SharedVault/attachments/CSI/20251220182225.pdf"
+  "20251220182225.pdf"
+  'fundamental-mode
+  '(corfu-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode font-lock-mode evil-local-mode)
+  1
+  '(nil nil)
+  nil
+  nil
+  '((buffer-display-time 27304 57658 45676 298000) (buffer-file-coding-system . no-conversion) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/PermaDownload/SharedVault/attachments/CSI/2023 SpringAcademic Calendar _ Hunter College.pdf"
+  "2023 SpringAcademic Calendar _ Hunter College.pdf"
+  'fundamental-mode
+  '(corfu-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode font-lock-mode evil-local-mode)
+  1
+  '(nil nil)
+  nil
+  nil
+  '((buffer-display-time 27304 59024 809041 839000) (buffer-file-coding-system . no-conversion) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "2026-04-08_20-41-51"
+  'dired-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode dired-hide-details-mode font-lock-mode evil-local-mode)
+  76
+  '(1 nil)
+  t
+  '("/Users/jesh/PermaDownload/SharedVault/House/floor1/2026-04-08_20-41-51/")
+  '((buffer-display-time 27304 57131 428519 799000) (overwrite-mode) (truncate-lines))
+  '((mark-ring (75))))
+
+(desktop-create-buffer 208
+  nil
+  "*Embark Export: consult-move - attachments*"
+  'dired-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode dired-hide-details-mode font-lock-mode evil-local-mode)
+  144
+  '(1 nil)
+  t
+  '(("/Users/jesh/PermaDownload/SharedVault/Storage/" "attachments" "DownloadedAttachments/CLX 2026-04-13 at 17.46.46@2x.png"))
+  '((buffer-display-time 27304 35593 858319 9000) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1 1 1))))
+
+(desktop-create-buffer 208
+  nil
+  "elpa"
+  'dired-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode font-lock-mode dired-hide-details-mode evil-local-mode)
+  184
+  '(184 nil)
+  t
+  '("/Users/jesh/.config/emacs/elpa/")
+  '((buffer-display-time 27304 208 119877 470000) (overwrite-mode) (truncate-lines))
+  '((mark-ring (184 184))))
+
+(desktop-create-buffer 208
+  nil
+  "PermaDownload"
+  'dired-mode
+  '(drag-stuff-mode visual-line-mode display-line-numbers-mode evil-motion-trainer-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode dired-hide-details-mode)
+  475
+  '(475 nil)
+  t
+  '("/Users/jesh/PermaDownload/")
+  '((buffer-display-time 27306 7277 12507 0) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+

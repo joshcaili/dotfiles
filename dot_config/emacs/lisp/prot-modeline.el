@@ -153,6 +153,16 @@ package).")
   "Face for modeline indicators with a background."
   :group 'prot-modeline-faces)
 
+(defface prot-modeline-indicator-magenta-bg-inactive
+  '((default :inherit (mode-line-inactive prot-modeline-indicator-button))
+    (((class color) (min-colors 88) (background light))
+     :background "#c8a0d5" :foreground "#4b245b")
+    (((class color) (min-colors 88) (background dark))
+     :background "#765582" :foreground "#e6d2ed")
+    (t :inherit mode-line-inactive))
+  "A subdued variant of `prot-modeline-indicator-magenta-bg'."
+  :group 'prot-modeline-faces)
+
 (defface prot-modeline-indicator-cyan
   '((default :inherit bold)
     (((class color) (min-colors 88) (background light))
@@ -225,6 +235,40 @@ Also see `prot-modeline-string-abbreviate'."
             last-component
           (concat first-component "-" last-component)))
     str))
+
+;;;; Activity (activities.el) — unused while on bufferlo
+
+(defvar-local prot-modeline-activity
+    '(:eval
+      (when (and (fboundp 'activities-current)
+                 (activities-current))
+        (propertize
+         (format " %s " (activities-name-for (activities-current)))
+         'face 'prot-modeline-indicator-magenta-bg
+         'mouse-face 'mode-line-highlight
+         'help-echo "Current Activities frame")))
+  "Mode line construct displaying the current Activities name.
+Unused while Bufferlo owns workspace labels.")
+
+;;;; Bufferlo frame bookmark
+
+(defvar-local prot-modeline-bufferlo
+    '(:eval
+      (when (bound-and-true-p bufferlo-mode)
+        (let ((name (frame-parameter nil 'bufferlo-bookmark-frame-name)))
+          (when name
+            (let ((face (if (not (eq (frame-focus-state
+                                      (window-frame (selected-window)))
+                                     nil))
+                            'prot-modeline-indicator-magenta-bg
+                          'prot-modeline-indicator-magenta-bg-inactive)))
+              (propertize
+               (format "[%s]" name)
+               'face face
+               'mouse-face 'mode-line-highlight
+               'help-echo (format "Bufferlo frame bookmark: %s" name)))))))
+  "Mode line construct displaying the active Bufferlo frame bookmark.
+Shows only [NAME] when the current frame has a bookmark.")
 
 ;;;; Keyboard macro indicator
 
@@ -620,6 +664,8 @@ Specific to the current window's mode line.")
                      prot-modeline-input-method
                      prot-modeline-buffer-status
                      prot-modeline-evil
+                     prot-modeline-activity
+                     prot-modeline-bufferlo
                      prot-modeline-buffer-identification
                      prot-modeline-major-mode
                      prot-modeline-process

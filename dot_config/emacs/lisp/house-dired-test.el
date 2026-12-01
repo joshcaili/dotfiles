@@ -1,6 +1,7 @@
 ;;; house-dired-test.el --- Tests for House Dired -*- lexical-binding: t; -*-
 
 (require 'ert)
+(require 'wdired)
 (require 'house-dired)
 
 (defmacro my/house-dired-test--with-tree (&rest body)
@@ -56,6 +57,11 @@
       (should (equal (my/house-dired-icon-for-folder folder)
                      my/house-dired-placeholder)))))
 
+(ert-deftest my/house-dired-attributes-replace-ordinary-file-icons ()
+  (let ((dirvish-attributes '(nerd-icons file-size)))
+    (should (equal (my/house-dired--attributes)
+                   '(house-icons file-size)))))
+
 (ert-deftest my/house-dired-rejects-folders-outside-house ()
   (my/house-dired-test--with-tree
     (let ((folder (expand-file-name "Elsewhere" temporary-root)))
@@ -82,10 +88,10 @@
         (should (= (line-number-at-pos) 2))
         (my/house-dired-previous-line 1)
         (should (= (line-number-at-pos) 1))))
-    (should (eq (lookup-key my/house-dired-mode-map (kbd "j"))
-                #'my/house-dired-next-line))
-    (should (eq (lookup-key my/house-dired-mode-map (kbd "k"))
-                #'my/house-dired-previous-line))))
+    ;; j/k are defined only in Evil normal/motion states, so Wdired insert
+    ;; state receives literal filename characters.
+    (should-not (lookup-key my/house-dired-mode-map (kbd "j")))
+    (should-not (lookup-key my/house-dired-mode-map (kbd "k")))))
 
 (ert-deftest my/house-dired-navigation-consumes-a-whole-repeat-burst ()
   (with-temp-buffer
@@ -239,12 +245,7 @@
                       #'my/house-dired-thumbnail-decrease))
           (should (eq (lookup-key my/house-dired-mode-map (kbd "C-c t 0"))
                       #'my/house-dired-thumbnail-reset))
-          (should (eq (lookup-key my/house-dired-mode-map (kbd "z +"))
-                      #'my/house-dired-thumbnail-increase))
-          (should (eq (lookup-key my/house-dired-mode-map (kbd "z -"))
-                      #'my/house-dired-thumbnail-decrease))
-          (should (eq (lookup-key my/house-dired-mode-map (kbd "z 0"))
-                      #'my/house-dired-thumbnail-reset))
+          (should-not (lookup-key my/house-dired-mode-map (kbd "z")))
           (should (eq (lookup-key my/house-dired-mode-map (kbd "] t"))
                       #'my/house-dired-thumbnail-increase))
           (should (eq (lookup-key my/house-dired-mode-map (kbd "[ t"))
@@ -281,6 +282,115 @@
                 (should (< count 100)))))
         (set-window-buffer (selected-window) previous)
         (kill-buffer buffer)))))
+
+(ert-deftest my/house-dired-wdired-edited-row-keeps-its-original-avatar ()
+  "Wdired refreshes must resolve artwork from the source directory."
+  (my/house-dired-test--with-tree
+    (let* ((folder (expand-file-name "Kitchen" my/house-dired-root))
+           (buffer nil)
+           (previous (window-buffer (selected-window)))
+           rendered-file)
+      (make-directory folder)
+      (unwind-protect
+          (progn
+            (setq buffer (dired-noselect my/house-dired-root))
+            (set-window-buffer (selected-window) buffer)
+            (with-current-buffer buffer
+              (goto-char (point-min))
+              (re-search-forward "Kitchen")
+              (beginning-of-line)
+              (wdired-change-to-wdired-mode)
+              (dired-move-to-filename)
+              (insert "Renamed ")
+              (let ((bounds (cons (point-min) (point-max))))
+                (cl-letf (((symbol-function #'my/house-dired--viewport-bounds)
+                           (lambda () bounds))
+                          ((symbol-function #'my/house-dired--icon-string)
+                           (lambda (file-name _display-name _directory-p)
+                             (setq rendered-file file-name)
+                             "ICON")))
+                  (my/house-dired--render-plain-dired)))
+              (should (equal rendered-file folder))
+              (should (equal (wdired-get-filename nil t) folder))
+              (should-not (file-exists-p (dired-get-filename nil t)))))
+        (set-window-buffer (selected-window) previous)
+        (when (buffer-live-p buffer)
+          (with-current-buffer buffer (set-buffer-modified-p nil))
+          (kill-buffer buffer))))))
+
+(ert-deftest my/house-dired-wdired-save-keeps-point-on-renamed-row ()
+  "Saving a House Wdired rename keeps point on the renamed directory."
+  (my/house-dired-test--with-tree
+    (let* ((folder (expand-file-name "Kitchen" my/house-dired-root))
+           (buffer nil)
+           (previous (window-buffer (selected-window))))
+      (make-directory folder)
+      (unwind-protect
+          (progn
+            (setq buffer (dired-noselect my/house-dired-root))
+            (set-window-buffer (selected-window) buffer)
+            (with-current-buffer buffer
+              (my/house-dired-mode 1)
+              (goto-char (point-min))
+              (re-search-forward "Kitchen")
+              (beginning-of-line)
+              (wdired-change-to-wdired-mode)
+              (dired-move-to-filename)
+              (insert "Renamed ")
+              (let ((renamed (wdired-get-filename)))
+                (wdired-finish-edit)
+                (should (derived-mode-p 'dired-mode))
+                (should (equal (dired-get-filename nil t) renamed))
+                (should (equal (with-selected-window (selected-window)
+                                 (dired-get-filename nil t))
+                               renamed)))))
+        (set-window-buffer (selected-window) previous)
+        (when (buffer-live-p buffer)
+          (with-current-buffer buffer (set-buffer-modified-p nil))
+          (kill-buffer buffer))))))
+
+(ert-deftest my/house-dired-dirvish-return-removes-wdired-overlays ()
+  "Saving Wdired must not retain its fallback avatar beside Dirvish's avatar."
+  (with-temp-buffer
+    (insert "  folder\n")
+    (let ((wdired-overlay (make-overlay (point-min) (1+ (point-min))))
+          (dirvish-overlay (make-overlay (1+ (point-min))
+                                         (+ 2 (point-min)))))
+      (overlay-put wdired-overlay 'my/house-dired-overlay t)
+      (overlay-put wdired-overlay 'my/house-dired-plain-overlay t)
+      (overlay-put dirvish-overlay 'my/house-dired-overlay t)
+      (my/house-dired--remove-plain-overlays)
+      (should-not (overlay-buffer wdired-overlay))
+      (should (overlay-buffer dirvish-overlay)))))
+
+(ert-deftest my/house-dired-space-space-bound-to-fullscreen ()
+  (should-not (evil-lookup-key my/house-dired-mode-map (kbd "SPC SPC")))
+  (when (fboundp 'evil-get-auxiliary-keymap)
+    (let ((normal-map (evil-get-auxiliary-keymap
+                       my/house-dired-mode-map 'normal)))
+      (should (eq (evil-lookup-key normal-map (kbd "SPC SPC"))
+                  #'my/house-dired-fullscreen-image)))))
+
+(ert-deftest my/house-dired-item-image-at-point-resolution ()
+  (my/house-dired-test--with-tree
+    (let* ((folder (expand-file-name "Bedroom" my/house-dired-root))
+           (icon (expand-file-name "Bedroom.png" my/house-dired-icons-root))
+           (img-file (expand-file-name "photo.webp" my/house-dired-root))
+           (txt-file (expand-file-name "notes.txt" my/house-dired-root)))
+      (make-directory folder t)
+      (make-directory (file-name-directory icon) t)
+      (write-region "icon" nil icon nil 'silent)
+      (write-region "image" nil img-file nil 'silent)
+      (write-region "text" nil txt-file nil 'silent)
+      ;; Test folder resolution
+      (cl-letf (((symbol-function 'dired-get-filename) (lambda (&rest _) folder)))
+        (should (equal (my/house-dired--item-image-at-point) icon)))
+      ;; Test image file resolution
+      (cl-letf (((symbol-function 'dired-get-filename) (lambda (&rest _) img-file)))
+        (should (equal (my/house-dired--item-image-at-point) img-file)))
+      ;; Test plain file resolution (nil)
+      (cl-letf (((symbol-function 'dired-get-filename) (lambda (&rest _) txt-file)))
+        (should (null (my/house-dired--item-image-at-point)))))))
 
 (provide 'house-dired-test)
 ;;; house-dired-test.el ends here

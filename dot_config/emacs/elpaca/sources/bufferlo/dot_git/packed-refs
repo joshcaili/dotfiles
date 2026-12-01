@@ -1,0 +1,24 @@
+# pack-refs with: peeled fully-peeled sorted 
+19f884b58585195484f8f1a58826112e9dfcb61c refs/remotes/origin/fix-tab-group-restore
+8fd19b22756754239d5b9e0655c350410e5a8d05 refs/remotes/origin/florommel-bufferlo-bookmark-buffer-handler-functions
+fc0194b24abcad13ec3d990d76059876a27ddd15 refs/remotes/origin/florommel-compat-cleanup
+38fff61aed975c998155bbcbab769834235e0b84 refs/remotes/origin/florommel/fix-temp-buffer-macro
+1ab597c021ee33511fdaad942cc6dd5ac064f6ba refs/remotes/origin/main
+8e052ecb08b4920f1a8836bf16c6985cd4ed747b refs/tags/0.2
+^931b9ee3462164d6541d3b6078c46eb75f962592
+36460524abe02ec45ceb34383f707bee70cbbc48 refs/tags/0.3
+^02de3c5e3ae47c152997ced2f92341a1ffe23ef6
+f2ea4f07b87a168bf35ea57d780a7efdcd4ba18f refs/tags/0.4
+^c516fd8e4a9fe2d46a35bba8b5b07a4df0d078df
+6b1c40446634be610987ea9c2a9b1f4ae170b742 refs/tags/0.5
+^aa0129986f81e4d630c3cf41c9636cf0a72fdc91
+a0bd88742239cf77b00e047b0ac9e9441b901bf2 refs/tags/0.6
+^90ba743101424b7dd98dc773aedcfc3ee08df05a
+9b4cb299431f157710c955acd6eccd5984fb7824 refs/tags/0.7
+^9a856826bbf4f8e60263274d000e231a4c8c53bf
+1c63eedb83414fbb7718597d516ae4c37be05ae2 refs/tags/0.8
+^44f0ca8ef39f201ec929bd68462cb66ff6b442b4
+a4c11f03ec86ae16ba6e3c60d58449f94f78962f refs/tags/1.1
+^2c3c5ec3d3eec20efbf23b08ecf78c9d174bdcd8
+b5ab1d0a11d20daa31bf599c6839c11a2e3fbaff refs/tags/1.2
+^8fc587ba341b2ec8189b4d948accc90140469147
