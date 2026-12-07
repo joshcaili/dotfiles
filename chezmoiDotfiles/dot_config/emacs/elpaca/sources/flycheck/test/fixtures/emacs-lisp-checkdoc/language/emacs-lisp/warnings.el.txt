@@ -1,0 +1,5 @@
+
+
+
+*** warnings.el: checkdoc-current-buffer
+warnings.el:12: First sentence should end with punctuation

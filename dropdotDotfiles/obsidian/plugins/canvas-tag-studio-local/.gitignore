@@ -1,0 +1,17 @@
+# Runtime data and recovery exports
+house-icon-repair-backups/
+tagstudio_compat*.json
+tagstudio_compat.backup_*.json
+tagstudio_canvas_entry_names_pre_*.json
+tagstudio_entry_names_before_clear_*.json
+
+# Local installation state and maintenance exports (already tracked files stay tracked)
+node_modules/
+.DS_Store
+data.json
+*.db
+neo4j-connection.json
+entry-recovery-*.json
+tagged-repair-*.json
+tagstudio_migrated_v*.json
+house-migration-*.report.json

@@ -1,0 +1,13 @@
+# Target labels
+ libvterm
+# Source files and their labels
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/libvterm
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/libvterm.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/libvterm-complete.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-build.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-configure.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-download.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-install.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-mkdir.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-patch.rule
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/libvterm-prefix/src/libvterm-stamp/libvterm-update.rule

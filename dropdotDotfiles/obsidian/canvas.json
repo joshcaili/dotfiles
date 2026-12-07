@@ -1,0 +1,10 @@
+{
+  "snapToObjects": false,
+  "snapToGrid": false,
+  "defaultWheelBehavior": "pan",
+  "cardLabelVisibility": "hover",
+  "zoomBreakpoint": 0.97,
+  "defaultModDragBehavior": "group",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Storage"
+}

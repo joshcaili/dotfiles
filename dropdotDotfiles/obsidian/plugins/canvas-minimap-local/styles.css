@@ -1,0 +1,123 @@
+#_minimap_,
+#_minimap_toolbar_ {
+  --minimap-toolbar-space: calc(var(--minimap-toolbar-height, 0px) + var(--minimap-toolbar-gap, 0px));
+  --minimap-fitted-width: min(var(--minimap-width), 100%);
+  --minimap-fitted-height: min(var(--minimap-height), max(0px, 100% - var(--minimap-toolbar-space)));
+}
+
+#_minimap_ {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--minimap-fitted-width);
+  height: var(--minimap-fitted-height);
+  z-index: 1000;
+  background-color: #f3f0e9;
+  /* Keep the border inside the fitted area, even when a dimension is zero. */
+  box-shadow: inset 0 0 0 1px black;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#_minimap_[data-side^="top-"] {
+  top: var(--minimap-toolbar-space);
+}
+
+#_minimap_[data-side^="bottom-"] {
+  bottom: 0;
+}
+
+#_minimap_[data-side$="-left"] {
+  left: 0;
+}
+
+#_minimap_[data-side$="-right"] {
+  right: 0;
+}
+
+#_minimap_[data-full-viewport] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  /* The full map sits inside the Canvas wrapper, below its native controls. */
+  z-index: calc(var(--layer-cover, 5) - 1);
+}
+
+#_minimap_ > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#_minimap_ > .minimap-group-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-weight: 700;
+  --minimap-label-halo: black;
+}
+
+#_minimap_ .minimap-group-label-slot {
+  position: absolute;
+  box-sizing: border-box;
+  padding: var(--minimap-label-padding);
+  overflow: hidden;
+}
+
+#_minimap_ .minimap-group-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--minimap-label-lines);
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow:
+    -1px -1px var(--minimap-label-halo), 0 -1px var(--minimap-label-halo), 1px -1px var(--minimap-label-halo),
+    -1px 0 var(--minimap-label-halo), 1px 0 var(--minimap-label-halo),
+    -1px 1px var(--minimap-label-halo), 0 1px var(--minimap-label-halo), 1px 1px var(--minimap-label-halo);
+}
+
+#_minimap_toolbar_ {
+  position: absolute;
+  inset: auto;
+  left: 0;
+  width: max-content;
+  max-width: 100%;
+  z-index: 1001;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+}
+
+#_minimap_toolbar_[data-side$="-right"] {
+  left: calc(100% - var(--minimap-fitted-width));
+}
+
+#_minimap_toolbar_[data-side^="top-"] {
+  top: 0;
+}
+
+#_minimap_toolbar_[data-side^="bottom-"] {
+  bottom: calc(var(--minimap-fitted-height) + var(--minimap-toolbar-gap, 0px));
+}
+
+#_minimap_toolbar_[data-full-viewport] {
+  inset: 0 auto auto 0;
+}
+
+#_minimap_toolbar_ .canvas-control-group {
+  flex-direction: row;
+}
+
+.canvas-wrapper[data-minimap-hide-toolbar] .canvas-controls {
+  display: none !important;
+}
+
+/* Let trackpad, wheel, and drag input reach the canvas beneath the minimap. */
+#_minimap_,
+#_minimap_ > svg {
+  pointer-events: none;
+}

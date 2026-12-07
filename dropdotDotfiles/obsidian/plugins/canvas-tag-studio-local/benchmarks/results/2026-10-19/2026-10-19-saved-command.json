@@ -1,0 +1,231 @@
+{
+  "environment": "Real Ladybug WASM, isolated in-memory copies of tagstudio_compat.json; no user writes or browser painting",
+  "tags": 1772,
+  "entries": 1674,
+  "results": [
+    {
+      "implementation": "before",
+      "operation": "four unchanged sidebar entry lookups",
+      "milliseconds": 520.757,
+      "commits": 4,
+      "projectionReads": 4,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 520.757,
+          "commits": 4,
+          "projectionReads": 4,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 625.232,
+          "commits": 4,
+          "projectionReads": 4,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 473.413,
+          "commits": 4,
+          "projectionReads": 4,
+          "sidebarRefreshes": 0
+        }
+      ]
+    },
+    {
+      "implementation": "before",
+      "operation": "saved relation picker names",
+      "milliseconds": 446.202,
+      "commits": 0,
+      "projectionReads": 0,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 451.813,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 446.202,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 444.269,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        }
+      ]
+    },
+    {
+      "implementation": "before",
+      "operation": "saved tag command and repeated sidebar ensures",
+      "milliseconds": 793.412,
+      "commits": 5,
+      "projectionReads": 5,
+      "sidebarRefreshes": 2,
+      "samples": [
+        {
+          "milliseconds": 820.542,
+          "commits": 5,
+          "projectionReads": 5,
+          "sidebarRefreshes": 2
+        },
+        {
+          "milliseconds": 784.142,
+          "commits": 5,
+          "projectionReads": 5,
+          "sidebarRefreshes": 2
+        },
+        {
+          "milliseconds": 793.412,
+          "commits": 5,
+          "projectionReads": 5,
+          "sidebarRefreshes": 2
+        }
+      ]
+    },
+    {
+      "implementation": "before",
+      "operation": "single native membership edit",
+      "milliseconds": 326.837,
+      "commits": 1,
+      "projectionReads": 1,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 326.837,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 343.227,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 302.48,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        }
+      ]
+    },
+    {
+      "implementation": "after",
+      "operation": "four unchanged sidebar entry lookups",
+      "milliseconds": 1.469,
+      "commits": 0,
+      "projectionReads": 0,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 1.537,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 1.469,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 1.46,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        }
+      ]
+    },
+    {
+      "implementation": "after",
+      "operation": "saved relation picker names",
+      "milliseconds": 2.056,
+      "commits": 0,
+      "projectionReads": 0,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 2.059,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 2.056,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 1.917,
+          "commits": 0,
+          "projectionReads": 0,
+          "sidebarRefreshes": 0
+        }
+      ]
+    },
+    {
+      "implementation": "after",
+      "operation": "saved tag command and repeated sidebar ensures",
+      "milliseconds": 195.386,
+      "commits": 1,
+      "projectionReads": 1,
+      "sidebarRefreshes": 2,
+      "samples": [
+        {
+          "milliseconds": 235.688,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 2
+        },
+        {
+          "milliseconds": 195.386,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 2
+        },
+        {
+          "milliseconds": 193.232,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 2
+        }
+      ]
+    },
+    {
+      "implementation": "after",
+      "operation": "single native membership edit",
+      "milliseconds": 189.489,
+      "commits": 1,
+      "projectionReads": 1,
+      "sidebarRefreshes": 0,
+      "samples": [
+        {
+          "milliseconds": 207.294,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 189.489,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        },
+        {
+          "milliseconds": 182.678,
+          "commits": 1,
+          "projectionReads": 1,
+          "sidebarRefreshes": 0
+        }
+      ]
+    }
+  ]
+}

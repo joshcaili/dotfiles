@@ -1,0 +1,65 @@
+{
+  "note": "Direct real saveSettings body plus JSON serialization into memory. No disk I/O or history-wrapper cost is measured.",
+  "samples": [
+    {
+      "trial": 0,
+      "serializationMs": 1.600000023841858,
+      "bytes": 213072,
+      "totalMs": 3.199999988079071
+    },
+    {
+      "trial": 1,
+      "serializationMs": 2.199999988079071,
+      "bytes": 213072,
+      "totalMs": 2.5
+    },
+    {
+      "trial": 2,
+      "serializationMs": 1.5,
+      "bytes": 213072,
+      "totalMs": 1.800000011920929
+    },
+    {
+      "trial": 3,
+      "serializationMs": 0.800000011920929,
+      "bytes": 213072,
+      "totalMs": 1
+    },
+    {
+      "trial": 4,
+      "serializationMs": 0.5999999642372131,
+      "bytes": 213072,
+      "totalMs": 0.5999999642372131
+    },
+    {
+      "trial": 5,
+      "serializationMs": 0.6000000238418579,
+      "bytes": 213072,
+      "totalMs": 0.800000011920929
+    },
+    {
+      "trial": 6,
+      "serializationMs": 0.6000000238418579,
+      "bytes": 213072,
+      "totalMs": 0.699999988079071
+    },
+    {
+      "trial": 7,
+      "serializationMs": 0.699999988079071,
+      "bytes": 213072,
+      "totalMs": 0.699999988079071
+    },
+    {
+      "trial": 8,
+      "serializationMs": 1.100000023841858,
+      "bytes": 213072,
+      "totalMs": 1.300000011920929
+    },
+    {
+      "trial": 9,
+      "serializationMs": 1,
+      "bytes": 213072,
+      "totalMs": 1
+    }
+  ]
+}

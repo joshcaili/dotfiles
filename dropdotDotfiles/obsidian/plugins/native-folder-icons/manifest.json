@@ -1,0 +1,9 @@
+{
+	"id": "native-folder-icons",
+	"name": "Native Folder Icons",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Displays native macOS Finder icons in the 'Move file to folder' modal.",
+	"author": "Antigravity",
+	"isDesktopOnly": true
+}

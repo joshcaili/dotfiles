@@ -1,0 +1,17 @@
+{
+  "name": "svg-paste",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node build.cjs --check",
+    "test:browser": "node --test tests/paste.browser.cjs"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.10.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "esbuild": "0.28.1"
+  }
+}

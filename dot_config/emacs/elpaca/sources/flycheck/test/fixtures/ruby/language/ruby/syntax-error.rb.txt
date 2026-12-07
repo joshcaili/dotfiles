@@ -1,5 +1,0 @@
--:4: warning: assigned but unused variable - days
--:5: syntax error, unexpected constant, expecting end-of-input
-puts "Here are the days"
-      ^~~~
-/usr/bin/ruby: compile error (SyntaxError)

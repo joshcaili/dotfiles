@@ -1,0 +1,10 @@
+{
+  "id": "vim-jumplist",
+  "name": "Vim Jumplist",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "A true cross-file vim jumplist (Ctrl-O / Ctrl-I) built on top of Obsidian's CodeMirror vim mode. Records the position before each jump motion and walks backward/forward across notes.",
+  "author": "jesh",
+  "authorUrl": "https://github.com/joshcaili",
+  "isDesktopOnly": false
+}

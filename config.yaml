@@ -1,0 +1,39 @@
+config:
+  backup: true
+  banner: true
+  create: true
+  dotpath: dropdotDotfiles
+  impignore:
+  - '*/node_modules/*'
+  - '*/.git/*'
+  upignore:
+  - '*/node_modules/*'
+  - '*/.git/*'
+  cmpignore:
+  - '*/node_modules/*'
+  - '*/.git/*'
+  keepdot: false
+  link_dotfile_default: nolink
+  link_on_import: nolink
+  longkey: false
+dotfiles:
+  obsidian:
+    src: obsidian
+    dst: "{{@@ obsidian_path @@}}"
+    chmod: '700'
+  d_emacs:
+    src: emacs
+    dst: "{{@@ emacs_path @@}}"
+  d_nvim:
+    src: nvim
+    dst: "{{@@ nvim_path @@}}"
+profiles:
+  MacBookPro:
+    dotfiles:
+    - obsidian
+    - d_emacs
+    - d_nvim
+    variables:
+      obsidian_path: ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/.obsidian
+      emacs_path: ~/.config/emacs
+      nvim_path: ~/.config/nvim

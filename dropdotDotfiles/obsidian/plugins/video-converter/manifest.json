@@ -1,0 +1,10 @@
+{
+  "id": "video-converter",
+  "name": "Video Converter",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Resize any video file in Obsidian by dragging the right edge handle. Supports all video formats (mp4, webm, mov, mkv, avi, etc.). Updates the link width parameter automatically.",
+  "author": "video-converter",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

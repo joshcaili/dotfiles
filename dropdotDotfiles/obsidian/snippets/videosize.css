@@ -1,0 +1,5 @@
+.markdown-preview-view video,
+.markdown-source-view video {
+  min-height: 140px;
+  height: auto;
+}

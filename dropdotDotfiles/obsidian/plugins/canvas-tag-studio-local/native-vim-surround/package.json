@@ -1,0 +1,15 @@
+{
+  "name": "native-vim-surround",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node build.cjs --check",
+    "test": "node --test tests/surround.test.cjs",
+    "test:browser": "node --test tests/surround.browser.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

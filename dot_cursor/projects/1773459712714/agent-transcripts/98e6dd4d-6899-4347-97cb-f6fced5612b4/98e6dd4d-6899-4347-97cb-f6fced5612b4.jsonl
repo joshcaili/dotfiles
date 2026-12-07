@@ -1,1 +1,0 @@
-{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\n\nmodify the output to underline each of the column headers, not a singular underline for everything and also instead of : do . so xx.xx not xx:xx\n</user_query>"}]}}

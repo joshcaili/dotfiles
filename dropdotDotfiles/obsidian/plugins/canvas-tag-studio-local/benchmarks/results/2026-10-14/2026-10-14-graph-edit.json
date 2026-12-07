@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "node": "v23.11.0",
+    "database": "real synchronous Ladybug WASM, in-memory; no IndexedDB mount",
+    "note": "Database comparisons use the same current history/patch helpers. Counts exclude fixture creation. Browser repaint and battery use are not measured."
+  },
+  "patches": [
+    {
+      "records": 500,
+      "operation": "small edit",
+      "beforeMs": 9.453,
+      "afterMs": 3.426
+    },
+    {
+      "records": 500,
+      "operation": "remove 100",
+      "beforeMs": 59.975,
+      "afterMs": 1.58
+    },
+    {
+      "records": 2500,
+      "operation": "small edit",
+      "beforeMs": 22.699,
+      "afterMs": 7.933
+    },
+    {
+      "records": 2500,
+      "operation": "remove 100",
+      "beforeMs": 305.183,
+      "afterMs": 4.69
+    },
+    {
+      "records": 10000,
+      "operation": "small edit",
+      "beforeMs": 108.173,
+      "afterMs": 25.876
+    },
+    {
+      "records": 10000,
+      "operation": "remove 100",
+      "beforeMs": 1345.012,
+      "afterMs": 24.894
+    }
+  ],
+  "database": [
+    {
+      "records": 250,
+      "implementation": "before",
+      "operation": "create and connect",
+      "milliseconds": 276.064,
+      "projectionReads": 12,
+      "commits": 3,
+      "checkpoints": 3,
+      "refreshRequests": 2
+    },
+    {
+      "records": 250,
+      "implementation": "before",
+      "operation": "remove one",
+      "milliseconds": 92.248,
+      "projectionReads": 4,
+      "commits": 1,
+      "checkpoints": 1,
+      "refreshRequests": 1
+    },
+    {
+      "records": 250,
+      "implementation": "before",
+      "operation": "remove 20",
+      "milliseconds": 1651.488,
+      "projectionReads": 80,
+      "commits": 20,
+      "checkpoints": 20,
+      "refreshRequests": 20
+    },
+    {
+      "records": 250,
+      "implementation": "after",
+      "operation": "create and connect",
+      "milliseconds": 48.697,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    },
+    {
+      "records": 250,
+      "implementation": "after",
+      "operation": "remove one",
+      "milliseconds": 34.064,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    },
+    {
+      "records": 250,
+      "implementation": "after",
+      "operation": "remove 20",
+      "milliseconds": 29.606,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    },
+    {
+      "records": 1000,
+      "implementation": "before",
+      "operation": "create and connect",
+      "milliseconds": 346.052,
+      "projectionReads": 12,
+      "commits": 3,
+      "checkpoints": 3,
+      "refreshRequests": 2
+    },
+    {
+      "records": 1000,
+      "implementation": "before",
+      "operation": "remove one",
+      "milliseconds": 136.16,
+      "projectionReads": 4,
+      "commits": 1,
+      "checkpoints": 1,
+      "refreshRequests": 1
+    },
+    {
+      "records": 1000,
+      "implementation": "before",
+      "operation": "remove 20",
+      "milliseconds": 2503.312,
+      "projectionReads": 80,
+      "commits": 20,
+      "checkpoints": 20,
+      "refreshRequests": 20
+    },
+    {
+      "records": 1000,
+      "implementation": "after",
+      "operation": "create and connect",
+      "milliseconds": 59.334,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    },
+    {
+      "records": 1000,
+      "implementation": "after",
+      "operation": "remove one",
+      "milliseconds": 55.979,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    },
+    {
+      "records": 1000,
+      "implementation": "after",
+      "operation": "remove 20",
+      "milliseconds": 52.234,
+      "projectionReads": 1,
+      "commits": 1,
+      "checkpoints": 0,
+      "refreshRequests": 1
+    }
+  ]
+}

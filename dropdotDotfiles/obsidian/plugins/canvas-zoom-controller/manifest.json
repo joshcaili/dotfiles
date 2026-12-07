@@ -1,0 +1,10 @@
+{
+	"id": "canvas-zoom-controller",
+	"name": "Canvas Zoom Controller",
+	"version": "1.0.0",
+	"minAppVersion": "1.1.15",
+	"description": "Adds a default zoom on startup for canvas and a percentage zoom indicator in the status bar.",
+	"author": "Antigravity",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

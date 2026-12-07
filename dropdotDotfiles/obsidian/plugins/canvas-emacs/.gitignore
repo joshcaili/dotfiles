@@ -1,0 +1,8 @@
+node_modules/
+local.el
+
+dist/
+
+# Generated installed plugin artifacts
+/main.js
+/emacs-canvas/

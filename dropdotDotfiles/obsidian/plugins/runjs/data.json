@@ -1,0 +1,49 @@
+{
+  "autoRefresh": true,
+  "autostarts": [],
+  "commands": {
+    "command-1": {
+      "name": "get selection",
+      "codeName": "get selection",
+      "enable": true,
+      "icon": "scroll"
+    },
+    "command-0": {
+      "name": "Canvas/image selection to embeds",
+      "codeName": "Canvas/image selection to embeds",
+      "enable": true,
+      "icon": "scroll"
+    }
+  },
+  "ribbonIcons": [
+    {
+      "name": "",
+      "codeName": "Canvas/get selection",
+      "enable": false,
+      "icon": "lucide-asterisk"
+    }
+  ],
+  "eventHandlers": [],
+  "scriptsFolder": "IgnoreTag/Scripts_RunJS",
+  "logFilePath": "",
+  "logConsole": true,
+  "logNotice": true,
+  "logFile": false,
+  "listviewOpenType": "tab",
+  "listviewSortField": "name",
+  "listviewSortAsc": true,
+  "listviewFilters": {
+    "type": [
+      "script",
+      "module"
+    ],
+    "form": [
+      "codeblock",
+      "file"
+    ]
+  },
+  "listviewCollapse": {
+    "/Canvas": false
+  },
+  "favoriteCodes": []
+}

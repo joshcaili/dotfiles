@@ -1,0 +1,286 @@
+{
+  "customTags": [
+    "math",
+    "canvas",
+    "links"
+  ],
+  "pluginTags": {
+    "label:Calendar v0.2.0 By Tag Studio fork": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Diary Mood Sync v1.0.0 By Tag Studio": [
+      "hidden"
+    ],
+    "label:Flash (Modded) v1.0.0 By jesh": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Charts View v1.2.8 By caronchen": [
+      "hidden"
+    ],
+    "label:Advanced URI v1.46.1 By Vinzent": [
+      "hidden"
+    ],
+    "label:AutoMover v1.0.8 By Al0cam": [
+      "hidden"
+    ],
+    "label:Better Link Clicker v1.3.2 By Eniverz": [
+      "hidden"
+    ],
+    "label:Local Images Plus v0.16.4 By catalysm, aleksey-rezvov, Sergei Korneev": [
+      "hidden"
+    ],
+    "label:Bulk Rename v0.5.2 By Oleg Lustenko": [
+      "hidden"
+    ],
+    "label:Editor Syntax Highlight v0.1.3 By death_au": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Files++ v1.0.0 By Files++": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Local Backup v0.2.2 By GC Chen": [
+      "hidden"
+    ],
+    "label:Local REST API v3.5.0 By Adam Coddington": [
+      "hidden"
+    ],
+    "label:Local REST API with Scroll v1.0.0 By Adam Coddington": [
+      "hidden"
+    ],
+    "label:Optimize Canvas Connections v1.0.0 By Félix Chénier": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Global Search and Replace v0.5.0 By Mahmoud Fawzy Khalil": [
+      "hidden",
+      "favorites"
+    ],
+    "label:Canvas Tag Studio v1.0.0 By Canvas Tag Studio": [
+      "favorites"
+    ],
+    "label:Cards View v1.10.0 By Maud Royer": [
+      "favorites"
+    ],
+    "id:video-paster": [
+      "hidden",
+      "favorites"
+    ],
+    "id:video-converter": [
+      "hidden",
+      "favorites"
+    ],
+    "id:simple-canvasearch": [
+      "hidden",
+      "favorites"
+    ],
+    "id:native-folder-icons": [
+      "hidden",
+      "favorites"
+    ],
+    "id:spacekeys": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian-better-command-palette": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian42-brat": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian-style-settings": [
+      "hidden",
+      "favorites"
+    ],
+    "id:runjs": [
+      "hidden",
+      "favorites"
+    ],
+    "id:plugin-hider": [
+      "hidden",
+      "favorites"
+    ],
+    "id:pane-relief": [
+      "hidden",
+      "favorites"
+    ],
+    "id:image-balance": [
+      "hidden",
+      "favorites"
+    ],
+    "id:canvas2document": [
+      "hidden"
+    ],
+    "id:obsidian-latex-suite": [
+      "hidden",
+      "favorites"
+    ],
+    "id:media-extended": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian42-strange-new-worlds": [
+      "hidden",
+      "favorites"
+    ],
+    "id:workspaces-plus": [
+      "hidden",
+      "favorites"
+    ],
+    "id:templater-obsidian": [
+      "hidden",
+      "favorites"
+    ],
+    "id:pdf-plus": [
+      "hidden"
+    ],
+    "id:obsidian-plugin-update-tracker": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian-vimrc-support": [
+      "hidden",
+      "favorites"
+    ],
+    "id:url-into-selection": [
+      "hidden"
+    ],
+    "id:hover-external-link": [
+      "hidden",
+      "favorites"
+    ],
+    "id:mousewheel-image-zoom": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian-relative-line-numbers-local": [
+      "hidden",
+      "favorites"
+    ],
+    "id:obsidian-tikzjax": [
+      "hidden",
+      "favorites"
+    ],
+    "id:vim-jumplist": [
+      "hidden",
+      "favorites"
+    ],
+    "id:flash-local": [
+      "favorites"
+    ],
+    "id:dalfred-drop-down": [
+      "favorites"
+    ],
+    "id:obsidian-doubleshift": [
+      "favorites"
+    ],
+    "id:oz-clear-unused-images": [
+      "favorites"
+    ],
+    "id:find-unlinked-files": [
+      "favorites"
+    ],
+    "id:obsidian-hider": [
+      "favorites"
+    ],
+    "id:collapse-node": [
+      "favorites"
+    ],
+    "id:canvas-zoom-controller": [
+      "favorites"
+    ],
+    "id:dataview": [
+      "favorites"
+    ],
+    "id:canvas-filter": [
+      "favorites",
+      "canvas"
+    ],
+    "id:advanced-canvas": [
+      "hidden",
+      "favorites",
+      "canvas"
+    ],
+    "id:obsidian-auto-link-title": [
+      "hidden",
+      "links"
+    ],
+    "id:broken-links": [
+      "favorites",
+      "links"
+    ],
+    "id:canvas-cut-id-preserve": [
+      "favorites",
+      "canvas"
+    ],
+    "id:canvas-emacs": [
+      "canvas"
+    ],
+    "id:canvas-embed-copy": [
+      "favorites",
+      "canvas"
+    ],
+    "id:canvas-jumplist": [
+      "canvas",
+      "hidden"
+    ],
+    "id:canvas-link-optimizer": [
+      "canvas",
+      "hidden"
+    ],
+    "id:canvas-links": [
+      "canvas",
+      "hidden"
+    ],
+    "id:canvas-picture-in-picture": [
+      "canvas"
+    ],
+    "id:canvas-minimap-local": [
+      "canvas"
+    ]
+  },
+  "selectedTags": [],
+  "matchMode": "any",
+  "hideHidden": false,
+  "savedProfiles": {
+    "Original": [
+      "Advanced Canvas v6.3.0 By Developer-Mike",
+      "Advanced URI v1.46.1 By Vinzent",
+      "Better Command Palette v0.17.1 By Alex Bieg",
+      "BRAT v2.0.8 By TfTHacker",
+      "Broken Links v1.2.2 By ipshing",
+      "Canvas Cut ID Preserve v1.0.0 By Antigravity",
+      "Canvas Embed Copy v1.0.0 By Antigravity",
+      "Canvas Link Optimizer v1.3.0 By khaelar",
+      "Canvas Tag Studio v1.0.0 By Canvas Tag Studio",
+      "Doubleshift v2.3.0 By Qwyntex",
+      "Find orphaned files and broken links v1.10.1 By Vinzent",
+      "Flash v1.0.0 By shitcoding",
+      "Global Search and Replace v0.5.0 By Mahmoud Fawzy Khalil",
+      "Image Balance v1.0.0 By James Clements",
+      "InlineAI v1.2.7 By FBarrca",
+      "Linked Note Exporter v0.2.5 By the-c0d3r",
+      "Optimize Canvas Connections v1.0.0 By Félix Chénier",
+      "Pane Relief v0.5.9 By PJ Eby",
+      "Persistent Links v0.2.0 By Ivan Lednev",
+      "Plugin Hider v1.0.0 By Antigravity",
+      "Plugin Update Tracker v1.7.0",
+      "Relative Line Numbers v3.0.0 By Nadav Spiegelman",
+      "RunJS v0.8.0 By eoureo",
+      "Simple CanvaSearch v1.0.2 By ddalexb",
+      "Spacekeys v0.5.0 By Jared Lumpe",
+      "Style Settings v1.0.9 By mgmeyers",
+      "Templater v2.18.1 By SilentVoid",
+      "Video Paster v1.0.1 By Antigravity",
+      "Vim Jumplist v1.0.0 By jesh",
+      "Vimrc Support v0.10.2 By esm",
+      "Workspaces Plus v0.3.3 By NothingIsLost and Johnny ✨"
+    ]
+  },
+  "tagSettingsVersion": 1
+}

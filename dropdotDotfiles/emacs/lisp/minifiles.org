@@ -1,0 +1,285 @@
+#+title: minifiles
+
+* Open and navigate
+
+=M-x minifiles= or Evil =:minifiles= opens an editable floating explorer at
+the invoking buffer's =default-directory=.  There is one session per parent
+frame.  Reinvoking the command focuses that frame's existing session.
+The original windows remain in place beneath the explorer.
+
+=M-x minifiles-buffer-replace= or Evil =:minifiles-buffer-replace= opens
+the internal columns used by =minifiles-buffer=.  Selecting a file with =l=
+replaces the explorer in its window, collapsing its columns without opening
+a separate file pane.  Other windows stay in place.  The persistent owner
+remains available in the buffer list; switching back restores its columns.
+Bookmarks and Desktop saves preserve this opening behavior.
+
+| Key       | Action                                      |
+|-----------+---------------------------------------------|
+| j / k     | Ordinary Evil down / up                      |
+| h / l     | Parent directory / enter directory or file   |
+| H         | Parent directory and trim the right branch   |
+| L         | Enter; close the explorer after opening file |
+| q         | Close, resolving pending edits               |
+| Backspace | Reset to starting directory and reset points |
+| @         | Extend branch to reveal starting cwd         |
+| < / >     | Trim left / right branch                     |
+| g ?       | Help (q returns to the explorer)              |
+| g p       | Toggle preview                               |
+| =         | Review, synchronize, and refresh              |
+| C-c t i   | Existing House avatar toggle                 |
+
+Files open in the window that launched the explorer.  Hidden columns keep
+their text and cursor positions.  Explorer navigation bookmarks are deliberately omitted; persistent owners support Emacs bookmarks.
+Column widths default to 50 characters for the focused column, 15 for other
+columns, and 25 for the optional preview, which starts disabled.  Dotfiles
+are shown (except Finder junk: =.DS_Store= and =._*=, Emacs lock files =.#*=,
+and auto-save files =#*#=); directories sort before
+files.  A graphical display and local filesystem are required.  Evil supplies
+modal editing in this configuration.
+
+Each visible column has its own top-aligned child frame that shares the
+parent's minibuffer (so macOS does not treat columns as separate Cmd-Tab
+windows). Short listings shrink to their content; long listings extend to
+the parent frame's usable bottom and scroll. Height uses the rendered text
+and icon metrics, including parent header space, and is checked again after
+native redisplay.
+Avatar placeholders supply image heights during measurement, so sizing does
+not decode artwork for the whole directory.
+The leftmost visible header shows its full abbreviated path, and subsequent
+headers show only the directory name. Header numbers show column distance
+from the focused column (0); existing entry line numbers are unchanged.
+Use =5h= or =2l= to traverse multiple directories. Counts also apply to =H=
+and =L=. Entry traversal stops after opening a file; parent traversal stops
+at the filesystem root. Hidden columns retain their scroll position.
+Counted moves render only their final destination. Native frame-switch
+notifications do not trigger navigation or redraws; a short post-layout focus
+reclaim undoes macOS switch-frame events that would otherwise steal input back
+to the rightmost column after go-out. Height corrections resize only affected
+columns, stop after at most two passes, and ignore stale timers; settled
+explorers perform no recurring layout work.
+
+* Edit and synchronize
+
+Each original entry has a concealed numeric identity followed by its name.
+Icons and House avatars are display overlays, not editable filename text.
+
+- Create: insert a line such as =file.txt= or =directory/= (trailing =/=
+  marks a new directory; existing directories are listed without it).
+- Create descendants: insert =directory/nested/file.txt= or =directory/nested/=.
+- Delete: remove the whole entry line.  In Evil normal state, =→= marks and
+  =←= unmarks an entry; use =dd= on a marked entry to stage deletion of every
+  marked entry across loaded columns and save all rows in Evil's register for
+  =p=.  =m=, =M=, and =u= remain Evil commands.
+- Rename: edit its filename; =I= starts insertion after the concealed identity.
+- Copy: yank a whole line and paste it into a destination column.  Keep the
+  original; change the pasted name for a copy within the same directory.
+  Pasting into another live explorer also copies (Finder-style).
+- Move: cut the whole line and paste it in a destination column.
+
+Press === to review the operations for *every* loaded column, including
+hidden columns.  The report groups entries beneath abbreviated directory
+headings, colors operation labels, and shows source names relative to their
+heading with abbreviated destination paths.  Long paths wrap at the available
+window width; floating synchronization reports use the parent frame's width.
+Faces named =minifiles-sync-*= customize the report colors.
+Confirm to apply.  Declining discards pending text edits
+and refreshes from disk; =C-g= cancels confirmation and keeps the edits.
+With no edits, === simply refreshes external filesystem changes, including
+House avatars replaced, added, or removed on disk.  Avatar refresh bypasses
+cached artwork even when an image keeps the same filename.
+=C-x C-s=, =C-c C-c=, and plain =:w= use the same confirmation flow.
+No navigation or ordinary text edit writes to disk.
+
+* Git status
+
+Git repositories show colored file and directory names and display-only badges
+after their names.  This works in floating and embedded columns and the recursive
+move picker.  Git queries start inside a repository; a parent folder listing
+several projects does not query those projects.
+
+| Badge | Meaning                       |
+|-------+-------------------------------|
+| +     | Added                         |
+| ~     | Modified (staged or unstaged) |
+| ->    | Renamed                       |
+| D     | Deleted                       |
+| C     | Copied                        |
+| !     | Conflict                      |
+| ?     | Untracked                     |
+| *     | Directory contains changes    |
+
+Directory colors summarize their highest-priority descendant change: conflict,
+staged modification, unstaged modification, deletion, addition, rename/copy,
+then untracked.  Directory conflicts use =!=.  Staged and unstaged modifications
+have separate faces; hover over a name for its index/worktree status.  Clean and
+ignored entries keep their normal appearance.  Missing deleted files contribute
+to directory summaries without adding rows.  Pending filename edits retain their
+original file's Git status until synchronization.
+
+Status refreshes on view entry, file saves, synchronization, Magit refresh, and
+returning focus to Emacs.  =M-x minifiles-git-refresh= refreshes only Git status,
+preserving pending edits.  Customize =minifiles-git-enabled= to disable decorations,
+=minifiles-git-symbols= to change badges, and the =minifiles-git= faces to change
+colors.  Filter-match highlights remain visible above Git colors.
+
+Inspired by [[https://github.com/malewicz1337/oil-git.nvim][oil-git.nvim]], Git runs asynchronously with a shared snapshot per
+working tree, a 50 ms debounce, and 500 ms cache freshness on entry.  Status
+parsing yields in short batches; directory summaries are indexed once and only
+visible rows receive Git overlays.  Navigation and filtering reuse cached status,
+with no periodic polling.  Badges never enter editable text, registers, or undo.
+
+* Synchronization safety
+
+Deletions use Emacs's =move-file-to-trash=.  A trash error is reported, never
+converted to permanent deletion.  Existing destinations are not overwritten;
+rename swaps and overlapping edits beneath a directory being copied, moved,
+or deleted should be done in separate synchronization steps.
+
+* Standalone implementation
+
+=minifiles.el= owns the following data and behavior:
+
+- A session stores its anchor, invoking cwd/window, parent and child frames,
+  visible branch, persistent directory buffers, and baseline entry table.
+- Entries store an ID, original path, filesystem kind, and filesystem
+  signature.  The ID is real concealed text, so linewise Evil registers and
+  Emacs kill/yank preserve identity even without text properties.
+- Operation detection compares the complete desired state against baseline
+  identities.  Repeated identities represent copies; absent originals with
+  a remaining placement represent moves.  New lines represent creations.
+- Validation rejects unknown identities, duplicate destinations, symlink
+  alias collisions, stale sources, overwrites, and ambiguous nested actions.
+  It runs before review and again after confirmation.
+- Execution uses Emacs filesystem functions directly.  Successful operations
+  refresh baselines and remap loaded directory buffers after directory moves.
+  Shared House helpers supply only artwork lookup/rendering; Nerd Icons
+  supplies regular icons when available, with simple glyph fallbacks.
+  Trashing a House directory also trashes its explicit matching artwork below
+  =icons/=, including artwork for nested House directories.  The shared
+  placeholder is retained.
+  Artwork is loaded only for rows that fit in a visible column.  Hidden rows
+  reserve thumbnail height without decoding their images; scrolling updates
+  the visible artwork without rebuilding the column layout.
+
+If House synchronization is blocked during Obsidian preparation, no file
+operations have started.  All staged edits and undo history stay intact.
+Open Obsidian, return to the explorer, and press === or save again to retry.
+Retry validates and confirms the current edits as usual.  The legacy
+"CLI is unable to find Obsidian" preparation failure can also be retried
+this way without running =minifiles-recover=.
+
+Filesystem operations are not an atomic transaction.  If execution fails,
+the explorer retains edited buffers and writes a recovery report containing
+completed operations and the desired listings.  The failed operation may
+itself have created parent directories or partially copied a directory.
+Automatic replay is blocked.  Inspect =*minifiles recovery*=, then run
+=M-x minifiles-recover= to discard pending edits and reload actual state.
+The recovery report stays available.  Buffer undo operates on pending text,
+not on filesystem changes after synchronization.
+
+* Tests
+
+Run from the Emacs configuration directory:
+
+#+begin_src sh
+emacs -Q --batch -L lisp -l minifiles-test -f ert-run-tests-batch-and-exit
+emacs -Q --batch -L elpaca/sources/evil -L elpaca/sources/goto-chg \
+  -L lisp -l evil -l minifiles-test -f ert-run-tests-batch-and-exit
+emacs -Q --batch -L lisp -L elpaca/sources/orderless \
+  --eval '(setq load-prefer-newer t)' -l minifiles-git-test \
+  -f ert-run-tests-batch-and-exit
+#+end_src
+
+Tests cover creation, nested paths, copies and moves between hidden columns,
+trash errors, stale sources, duplicate and foreign identities, partial failure
+recovery, buffer-local starting paths, navigation, target windows, layout
+fitting, avatar decoration, undo, and actual Evil editing/save commands.
+
+The sibling-frame regression is skipped in batch mode. In graphical Emacs,
+load =lisp/minifiles-test.el= and run =M-x ert= with selector
+=minifiles-navigation-selects-destination-window=. It checks independent
+heights, column titles/distances, counted Evil navigation, help, reset of
+hidden viewports, and complete frame cleanup with focus restoration.
+
+* Persistent owner buffers
+=M-x minifiles-buffer= (or Evil =:minifiles-buffer=) opens a normal buffer
+named =minifiles <directory>= which owns ordinary Emacs panes in one frame.
+The owner buffer is blank; =RET= focuses its directory panes.  Selecting this owner shows its explorer; selecting unrelated
+content hides it.  Hidden sessions retain their directory edits, undo history,
+and cursor positions.  Selecting the owner in another window transfers its
+presentation; closing its parent frame detaches it without discarding edits.
+
+Each directory has its own editable buffer and full-height pane.  Short
+listings leave blank space beneath their final entry without creating another
+window; the mode line remains at the bottom.  The columns use the same navigation, counts, avatars and
+confirmed = synchronization as =M-x minifiles=.  Opening a file with =l= uses
+another window beside the owner (or reuses a suitable window).  =L= opens the
+file and quits the explorer.  =q= resolves pending edits, removes the panes and
+kills the owner.  Switching to another buffer only hides the panes.  Killing the owner also
+requires resolving pending edits.
+
+Bufferlo frame bookmarks and Desktop save the owner.  They restore versioned
+location state: anchor, starting working directory, directory branch, focused
+directory, entry names, scroll anchors, and preview preference.  Across Emacs
+restarts listings are read fresh; unsynchronized edits are not persisted.
+Frames, windows, timers, artwork and entry identities are never saved.  The
+directory panes are rebuilt after the restored owner reaches its final window.
+An existing live owner is reused, preserving any pending edits.  Missing
+locations fall back to their nearest existing ancestor with a message.
+
+Transient directory, report and preview buffers are excluded from Bufferlo
+bookmarks; editable directory buffers are excluded from Desktop.  Saving a Bufferlo frame from a column automatically saves its normal owner
+frame and returns focus to the column. Old column-only bookmarks recover an
+owner from their saved directory path; they cannot recover edits or branch
+state that was never saved.
+
+** Switching buffers from a column
+Buffer-switch commands run in the owner's normal window even while a directory
+column has keyboard focus.  This includes =C-x b= / =switch-to-buffer=,
+Bufferlo's buffer and scratch switchers, Bufferlo Snipe, Consult buffer pickers,
+and next/previous-buffer.  Explicit other-window/frame variants retain their
+usual destination behavior, starting from the owner's frame.
+
+Choosing =*scratch*= hides the columns without synchronizing or discarding edits.
+Returning to the owner displays the same session; =RET= focuses its columns.
+Canceling a picker returns focus to the original column.  Snipe keeps this
+context until a candidate is selected or its menu is canceled.  Completion and
+Snipe's local buffer list use the owner's frame.
+If the owner window is gone, redisplay the owner before switching from a column.
+
+
+Bufferlo treats the owner and its columns as one frame to save. Closing columns
+never prompts for a separate bookmark, and bulk saves count their parent once.
+Use the same frame-save command from either the listing or its owner; there is
+no internal-versus-external save choice. Old bookmark names remain available.
+
+* Recursive fd move picker
+
+=M-x dforderless-minifiles-relative-picker-mv= uses a minibuffer Orderless
+filter and exactly one mini.files results pane. Both source and destination
+searches stay under the directory from which the command was invoked.
+
+- =TAB= switches between the filter and results; =S-TAB= opens the candidate.
+- Evil normal =→= marks and =←= unmarks. Marks persist across filter changes.
+  Evil's =m=, =u=, and =U= keep their normal bindings.
+- =RET= or =C-c C-c= chooses the marked sources (or the current row), then
+  chooses a destination directory. The batch is confirmed before moving.
+- =C-c C-b= returns from destinations to the saved source query/position.
+- Avatars keep their sizes and paths use natural spacing without aligned
+  columns. Parent paths are display-only, so motions, searches, and operators see
+  only basenames. The minibuffer still filters full relative paths.
+- Edit basenames only; =I= starts insertion at the basename and =0=/=^=
+  moves to its start.
+  Delete complete rows to stage trash operations. Creation/copying and edits
+  to parent paths are rejected. =C-/= can undo edits, including row deletion.
+- =:w=, ===, or =C-x C-s= synchronizes pending renames/deletions through the
+  usual mini.files confirmation and House/Obsidian transaction.
+- Pending edits pause filtering. =C-c C-r= explicitly discards them and
+  reloads; =C-c C-f= runs recovery after a failed synchronization.
+- =q= or =C-c C-k= closes the picker, resolving pending edits first.
+
+Filtered-out rows never count as deleted. Selecting a directory and its
+children moves the directory once. Destinations cannot overwrite existing
+entries or move a selected directory inside itself. No Miller columns or
+preview windows are created.

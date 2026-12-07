@@ -1,0 +1,149 @@
+{
+  "note": "Real Obsidian commands/renderers. rAF + timer observes a paint opportunity, not physical scanout. Settings writes suppressed. Fresh session means plugin module caches, not OS disk cache.",
+  "bundleSha256": "e1e8f5e2b23c3c0efb37be5c170c36d6826e66a30c91c834cf614509d43696bc",
+  "entries": 2425,
+  "samples": [
+    {
+      "scenario": "School|Files",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.5999999940395355,
+          "elapsedMs": 4.4000000059604645,
+          "maxSyncMs": 0.3999999761581421
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 1.199999988079071,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 6.4000000059604645,
+          "elapsedMs": 6.4000000059604645,
+          "maxSyncMs": 6.4000000059604645
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0.10000002384185791,
+          "elapsedMs": 0.10000002384185791,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 35.19999998807907,
+          "elapsedMs": 35.19999998807907,
+          "maxSyncMs": 35.19999998807907
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.8999999761581421,
+          "elapsedMs": 0.8999999761581421,
+          "maxSyncMs": 0.8999999761581421
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 33.099999994039536,
+          "elapsedMs": 34.19999998807907,
+          "maxSyncMs": 33.099999994039536
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 1.4000000357627869,
+          "elapsedMs": 1.4000000357627869,
+          "maxSyncMs": 0.9000000059604645
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 2.9000000059604645,
+          "elapsedMs": 2.9000000059604645,
+          "maxSyncMs": 0.5
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "canvasRead": {
+          "calls": 3,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 1.5,
+          "maxSyncMs": 0.09999999403953552
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 7.5
+        },
+        {
+          "name": "setState",
+          "at": 11.699999988079071
+        },
+        {
+          "name": "onOpen",
+          "at": 12.399999976158142
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 43.69999998807907
+        },
+        {
+          "name": "mountGallery",
+          "at": 50.099999994039536
+        },
+        {
+          "name": "renderGallery",
+          "at": 52.19999998807907
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 85.5
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 31.299999982118607,
+      "shellMs": 86.39999997615814,
+      "firstCardsMs": 105.5,
+      "viewportMs": 105.5,
+      "settledMs": 263.19999998807907,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 57.600000000000364
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "School|Files/tab",
+      "count": 1,
+      "records": 28,
+      "firstMedianMs": 105.5,
+      "firstP95Ms": 105.5,
+      "viewportMedianMs": 105.5,
+      "settledMedianMs": 263.19999998807907,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 57.600000000000364
+    }
+  ]
+}

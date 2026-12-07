@@ -1,0 +1,7 @@
+---
+pid: 58031
+cwd: "/Users/jesh"
+command: "aerospace list-windows --all 2>/dev/null | head -20 || true"
+started_at: 2026-04-04T00:02:30.733Z
+running_for_ms: 314939   
+---

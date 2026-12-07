@@ -1,0 +1,2464 @@
+{
+  "note": "Real Obsidian commands/renderers. rAF + timer observes a paint opportunity, not physical scanout. Settings writes suppressed. Fresh session means plugin module caches, not OS disk cache.",
+  "layoutBefore": {
+    "main": {
+      "id": "e003154c3013091b",
+      "type": "split",
+      "children": [
+        {
+          "id": "967b46c508e808c6",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "5571ef864c53df87",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "empty",
+                "state": {},
+                "icon": "lucide-file",
+                "title": "New tab"
+              }
+            },
+            {
+              "id": "9b5065d0f35d305c",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "tagstudio-preview-gallery-view",
+                "state": {
+                  "savedGalleryId": "535da108-7476-4a70-b6bc-817c274dea93"
+                },
+                "icon": "bounding-box",
+                "title": "School|Files"
+              }
+            }
+          ],
+          "currentTab": 1
+        }
+      ],
+      "direction": "vertical"
+    },
+    "left": {
+      "id": "0026271843ba9785",
+      "type": "split",
+      "children": [
+        {
+          "id": "9298e6174b69bf35",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "948eb37a85d5c498",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "file-explorer",
+                "state": {
+                  "sortOrder": "alphabetical",
+                  "autoReveal": false,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-folder-closed",
+                "title": "Files"
+              }
+            },
+            {
+              "id": "da0b83ddc6883770",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "search",
+                "state": {
+                  "query": "",
+                  "matchingCase": false,
+                  "explainSearch": false,
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical"
+                },
+                "icon": "lucide-search",
+                "title": "Search"
+              }
+            },
+            {
+              "id": "c43029501dd09888",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "bookmarks",
+                "state": {
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-bookmark",
+                "title": "Bookmarks"
+              }
+            }
+          ]
+        }
+      ],
+      "direction": "horizontal",
+      "width": 300
+    },
+    "right": {
+      "id": "ca54de48e3519abb",
+      "type": "split",
+      "children": [
+        {
+          "id": "d5eb6af4d9589c61",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "563861b1da6af735",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "backlink",
+                "state": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                },
+                "icon": "links-coming-in",
+                "title": "Backlinks"
+              }
+            },
+            {
+              "id": "6f5b83bc48fff01a",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "outgoing-link",
+                "state": {
+                  "linksCollapsed": false,
+                  "unlinkedCollapsed": true
+                },
+                "icon": "links-going-out",
+                "title": "Outgoing links"
+              }
+            },
+            {
+              "id": "21b2e7e7b3c705ef",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "tag",
+                "state": {
+                  "sortOrder": "frequency",
+                  "useHierarchy": true,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-tags",
+                "title": "Tags"
+              }
+            },
+            {
+              "id": "a4635d69ba2f62d2",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "all-properties",
+                "state": {
+                  "sortOrder": "frequency",
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-archive",
+                "title": "All properties"
+              }
+            },
+            {
+              "id": "23a43b0e2849caaf",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "outline",
+                "state": {
+                  "followCursor": false,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-list",
+                "title": "Outline"
+              }
+            }
+          ]
+        }
+      ],
+      "direction": "horizontal",
+      "width": 300,
+      "collapsed": true
+    },
+    "left-ribbon": {
+      "hiddenItems": {
+        "switcher:Open quick switcher": false,
+        "graph:Open graph view": false,
+        "canvas:Create new canvas": false,
+        "daily-notes:Open today's daily note": false,
+        "templates:Insert template": false,
+        "command-palette:Open command palette": false,
+        "audio-recorder:Start/stop recording": false,
+        "bases:Create new base": false,
+        "broken-links:View broken links": false,
+        "templater-obsidian:Templater": false,
+        "canvas-filter:Open Canvas Tag Studio": false
+      }
+    },
+    "active": "9b5065d0f35d305c"
+  },
+  "bundleSha256": "dc103ff830fd16493ee41fd14af42d23910d940117694529cd5a295a83d82bc8",
+  "entries": 2425,
+  "samples": [
+    {
+      "scenario": "regular-search",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.8999999761581421,
+          "elapsedMs": 5.399999976158142,
+          "maxSyncMs": 0.699999988079071
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.699999988079071,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 10.299999982118607,
+          "elapsedMs": 10.299999982118607,
+          "maxSyncMs": 10.299999982118607
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 3.199999988079071,
+          "elapsedMs": 3.199999988079071,
+          "maxSyncMs": 3.199999988079071
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.29999998211860657,
+          "elapsedMs": 39.99999991059303,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 3.0999999940395355,
+          "elapsedMs": 110.19999998807907,
+          "maxSyncMs": 3.0999999940395355
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 0.9000000059604645,
+          "maxSyncMs": 0.9000000059604645
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.8999999761581421,
+          "elapsedMs": 0.8999999761581421,
+          "maxSyncMs": 0.8999999761581421
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.800000011920929,
+          "elapsedMs": 98.59999999403954,
+          "maxSyncMs": 1.800000011920929
+        },
+        "renderVirtualMediaCard": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.09999999403953552
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 8.800000011920929
+        },
+        {
+          "name": "setState",
+          "at": 14
+        },
+        {
+          "name": "onOpen",
+          "at": 14.300000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 32.900000005960464
+        },
+        {
+          "name": "mountGallery",
+          "at": 43.30000001192093
+        },
+        {
+          "name": "submitQuery",
+          "at": 43.400000005960464,
+          "query": ":Tag{name:garden}"
+        },
+        {
+          "name": "renderGallery",
+          "at": 151.59999999403954
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 249.30000001192093
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 53.69999998807907,
+          "ms": 69
+        }
+      ],
+      "commandPromiseMs": 21.400000005960464,
+      "shellMs": 46.900000005960464,
+      "firstCardsMs": 252.09999999403954,
+      "viewportMs": 252.09999999403954,
+      "settledMs": 252.09999999403954,
+      "records": 2,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 2,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 2,
+        "layoutMs": 0.19999998807907104,
+        "maxLayoutSliceMs": 0.19999998807907104
+      },
+      "signature": "bf4281b23897df8b5c7d119a9b52324c0efd85ba4bbf7f64b2ad4a293e1b5e77",
+      "orderSignature": "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d",
+      "maxFrameGapMs": 75.5
+    },
+    {
+      "scenario": "regular-search",
+      "destination": "tab",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 5.5,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.5,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4.5999999940395355,
+          "elapsedMs": 4.5999999940395355,
+          "maxSyncMs": 4.5999999940395355
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.20000001788139343,
+          "elapsedMs": 0.20000001788139343,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 19.5,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 47.69999998807907,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 2,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 1,
+          "elapsedMs": 1,
+          "maxSyncMs": 1
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.5999999940395355,
+          "elapsedMs": 0.5999999940395355,
+          "maxSyncMs": 0.5999999940395355
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.2999999821186066,
+          "elapsedMs": 65,
+          "maxSyncMs": 1.2999999821186066
+        },
+        "renderVirtualMediaCard": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.09999999403953552
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 7.0999999940395355
+        },
+        {
+          "name": "setState",
+          "at": 12.5
+        },
+        {
+          "name": "onOpen",
+          "at": 12.800000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 38.599999994039536
+        },
+        {
+          "name": "mountGallery",
+          "at": 43.19999998807907
+        },
+        {
+          "name": "submitQuery",
+          "at": 43.30000001192093,
+          "query": ":Tag{name:garden}"
+        },
+        {
+          "name": "renderGallery",
+          "at": 89.40000000596046
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 153.80000001192093
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 31.400000005960464,
+      "shellMs": 43.599999994039536,
+      "firstCardsMs": 156.90000000596046,
+      "viewportMs": 156.90000000596046,
+      "settledMs": 156.90000000596046,
+      "records": 2,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 2,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 2,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "bf4281b23897df8b5c7d119a9b52324c0efd85ba4bbf7f64b2ad4a293e1b5e77",
+      "orderSignature": "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d",
+      "maxFrameGapMs": 30.03199999401113
+    },
+    {
+      "scenario": "regular-search",
+      "destination": "current",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 0.5,
+          "maxSyncMs": 0.30000001192092896
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4.0999999940395355,
+          "elapsedMs": 4.0999999940395355,
+          "maxSyncMs": 4.0999999940395355
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0,
+          "elapsedMs": 24.80000001192093,
+          "maxSyncMs": 0
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 44.70000001788139,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 2,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.699999988079071,
+          "elapsedMs": 0.699999988079071,
+          "maxSyncMs": 0.699999988079071
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.800000011920929,
+          "elapsedMs": 0.800000011920929,
+          "maxSyncMs": 0.800000011920929
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1,
+          "elapsedMs": 71.30000001192093,
+          "maxSyncMs": 1
+        },
+        "renderVirtualMediaCard": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 2,
+          "syncMs": 0.20000001788139343,
+          "elapsedMs": 0.20000001788139343,
+          "maxSyncMs": 0.10000002384185791
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1.2999999821186066
+        },
+        {
+          "name": "setState",
+          "at": 1.699999988079071
+        },
+        {
+          "name": "onOpen",
+          "at": 1.9000000059604645
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 24.5
+        },
+        {
+          "name": "mountGallery",
+          "at": 28.69999998807907
+        },
+        {
+          "name": "submitQuery",
+          "at": 28.69999998807907,
+          "query": ":Tag{name:garden}"
+        },
+        {
+          "name": "renderGallery",
+          "at": 72.2999999821186
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 142.7999999821186
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 15.900000005960464,
+      "shellMs": 29.099999994039536,
+      "firstCardsMs": 146.59999999403954,
+      "viewportMs": 146.59999999403954,
+      "settledMs": 146.59999999403954,
+      "records": 2,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 2,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 2,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "bf4281b23897df8b5c7d119a9b52324c0efd85ba4bbf7f64b2ad4a293e1b5e77",
+      "orderSignature": "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d",
+      "maxFrameGapMs": 24.79999999998836
+    },
+    {
+      "scenario": "regular-search",
+      "destination": "current",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 0.5,
+          "maxSyncMs": 0.30000001192092896
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4.0999999940395355,
+          "elapsedMs": 4.0999999940395355,
+          "maxSyncMs": 4.0999999940395355
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.20000001788139343,
+          "elapsedMs": 0.20000001788139343,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 20.499999970197678,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.20000001788139343,
+          "elapsedMs": 43.30000001192093,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 2,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 1.9000000059604645,
+          "elapsedMs": 1.9000000059604645,
+          "maxSyncMs": 1.9000000059604645
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.4000000059604645,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.4000000059604645
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 63.19999998807907,
+          "maxSyncMs": 0.9000000059604645
+        },
+        "renderVirtualMediaCard": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 2,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1.0999999940395355
+        },
+        {
+          "name": "setState",
+          "at": 1.5999999940395355
+        },
+        {
+          "name": "onOpen",
+          "at": 1.7000000178813934
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 26.900000005960464
+        },
+        {
+          "name": "mountGallery",
+          "at": 31
+        },
+        {
+          "name": "submitQuery",
+          "at": 31,
+          "query": ":Tag{name:garden}"
+        },
+        {
+          "name": "renderGallery",
+          "at": 73.30000001192093
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 136.09999999403954
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 19,
+      "shellMs": 31.400000005960464,
+      "firstCardsMs": 138.90000000596046,
+      "viewportMs": 138.90000000596046,
+      "settledMs": 138.90000000596046,
+      "records": 2,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 2,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 2,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "bf4281b23897df8b5c7d119a9b52324c0efd85ba4bbf7f64b2ad4a293e1b5e77",
+      "orderSignature": "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d",
+      "maxFrameGapMs": 25.600000000034925
+    },
+    {
+      "scenario": "regular-empty",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.29999998211860657,
+          "elapsedMs": 8.199999988079071,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.7000000178813934,
+          "elapsedMs": 3.7000000178813934,
+          "maxSyncMs": 3.7000000178813934
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 1.2999999821186066,
+          "elapsedMs": 1.2999999821186066,
+          "maxSyncMs": 1.2999999821186066
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 21.39999994635582,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6337,
+          "syncMs": 1.9000000059604645,
+          "elapsedMs": 1.9000000059604645,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "saveSettings-suppressed": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 0.9000000059604645,
+          "maxSyncMs": 0.9000000059604645
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 11.800000011920929,
+          "elapsedMs": 11.800000011920929,
+          "maxSyncMs": 11.800000011920929
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.199999988079071,
+          "elapsedMs": 220,
+          "maxSyncMs": 1.199999988079071
+        },
+        "renderTextCard": {
+          "calls": 21,
+          "syncMs": 1.7000000178813934,
+          "elapsedMs": 1.7000000178813934,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "renderMinimapCard": {
+          "calls": 95,
+          "syncMs": 3.9000000953674316,
+          "elapsedMs": 3.9000000953674316,
+          "maxSyncMs": 0.20000001788139343
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 6
+        },
+        {
+          "name": "setState",
+          "at": 14.099999994039536
+        },
+        {
+          "name": "onOpen",
+          "at": 14.199999988079071
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 40.69999998807907
+        },
+        {
+          "name": "mountGallery",
+          "at": 44.400000005960464
+        },
+        {
+          "name": "renderGallery",
+          "at": 44.5
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 252.69999998807907
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 1224.0999999940395,
+          "ms": 51
+        },
+        {
+          "at": 1378.5999999940395,
+          "ms": 70
+        },
+        {
+          "at": 1491.699999988079,
+          "ms": 57
+        },
+        {
+          "at": 2187.9000000059605,
+          "ms": 54
+        },
+        {
+          "at": 2696.5,
+          "ms": 60
+        },
+        {
+          "at": 2805.5999999940395,
+          "ms": 56
+        },
+        {
+          "at": 2942.4000000059605,
+          "ms": 86
+        },
+        {
+          "at": 3467.4000000059605,
+          "ms": 52
+        },
+        {
+          "at": 3984.4000000059605,
+          "ms": 50
+        },
+        {
+          "at": 5106.0999999940395,
+          "ms": 50
+        }
+      ],
+      "commandPromiseMs": 33.5,
+      "shellMs": 46.099999994039536,
+      "firstCardsMs": 276.7999999821186,
+      "viewportMs": 1095.5999999940395,
+      "settledMs": 5156.0999999940395,
+      "records": 6337,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 116,
+        "cacheHits": 3,
+        "updates": 51,
+        "maxMounted": 95,
+        "layoutMs": 1157.2000000178814,
+        "maxLayoutSliceMs": 4.4000000059604645
+      },
+      "signature": "73a82c5c82e861fe5e21cc60cc7ab2330ff6a827a066f54599b45ca854cf9904",
+      "orderSignature": "eecfee7d7dda6146aa4d4062f4fe343e92b30a01d10f78d6196c31feb402c21d",
+      "maxFrameGapMs": 108.39999999996508
+    },
+    {
+      "scenario": "regular-empty",
+      "destination": "tab",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 4.699999988079071,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0.10000002384185791,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4.200000017881393,
+          "elapsedMs": 4.200000017881393,
+          "maxSyncMs": 4.200000017881393
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 1.2999999821186066,
+          "elapsedMs": 1.2999999821186066,
+          "maxSyncMs": 1.2999999821186066
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 23.000000029802322,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6337,
+          "syncMs": 2.2000000178813934,
+          "elapsedMs": 2.2000000178813934,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.8999999761581421,
+          "elapsedMs": 0.8999999761581421,
+          "maxSyncMs": 0.8999999761581421
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 10.699999988079071,
+          "elapsedMs": 10.699999988079071,
+          "maxSyncMs": 10.699999988079071
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.199999988079071,
+          "elapsedMs": 91.90000000596046,
+          "maxSyncMs": 1.199999988079071
+        },
+        "renderTextCard": {
+          "calls": 21,
+          "syncMs": 0.9999999701976776,
+          "elapsedMs": 0.9999999701976776,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "renderMinimapCard": {
+          "calls": 95,
+          "syncMs": 2.6999999582767487,
+          "elapsedMs": 2.6999999582767487,
+          "maxSyncMs": 0.19999998807907104
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 6.5
+        },
+        {
+          "name": "setState",
+          "at": 11.099999994039536
+        },
+        {
+          "name": "onOpen",
+          "at": 11.200000017881393
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 28
+        },
+        {
+          "name": "mountGallery",
+          "at": 32.20000001788139
+        },
+        {
+          "name": "renderGallery",
+          "at": 32.30000001192093
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 113.40000000596046
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 1284.800000011921,
+          "ms": 52
+        },
+        {
+          "at": 1386.0999999940395,
+          "ms": 60
+        },
+        {
+          "at": 2360.9000000059605,
+          "ms": 59
+        },
+        {
+          "at": 2467,
+          "ms": 52
+        },
+        {
+          "at": 2596.4000000059605,
+          "ms": 61
+        },
+        {
+          "at": 3611.7000000178814,
+          "ms": 51
+        }
+      ],
+      "commandPromiseMs": 21.400000005960464,
+      "shellMs": 33.80000001192093,
+      "firstCardsMs": 135.5,
+      "viewportMs": 1020.5999999940395,
+      "settledMs": 4798.800000011921,
+      "records": 6337,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 116,
+        "cacheHits": 3,
+        "updates": 47,
+        "maxMounted": 95,
+        "layoutMs": 1182.9999999701977,
+        "maxLayoutSliceMs": 4.5999999940395355
+      },
+      "signature": "73a82c5c82e861fe5e21cc60cc7ab2330ff6a827a066f54599b45ca854cf9904",
+      "orderSignature": "eecfee7d7dda6146aa4d4062f4fe343e92b30a01d10f78d6196c31feb402c21d",
+      "maxFrameGapMs": 125.10000000003492
+    },
+    {
+      "scenario": "regular-empty",
+      "destination": "current",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.5,
+          "elapsedMs": 3.5,
+          "maxSyncMs": 3.5
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 1.7999999821186066,
+          "elapsedMs": 1.7999999821186066,
+          "maxSyncMs": 1.7999999821186066
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 20.699999898672104,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6337,
+          "syncMs": 2.199999898672104,
+          "elapsedMs": 2.199999898672104,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 1.5999999940395355,
+          "elapsedMs": 1.5999999940395355,
+          "maxSyncMs": 1.5999999940395355
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 11.399999976158142,
+          "elapsedMs": 11.399999976158142,
+          "maxSyncMs": 11.399999976158142
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.699999988079071,
+          "elapsedMs": 90.2999999821186,
+          "maxSyncMs": 1.699999988079071
+        },
+        "renderTextCard": {
+          "calls": 21,
+          "syncMs": 1.199999988079071,
+          "elapsedMs": 1.199999988079071,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "renderMinimapCard": {
+          "calls": 95,
+          "syncMs": 3.5999999344348907,
+          "elapsedMs": 3.5999999344348907,
+          "maxSyncMs": 0.20000001788139343
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1
+        },
+        {
+          "name": "setState",
+          "at": 1.300000011920929
+        },
+        {
+          "name": "onOpen",
+          "at": 1.300000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 15.700000017881393
+        },
+        {
+          "name": "mountGallery",
+          "at": 19.200000017881393
+        },
+        {
+          "name": "renderGallery",
+          "at": 19.30000001192093
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 98.2000000178814
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 1160.5,
+          "ms": 72
+        },
+        {
+          "at": 2266.300000011921,
+          "ms": 62
+        },
+        {
+          "at": 2375.0999999940395,
+          "ms": 57
+        },
+        {
+          "at": 2514.800000011921,
+          "ms": 67
+        }
+      ],
+      "commandPromiseMs": 9.800000011920929,
+      "shellMs": 21.30000001192093,
+      "firstCardsMs": 121,
+      "viewportMs": 819.7000000178814,
+      "settledMs": 4793.9000000059605,
+      "records": 6337,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 116,
+        "cacheHits": 3,
+        "updates": 48,
+        "maxMounted": 95,
+        "layoutMs": 1214.7999999523163,
+        "maxLayoutSliceMs": 4.9000000059604645
+      },
+      "signature": "73a82c5c82e861fe5e21cc60cc7ab2330ff6a827a066f54599b45ca854cf9904",
+      "orderSignature": "eecfee7d7dda6146aa4d4062f4fe343e92b30a01d10f78d6196c31feb402c21d",
+      "maxFrameGapMs": 100.89999999996508
+    },
+    {
+      "scenario": "regular-empty",
+      "destination": "current",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.29999998211860657,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.20000001788139343,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4,
+          "elapsedMs": 4,
+          "maxSyncMs": 4
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 1.5,
+          "elapsedMs": 1.5,
+          "maxSyncMs": 1.5
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 22.100000023841858,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6337,
+          "syncMs": 2.300000011920929,
+          "elapsedMs": 2.300000011920929,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.7000000178813934,
+          "elapsedMs": 0.7000000178813934,
+          "maxSyncMs": 0.7000000178813934
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 9.800000011920929,
+          "elapsedMs": 9.800000011920929,
+          "maxSyncMs": 9.800000011920929
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 1.4000000059604645,
+          "elapsedMs": 91.5,
+          "maxSyncMs": 1.4000000059604645
+        },
+        "renderTextCard": {
+          "calls": 21,
+          "syncMs": 1.300000011920929,
+          "elapsedMs": 1.300000011920929,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "renderMinimapCard": {
+          "calls": 95,
+          "syncMs": 2.8999999463558197,
+          "elapsedMs": 2.8999999463558197,
+          "maxSyncMs": 0.20000001788139343
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1.100000023841858
+        },
+        {
+          "name": "setState",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "onOpen",
+          "at": 1.5
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 22.100000023841858
+        },
+        {
+          "name": "mountGallery",
+          "at": 26.100000023841858
+        },
+        {
+          "name": "renderGallery",
+          "at": 26.200000017881393
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 107.90000000596046
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 1091.300000011921,
+          "ms": 51
+        },
+        {
+          "at": 1185.9000000059605,
+          "ms": 57
+        },
+        {
+          "at": 2272.800000011921,
+          "ms": 61
+        },
+        {
+          "at": 2380,
+          "ms": 53
+        },
+        {
+          "at": 2514,
+          "ms": 59
+        },
+        {
+          "at": 3628.600000023842,
+          "ms": 50
+        },
+        {
+          "at": 4273.700000017881,
+          "ms": 51
+        }
+      ],
+      "commandPromiseMs": 15.800000011920929,
+      "shellMs": 27.80000001192093,
+      "firstCardsMs": 129.40000000596046,
+      "viewportMs": 811.2000000178814,
+      "settledMs": 4791.9000000059605,
+      "records": 6337,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 116,
+        "cacheHits": 7,
+        "updates": 49,
+        "maxMounted": 99,
+        "layoutMs": 1165.8999999165535,
+        "maxLayoutSliceMs": 4.199999988079071
+      },
+      "signature": "73a82c5c82e861fe5e21cc60cc7ab2330ff6a827a066f54599b45ca854cf9904",
+      "orderSignature": "eecfee7d7dda6146aa4d4062f4fe343e92b30a01d10f78d6196c31feb402c21d",
+      "maxFrameGapMs": 116.59999999997672
+    },
+    {
+      "scenario": "House",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 4.799999982118607,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.699999988079071,
+          "elapsedMs": 3.699999988079071,
+          "maxSyncMs": 3.699999988079071
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 242.30000001192093,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.3999999761581421,
+          "elapsedMs": 0.3999999761581421,
+          "maxSyncMs": 0.3999999761581421
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 24.69999998807907,
+          "elapsedMs": 25.299999982118607,
+          "maxSyncMs": 24.69999998807907
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 5.800000011920929
+        },
+        {
+          "name": "setState",
+          "at": 10.599999994039536
+        },
+        {
+          "name": "onOpen",
+          "at": 10.699999988079071
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 32.30000001192093
+        },
+        {
+          "name": "mountGallery",
+          "at": 36
+        },
+        {
+          "name": "submitQuery",
+          "at": 36,
+          "query": "foodpr"
+        },
+        {
+          "name": "renderGallery",
+          "at": 253.40000000596046
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 278.30000001192093
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 24.400000005960464,
+      "shellMs": 36.30000001192093,
+      "settledMs": 279.19999998807907,
+      "emptyReadyMs": 279.19999998807907,
+      "records": 0,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 0,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 0,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "orderSignature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "maxFrameGapMs": 16.800000000046566
+    },
+    {
+      "scenario": "House",
+      "destination": "tab",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 4,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.5,
+          "elapsedMs": 3.5,
+          "maxSyncMs": 3.5
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 203.7999999821186,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0.30000001192092896
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 24,
+          "elapsedMs": 24.5,
+          "maxSyncMs": 24
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 6.199999988079071
+        },
+        {
+          "name": "setState",
+          "at": 10.099999994039536
+        },
+        {
+          "name": "onOpen",
+          "at": 10.099999994039536
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 29.30000001192093
+        },
+        {
+          "name": "mountGallery",
+          "at": 32.80000001192093
+        },
+        {
+          "name": "submitQuery",
+          "at": 32.80000001192093,
+          "query": "foodpr"
+        },
+        {
+          "name": "renderGallery",
+          "at": 212.5
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 236.69999998807907
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 23.30000001192093,
+      "shellMs": 33.099999994039536,
+      "settledMs": 238.09999999403954,
+      "emptyReadyMs": 238.09999999403954,
+      "records": 0,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 0,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 0,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "orderSignature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "maxFrameGapMs": 24.79999999998836
+    },
+    {
+      "scenario": "House",
+      "destination": "current",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.20000001788139343,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.300000011920929,
+          "elapsedMs": 3.300000011920929,
+          "maxSyncMs": 3.300000011920929
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 310.10000002384186,
+          "maxSyncMs": 0
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.3999999761581421,
+          "elapsedMs": 0.3999999761581421,
+          "maxSyncMs": 0.3999999761581421
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 24.400000005960464,
+          "elapsedMs": 25,
+          "maxSyncMs": 24.400000005960464
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 0.9000000059604645
+        },
+        {
+          "name": "setState",
+          "at": 1.0999999940395355
+        },
+        {
+          "name": "onOpen",
+          "at": 1.300000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 22.099999994039536
+        },
+        {
+          "name": "mountGallery",
+          "at": 25.5
+        },
+        {
+          "name": "submitQuery",
+          "at": 25.599999994039536,
+          "query": "foodpr"
+        },
+        {
+          "name": "renderGallery",
+          "at": 311.09999999403954
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 335.7000000178814
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 15.800000011920929,
+      "shellMs": 25.80000001192093,
+      "settledMs": 337.09999999403954,
+      "emptyReadyMs": 337.09999999403954,
+      "records": 0,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 0,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 0,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "orderSignature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "maxFrameGapMs": 25.5
+    },
+    {
+      "scenario": "House",
+      "destination": "current",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.300000011920929,
+          "elapsedMs": 3.300000011920929,
+          "maxSyncMs": 3.300000011920929
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.10000002384185791,
+          "elapsedMs": 0.10000002384185791,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "submitQuery": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 216.5,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.4000000059604645,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.4000000059604645
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 23.80000001192093,
+          "elapsedMs": 24.30000001192093,
+          "maxSyncMs": 23.80000001192093
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1
+        },
+        {
+          "name": "setState",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "onOpen",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 24.099999994039536
+        },
+        {
+          "name": "mountGallery",
+          "at": 27.400000005960464
+        },
+        {
+          "name": "submitQuery",
+          "at": 27.400000005960464,
+          "query": "foodpr"
+        },
+        {
+          "name": "renderGallery",
+          "at": 220
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 243.90000000596046
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 17.599999994039536,
+      "shellMs": 27.80000001192093,
+      "settledMs": 244.90000000596046,
+      "emptyReadyMs": 244.90000000596046,
+      "records": 0,
+      "width": 976,
+      "virtualStats": {
+        "mounts": 0,
+        "cacheHits": 0,
+        "updates": 1,
+        "maxMounted": 0,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "orderSignature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "maxFrameGapMs": 16.70000000001164
+    },
+    {
+      "scenario": "School|Files",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.29999998211860657,
+          "elapsedMs": 4,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.29999998211860657,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.0999999940395355,
+          "elapsedMs": 3.0999999940395355,
+          "maxSyncMs": 3.0999999940395355
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 21.900000005960464,
+          "elapsedMs": 21.900000005960464,
+          "maxSyncMs": 21.900000005960464
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.6000000238418579,
+          "elapsedMs": 0.6000000238418579,
+          "maxSyncMs": 0.6000000238418579
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 21.900000005960464,
+          "elapsedMs": 22.700000017881393,
+          "maxSyncMs": 21.900000005960464
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 1.0999999940395355,
+          "elapsedMs": 1.0999999940395355,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0.3999999761581421,
+          "maxSyncMs": 0
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 5.800000011920929
+        },
+        {
+          "name": "setState",
+          "at": 9.700000017881393
+        },
+        {
+          "name": "onOpen",
+          "at": 9.800000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 22.400000005960464
+        },
+        {
+          "name": "mountGallery",
+          "at": 25.5
+        },
+        {
+          "name": "renderGallery",
+          "at": 25.5
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 47.599999994039536
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 16.900000005960464,
+      "shellMs": 48.599999994039536,
+      "firstCardsMs": 62,
+      "viewportMs": 62,
+      "settledMs": 62,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0.09999999403953552,
+        "maxLayoutSliceMs": 0.09999999403953552
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 33.29999999998836
+    },
+    {
+      "scenario": "School|Files",
+      "destination": "tab",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.29999998211860657,
+          "elapsedMs": 5.199999988079071,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.5,
+          "elapsedMs": 3.5,
+          "maxSyncMs": 3.5
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 21.099999994039536,
+          "elapsedMs": 21.099999994039536,
+          "maxSyncMs": 21.099999994039536
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.5999999940395355,
+          "elapsedMs": 0.5999999940395355,
+          "maxSyncMs": 0.5999999940395355
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 21.099999994039536,
+          "elapsedMs": 21.900000005960464,
+          "maxSyncMs": 21.099999994039536
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 0.9000000059604645,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0.29999998211860657,
+          "maxSyncMs": 0
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 5.700000017881393
+        },
+        {
+          "name": "setState",
+          "at": 10.800000011920929
+        },
+        {
+          "name": "onOpen",
+          "at": 10.800000011920929
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 25.400000005960464
+        },
+        {
+          "name": "mountGallery",
+          "at": 28.900000005960464
+        },
+        {
+          "name": "renderGallery",
+          "at": 28.900000005960464
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 50.20000001788139
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 20.100000023841858,
+      "shellMs": 50.80000001192093,
+      "firstCardsMs": 62.80000001192093,
+      "viewportMs": 62.80000001192093,
+      "settledMs": 62.80000001192093,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 24.900000000023283
+    },
+    {
+      "scenario": "School|Files",
+      "destination": "current",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.20000001788139343,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 3.300000011920929,
+          "elapsedMs": 3.300000011920929,
+          "maxSyncMs": 3.300000011920929
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 21.900000005960464,
+          "elapsedMs": 21.900000005960464,
+          "maxSyncMs": 21.900000005960464
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.5,
+          "elapsedMs": 0.5,
+          "maxSyncMs": 0.5
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 21.900000005960464,
+          "elapsedMs": 22.599999994039536,
+          "maxSyncMs": 21.900000005960464
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 0.4000000059604645,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 0.7999999821186066,
+          "elapsedMs": 0.7999999821186066,
+          "maxSyncMs": 0.20000001788139343
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0.3999999761581421,
+          "maxSyncMs": 0
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1
+        },
+        {
+          "name": "setState",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "onOpen",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 17.599999994039536
+        },
+        {
+          "name": "mountGallery",
+          "at": 20.900000005960464
+        },
+        {
+          "name": "renderGallery",
+          "at": 20.900000005960464
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 43
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 10.099999994039536,
+      "shellMs": 43.599999994039536,
+      "firstCardsMs": 54,
+      "viewportMs": 54,
+      "settledMs": 54,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 33.90000000002328
+    },
+    {
+      "scenario": "School|Files",
+      "destination": "current",
+      "trial": 1,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.30000001192092896,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4,
+          "elapsedMs": 4,
+          "maxSyncMs": 4
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0.09999999403953552,
+          "elapsedMs": 0.09999999403953552,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 22.099999994039536,
+          "elapsedMs": 22.099999994039536,
+          "maxSyncMs": 22.099999994039536
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.6000000238418579,
+          "elapsedMs": 0.6000000238418579,
+          "maxSyncMs": 0.6000000238418579
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 22.099999994039536,
+          "elapsedMs": 22.900000005960464,
+          "maxSyncMs": 22.099999994039536
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 0.19999998807907104,
+          "maxSyncMs": 0.09999999403953552
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 0.699999988079071,
+          "elapsedMs": 0.699999988079071,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 1.0999999940395355
+        },
+        {
+          "name": "setState",
+          "at": 1.4000000059604645
+        },
+        {
+          "name": "onOpen",
+          "at": 1.5999999940395355
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 17
+        },
+        {
+          "name": "mountGallery",
+          "at": 21
+        },
+        {
+          "name": "renderGallery",
+          "at": 21
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 43.29999998211861
+        }
+      ],
+      "longTasks": [],
+      "commandPromiseMs": 9.299999982118607,
+      "shellMs": 43.900000005960464,
+      "firstCardsMs": 54.400000005960464,
+      "viewportMs": 54.400000005960464,
+      "settledMs": 54.400000005960464,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0.09999999403953552,
+        "maxLayoutSliceMs": 0.09999999403953552
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 34
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "regular-search/tab",
+      "count": 2,
+      "records": 2,
+      "firstMedianMs": 156.90000000596046,
+      "firstP95Ms": 252.09999999403954,
+      "viewportMedianMs": 156.90000000596046,
+      "settledMedianMs": 156.90000000596046,
+      "maxTaskMs": 69,
+      "maxFrameGapMs": 75.5
+    },
+    {
+      "scenario": "regular-search/current",
+      "count": 2,
+      "records": 2,
+      "firstMedianMs": 138.90000000596046,
+      "firstP95Ms": 146.59999999403954,
+      "viewportMedianMs": 138.90000000596046,
+      "settledMedianMs": 138.90000000596046,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 25.600000000034925
+    },
+    {
+      "scenario": "regular-empty/tab",
+      "count": 2,
+      "records": 6337,
+      "firstMedianMs": 135.5,
+      "firstP95Ms": 276.7999999821186,
+      "viewportMedianMs": 1020.5999999940395,
+      "settledMedianMs": 4798.800000011921,
+      "maxTaskMs": 86,
+      "maxFrameGapMs": 125.10000000003492
+    },
+    {
+      "scenario": "regular-empty/current",
+      "count": 2,
+      "records": 6337,
+      "firstMedianMs": 121,
+      "firstP95Ms": 129.40000000596046,
+      "viewportMedianMs": 811.2000000178814,
+      "settledMedianMs": 4791.9000000059605,
+      "maxTaskMs": 72,
+      "maxFrameGapMs": 116.59999999997672
+    },
+    {
+      "scenario": "House/tab",
+      "count": 2,
+      "records": 0,
+      "settledMedianMs": 238.09999999403954,
+      "emptyReadyMedianMs": 238.09999999403954,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 24.79999999998836
+    },
+    {
+      "scenario": "House/current",
+      "count": 2,
+      "records": 0,
+      "settledMedianMs": 244.90000000596046,
+      "emptyReadyMedianMs": 244.90000000596046,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 25.5
+    },
+    {
+      "scenario": "School|Files/tab",
+      "count": 2,
+      "records": 28,
+      "firstMedianMs": 62,
+      "firstP95Ms": 62.80000001192093,
+      "viewportMedianMs": 62,
+      "settledMedianMs": 62,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 33.29999999998836
+    },
+    {
+      "scenario": "School|Files/current",
+      "count": 2,
+      "records": 28,
+      "firstMedianMs": 54,
+      "firstP95Ms": 54.400000005960464,
+      "viewportMedianMs": 54,
+      "settledMedianMs": 54,
+      "maxTaskMs": 0,
+      "maxFrameGapMs": 34
+    }
+  ]
+}

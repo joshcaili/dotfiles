@@ -1,0 +1,9 @@
+{
+  "id": "canvas-tag-studio-local",
+  "name": "aCanvas Tag StudioEmbedLadyBug",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Tagging, search, and node preview tools for Obsidian Canvas.",
+  "author": "Canvas Tag Studio",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,24 @@
+{
+  "pluginList": [
+    "aidenlx/media-extended"
+  ],
+  "pluginSubListFrozenVersion": [
+    {
+      "repo": "aidenlx/media-extended",
+      "version": "4.1.5"
+    }
+  ],
+  "themesList": [],
+  "updateAtStartup": true,
+  "updateThemesAtStartup": true,
+  "enableAfterInstall": true,
+  "loggingEnabled": false,
+  "loggingPath": "BRAT-log",
+  "loggingVerboseEnabled": false,
+  "debuggingMode": false,
+  "notificationsEnabled": true,
+  "globalTokenName": "",
+  "personalAccessToken": "",
+  "selectLatestPluginVersionByDefault": true,
+  "allowIncompatiblePlugins": false
+}

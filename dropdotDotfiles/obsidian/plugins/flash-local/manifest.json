@@ -1,0 +1,10 @@
+{
+  "id": "flash-local",
+  "name": "Flash (Local)",
+  "version": "1.0.0",
+  "description": "Neovim-style navigation. Jump anywhere with minimal keystrokes.",
+  "isDesktopOnly": false,
+  "author": "shitcoding",
+  "authorUrl": "https://github.com/shitcoding",
+  "minAppVersion": "0.15.0"
+}

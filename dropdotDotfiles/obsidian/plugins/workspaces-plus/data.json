@@ -1,0 +1,54 @@
+{
+  "showInstructions": false,
+  "showDeletePrompt": false,
+  "saveOnSwitch": false,
+  "saveOnChange": false,
+  "workspaceSettings": false,
+  "systemDarkMode": false,
+  "globalSettings": {
+    "cssTheme": "Mado Miniflow",
+    "enabledCssSnippets": [
+      "testcenter"
+    ],
+    "interfaceFontFamily": "PT Mono,JetBrains Mono",
+    "textFontFamily": "Brass Mono Code,BM Dohyeon",
+    "showRibbon": true,
+    "accentColor": "#c7ac4d",
+    "theme": "obsidian",
+    "nativeMenus": true,
+    "showViewHeader": true,
+    "vimMode": true,
+    "showLineNumber": true,
+    "alwaysUpdateLinks": true,
+    "showInlineTitle": false,
+    "livePreview": true,
+    "newLinkFormat": "relative",
+    "newFileLocation": "folder",
+    "newFileFolderPath": "Storage",
+    "attachmentFolderPath": "./attachments",
+    "useMarkdownLinks": false,
+    "showUnsupportedFiles": true,
+    "pdfExportSettings": {
+      "includeName": false,
+      "pageSize": "Letter",
+      "landscape": false,
+      "margin": "1",
+      "downscalePercent": 100
+    },
+    "tabSize": 2,
+    "promptDelete": false,
+    "autoPairMarkdown": true,
+    "userIgnoreFilters": [
+      "Storage/Daily Notes/",
+      "Storage/attachments/"
+    ],
+    "readableLineLength": false,
+    "foldIndent": false
+  },
+  "activeWorkspaceDesktop": "382 data structures DSA canvas",
+  "activeWorkspaceMobile": "",
+  "reloadLivePreview": false,
+  "workspaceSwitcherRibbon": false,
+  "modeSwitcherRibbon": false,
+  "replaceNativeRibbon": false
+}

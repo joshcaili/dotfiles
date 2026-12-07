@@ -1,0 +1,116 @@
+;;; opencode-ide-popup-tests.el --- Composer popup geometry regressions -*- lexical-binding: t; -*-
+;; SPDX-License-Identifier: GPL-3.0-or-later
+(require 'opencode-ide-native-tests)
+(defvar corfu-mode nil)
+(defvar evil-local-mode nil)
+(defvar evil-state nil)
+
+(ert-deftest opencode-ide-popup-restores-viewport-before-measuring ()
+  (opencode-ide-native-test
+    (save-window-excursion
+      (switch-to-buffer buffer)
+      (goto-char opencode-ide-prompt-start) (insert "Explain this /mo")
+      (let ((corfu-mode t) (evil-local-mode t) (evil-state 'insert)
+            (this-command 'self-insert-command)
+            (initial-point (point))
+            (text (opencode-ide-prompt-text))
+            (undo buffer-undo-list) calls)
+        (set-window-start (selected-window) 1 t)
+        (opencode-ide-prompt-before-command)
+        (should (buffer-narrowed-p))
+        (should opencode-ide-prompt--window-views)
+        (cl-letf (((symbol-function 'redisplay)
+                   (lambda (&rest _)
+                     (should-not (buffer-narrowed-p))
+                     (should-not opencode-ide-prompt--window-views)
+                     (should (= (window-start) 1))
+                     (push 'redisplay calls))))
+          (should (eq 'popup
+                      (opencode-ide-completion-position-popup
+                       (lambda ()
+                         (push 'measure calls)
+                         (should (= (point-min) 1))
+                         (should (= initial-point (point)))
+                         'popup)))))
+        (should (equal (nreverse calls) '(redisplay measure)))
+        (should-not opencode-ide-prompt--restricted)
+        (should (equal text (opencode-ide-prompt-text)))
+        (should (eq undo buffer-undo-list))
+        (opencode-ide-prompt-after-command)))))
+
+(ert-deftest opencode-ide-popup-scroll-settles-before-pixel-measurement ()
+  (opencode-ide-native-test
+    (save-window-excursion
+      (switch-to-buffer buffer)
+      (goto-char opencode-ide-prompt-start) (insert "first\nsecond /")
+      (let ((corfu-mode t) calls)
+        (cl-letf (((symbol-function 'opencode-ide-composer-ensure-visible)
+                   (lambda (_window) (push 'scroll calls)))
+                  ((symbol-function 'redisplay)
+                   (lambda (&rest _) (push 'redisplay calls))))
+          (opencode-ide-completion-position-popup (lambda () (push 'measure calls))))
+        (should (equal (nreverse calls) '(scroll redisplay measure)))))))
+
+(ert-deftest opencode-ide-popup-leaves-other-buffers-and-transcript-alone ()
+  (opencode-ide-native-test
+   (save-window-excursion
+    (switch-to-buffer buffer) (goto-char 1)
+    (cl-letf (((symbol-function 'redisplay) (lambda (&rest _) (ert-fail "Unexpected redisplay")))
+              ((symbol-function 'opencode-ide-composer-sync) (lambda () (ert-fail "Changed another view"))))
+    (with-temp-buffer
+      (let ((corfu-mode t))
+        (should (eq 'ordinary (opencode-ide-completion-position-popup #'identity 'ordinary)))))
+    (let ((corfu-mode t))
+      (should (eq 'transcript (opencode-ide-completion-position-popup #'identity 'transcript))))))))
+
+(ert-deftest opencode-ide-popup-real-corfu-exhibit-anchors-the-current-token ()
+  (skip-unless (require 'corfu nil t))
+  (opencode-ide-native-test
+    (save-window-excursion
+      (switch-to-buffer buffer)
+      (goto-char opencode-ide-prompt-start) (insert "Explain\nthis /mo")
+      (let* ((corfu-mode t) (evil-local-mode t) (evil-state 'insert)
+             (this-command 'self-insert-command)
+             (anchor (- (point) 2)) (measured nil)
+             (completion-in-region--data (list anchor (point) '("model" "models") nil))
+             (corfu--candidates '("model" "models"))
+             (corfu--base "") (corfu-on-exact-match nil))
+        (opencode-ide-prompt-before-command)
+        (cl-letf (((symbol-function 'corfu--update) (lambda (&rest _) '("mo" . 2)))
+                  ((symbol-function 'corfu--preview-current) #'ignore)
+                  ((symbol-function 'redisplay) (lambda (&rest _) (setq measured 'redisplayed)))
+                  ((symbol-function 'posn-at-point)
+                   (lambda (position &rest _)
+                     (should (eq measured 'redisplayed))
+                     (should-not (buffer-narrowed-p))
+                     (should (= position anchor))
+                     (setq measured 'at-token)
+                     'token-position))
+                  ((symbol-function 'corfu--candidates-popup)
+                   (lambda (position)
+                     (should (eq position 'token-position))
+                     (should (eq measured 'at-token))
+                     (setq measured 'shown))))
+          (corfu--exhibit))
+        (should (eq measured 'shown))
+        (should (equal "Explain\nthis /mo" (opencode-ide-prompt-text)))))))
+
+(ert-deftest opencode-ide-popup-adapter-is-installed-for-corfu-and-error-safe ()
+  (skip-unless (require 'corfu nil t))
+  (should (advice-member-p #'opencode-ide-completion-position-popup 'corfu--exhibit))
+  (opencode-ide-native-test
+    (save-window-excursion
+      (switch-to-buffer buffer)
+      (goto-char opencode-ide-prompt-start) (insert "/")
+      (let ((corfu-mode t) (evil-local-mode t) (evil-state 'insert)
+            (this-command 'self-insert-command))
+        (opencode-ide-prompt-before-command)
+        (should (buffer-narrowed-p))
+        (should-error (opencode-ide-completion-position-popup (lambda () (error "Popup fixture"))))
+        (should-not (buffer-narrowed-p))
+        (should-not opencode-ide-prompt--window-views)
+        (should-not opencode-ide-completion--positioning)
+        (should (equal "/" (opencode-ide-prompt-text)))))))
+
+(provide 'opencode-ide-popup-tests)
+;;; opencode-ide-popup-tests.el ends here

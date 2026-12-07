@@ -1,7 +1,0 @@
-*~
-.eldev/
-*autoloads.el
-*.elc
-.obsidian
-.DS_Store
-tmp/

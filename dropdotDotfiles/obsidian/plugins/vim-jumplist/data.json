@@ -1,0 +1,9 @@
+{
+  "backKey": "<C-o>",
+  "forwardKey": "<C-i>",
+  "maxEntries": 100,
+  "openDelayMs": 200,
+  "recordCrossFile": true,
+  "canvasZoomFactor": 1,
+  "debug": true
+}

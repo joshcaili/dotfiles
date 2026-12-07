@@ -1,0 +1,12 @@
+.theme-dark { 
+strong,
+
+.cm-s-obsidian span.cm-formatting-strong,
+
+.cm-s-obsidian span.cm-strong {
+
+color: rgb(222 240, 222);
+--bold-modifier : 300;
+}
+//cannot bee more than 400+
+

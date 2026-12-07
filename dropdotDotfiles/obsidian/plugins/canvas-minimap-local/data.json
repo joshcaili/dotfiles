@@ -1,0 +1,19 @@
+{
+  "width": 900,
+  "height": 500,
+  "fontSize": 10,
+  "fontColor": "white",
+  "side": "bottom-right",
+  "enabled": false,
+  "fullViewport": true,
+  "opacity": 98,
+  "backgroundColor": "#bfb78c",
+  "groupColor": "#bfb78c",
+  "nodeColor": "#c3d6d7",
+  "hijackToolbar": false,
+  "hideToolbar": true,
+  "drawActiveViewport": true,
+  "primaryNavigationStrategy": "PAN",
+  "secondaryNavigationStrategy": "NONE",
+  "margin": 100
+}

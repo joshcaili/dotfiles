@@ -1,0 +1,44 @@
+{
+  "before": {
+    "active": "c66749f72cfa7552",
+    "definitions": "[{\"id\":\"cdb0364a-9b84-48af-a7db-a8833cc14a2d\",\"name\":\"House\",\"searchQuery\":\"-under:\\\"entry:d934c365-b5d9-444c-8f87-d5e84b3e8670\\\" and -under:\\\"entry:7271bfa7-b26c-4aab-82b1-d0b0f63329ed\\\" and -:Tag{name:tagged} and  -:Tag{name:ignore} and -:Tag{name:tossed}\",\"settings\":{\"mediaZoom\":4,\"textZoom\":0,\"groupZoom\":1,\"fileZoom\":3,\"hideHouseCards\":false,\"hideGalleryCards\":true,\"hideOtherCards\":true,\"gallerySortMode\":\"default\",\"gallerySortReverse\":false,\"groupLabelHoverAreaWidth\":240,\"groupLabelHoverAreaHeight\":96}},{\"id\":\"535da108-7476-4a70-b6bc-817c274dea93\",\"name\":\"School|Files\",\"searchQuery\":\":Tag{name:bottle}\",\"settings\":{\"mediaZoom\":0,\"textZoom\":0,\"groupZoom\":0,\"fileZoom\":3,\"hideHouseCards\":true,\"hideGalleryCards\":false,\"hideOtherCards\":true,\"gallerySortMode\":\"created\",\"gallerySortReverse\":false,\"groupLabelHoverAreaWidth\":240,\"groupLabelHoverAreaHeight\":96}}]",
+    "settingsHash": "9f3c7da3ea56d29974388a92402c668116bf121082ed606157bb8402bf4f3643",
+    "galleries": [
+      {
+        "id": "c66749f72cfa7552",
+        "state": {
+          "savedGalleryId": "cdb0364a-9b84-48af-a7db-a8833cc14a2d"
+        },
+        "selection": [
+          "[\"__tagstudio_vault_file__\",\"icons/CLX 2026-04-08 at 19.53.51@2x.png\"]"
+        ],
+        "latest": "[\"__tagstudio_vault_file__\",\"icons/CLX 2026-04-08 at 19.53.51@2x.png\"]",
+        "scroll": 0
+      }
+    ]
+  },
+  "after": {
+    "active": "c66749f72cfa7552",
+    "definitions": "[{\"id\":\"cdb0364a-9b84-48af-a7db-a8833cc14a2d\",\"name\":\"House\",\"searchQuery\":\"-under:\\\"entry:d934c365-b5d9-444c-8f87-d5e84b3e8670\\\" and -under:\\\"entry:7271bfa7-b26c-4aab-82b1-d0b0f63329ed\\\" and -:Tag{name:tagged} and  -:Tag{name:ignore} and -:Tag{name:tossed}\",\"settings\":{\"mediaZoom\":4,\"textZoom\":0,\"groupZoom\":1,\"fileZoom\":3,\"hideHouseCards\":false,\"hideGalleryCards\":true,\"hideOtherCards\":true,\"gallerySortMode\":\"default\",\"gallerySortReverse\":false,\"groupLabelHoverAreaWidth\":240,\"groupLabelHoverAreaHeight\":96}},{\"id\":\"535da108-7476-4a70-b6bc-817c274dea93\",\"name\":\"School|Files\",\"searchQuery\":\":Tag{name:bottle}\",\"settings\":{\"mediaZoom\":0,\"textZoom\":0,\"groupZoom\":0,\"fileZoom\":3,\"hideHouseCards\":true,\"hideGalleryCards\":false,\"hideOtherCards\":true,\"gallerySortMode\":\"created\",\"gallerySortReverse\":false,\"groupLabelHoverAreaWidth\":240,\"groupLabelHoverAreaHeight\":96}}]",
+    "settingsHash": "9f3c7da3ea56d29974388a92402c668116bf121082ed606157bb8402bf4f3643",
+    "galleries": [
+      {
+        "id": "c66749f72cfa7552",
+        "state": {
+          "savedGalleryId": "cdb0364a-9b84-48af-a7db-a8833cc14a2d"
+        },
+        "selection": [
+          "[\"__tagstudio_vault_file__\",\"icons/CLX 2026-04-08 at 19.53.51@2x.png\"]"
+        ],
+        "latest": "[\"__tagstudio_vault_file__\",\"icons/CLX 2026-04-08 at 19.53.51@2x.png\"]",
+        "scroll": 0
+      }
+    ]
+  },
+  "reload": {
+    "restored": 1,
+    "pluginReadyMs": 1500.5
+  },
+  "bundleHash": "a611315d15a0ad92196adf220cecc00d7a242a77f249cfd501495d0b912d6ad4",
+  "visible": "visible"
+}

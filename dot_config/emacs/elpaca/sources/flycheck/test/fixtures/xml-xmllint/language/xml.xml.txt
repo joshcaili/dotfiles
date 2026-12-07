@@ -1,3 +1,0 @@
--:4: parser error : Opening and ending tag mismatch: spam line 3 and with
-  </with>
-         ^

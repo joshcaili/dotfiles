@@ -1,3 +1,0 @@
-(grpclient
- :fetcher github
- :repo "Prikaz98/grpclient.el")

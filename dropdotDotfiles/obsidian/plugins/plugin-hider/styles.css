@@ -1,0 +1,94 @@
+.plugin-hider-main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.plugin-hider-filter-container,
+.plugin-hider-tag-filters,
+.plugin-hider-profile-manager,
+.plugin-hider-create-tag {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.plugin-hider-tag-filters button,
+.plugin-hider-match-mode {
+    font-size: var(--font-ui-small);
+}
+
+.plugin-hider-tag-filters button {
+    border-radius: 999px;
+}
+
+.plugin-hider-tag-filters button[aria-pressed="true"] {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.plugin-hider-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: var(--font-ui-small);
+}
+
+.plugin-hider-profile-manager select {
+    min-width: 150px;
+}
+
+.plugin-hider-profile-manager input {
+    margin-left: auto;
+}
+
+.plugin-hider-action-button {
+    margin-left: 4px;
+}
+
+.plugin-hider-row-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-inline-start: 6px;
+    vertical-align: middle;
+}
+
+.plugin-hider-row-tags[hidden] {
+    display: none;
+}
+
+.setting-item-name:has(+ .plugin-hider-row-tags:not([hidden])) {
+    display: inline;
+}
+
+.plugin-hider-tag-chip {
+    background: var(--background-modifier-hover);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: var(--font-ui-smaller);
+    overflow-wrap: anywhere;
+}
+
+.plugin-hider-row-filtered {
+    display: none !important;
+}
+
+.plugin-hider-empty {
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+}
+
+.plugin-hider-picker-tags {
+    display: grid;
+    gap: 6px;
+    max-height: 35vh;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}

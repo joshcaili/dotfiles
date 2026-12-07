@@ -1,0 +1,12 @@
+{
+  "mode": "baseline",
+  "count": 6000,
+  "initialMs": 2169,
+  "frameP95Ms": 22.19999998807907,
+  "peakMounted": 6000,
+  "finalMounted": 6000,
+  "renders": 512,
+  "warmRenders": 230,
+  "windowP95Ms": null,
+  "longTasks": []
+}

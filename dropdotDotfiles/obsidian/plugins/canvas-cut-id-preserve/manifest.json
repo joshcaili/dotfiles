@@ -1,0 +1,10 @@
+{
+	"id": "canvas-cut-id-preserve",
+	"name": "Canvas Cut ID Preserve",
+	"version": "1.0.0",
+	"minAppVersion": "1.0.0",
+	"description": "Preserves node IDs during Canvas cut (Cmd+X) and paste (Cmd+V) operations. This prevents breaking embed references that point to specific canvas nodes when moving them via cut/paste.",
+	"author": "Antigravity",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

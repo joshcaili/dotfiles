@@ -1,0 +1,907 @@
+;;; opencode-ide-native.el --- Native Emacs frontend -*- lexical-binding: t; -*-
+;; SPDX-License-Identifier: GPL-3.0-or-later
+;;; Code:
+(declare-function opencode-ide-attach-file "opencode-ide-prompt")
+(declare-function opencode-ide-focus-prompt "opencode-ide-prompt")
+(declare-function opencode-ide-interrupt "opencode-ide-interactions")
+(declare-function opencode-ide-prompt-after-command "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-before-command "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-capture-origin "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-next "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-previous "opencode-ide-prompt")
+(declare-function opencode-ide-send-escape "opencode-ide")
+(declare-function opencode-ide-submit-prompt "opencode-ide-prompt")
+(declare-function opencode-ide-transcript-navigation "opencode-ide-prompt")
+(declare-function opencode-ide--assign-window-slot "opencode-ide")
+(declare-function opencode-ide--cleanup-session "opencode-ide")
+(declare-function opencode-ide--cleanup-tui-session "opencode-ide")
+(declare-function opencode-ide--create-terminal-session "opencode-ide")
+(declare-function opencode-ide--display-buffer-in-side-window "opencode-ide")
+(declare-function opencode-ide--ensure-cli "opencode-ide")
+(declare-function opencode-ide--generate-session-id "opencode-ide")
+(declare-function opencode-ide--get-working-directory "opencode-ide")
+(declare-function opencode-ide--instance-buffer-name "opencode-ide")
+(declare-function opencode-ide--maybe-install-global-advice "opencode-ide")
+(declare-function opencode-ide--read-instance-name "opencode-ide")
+(declare-function opencode-ide--resolve-session "opencode-ide")
+(declare-function opencode-ide--session-display-name "opencode-ide")
+(declare-function opencode-ide--setup-terminal-keybindings "opencode-ide")
+(declare-function opencode-ide-cancel-pending-prompt "opencode-ide-interactions")
+(declare-function opencode-ide-clear-attachments "opencode-ide-prompt")
+(declare-function opencode-ide-context-select "opencode-ide-context")
+(declare-function opencode-ide-context-snapshot "opencode-ide-context")
+(declare-function opencode-ide-diff-refresh "opencode-ide-diff-view")
+(declare-function opencode-ide-form-answer "opencode-ide-interactions")
+(declare-function opencode-ide-form-cancel "opencode-ide-interactions")
+(declare-function opencode-ide-mcp--sessions-for-project "opencode-ide-mcp")
+(declare-function opencode-ide-mcp-clear-selection "opencode-ide-mcp")
+(declare-function opencode-ide-mcp-create-session "opencode-ide-v2")
+(declare-function opencode-ide-mcp-server-session-started "opencode-ide-mcp-server")
+(declare-function opencode-ide-mcp-server-update-session-buffer "opencode-ide-mcp-server")
+(declare-function opencode-ide-permission-reply "opencode-ide-interactions")
+(declare-function opencode-ide-prompt--refresh-placeholder "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-admitted "opencode-ide-prompt")
+(declare-function opencode-ide-prompt-rebase-undo "opencode-ide-prompt")
+(declare-function opencode-ide-evil-capture "opencode-ide-evil")
+(declare-function opencode-ide-evil-restore "opencode-ide-evil")
+(declare-function opencode-ide-protocol-connect "opencode-ide-protocol")
+(declare-function opencode-ide-protocol-stop "opencode-ide-protocol")
+(declare-function opencode-ide-replace-prompt-context "opencode-ide-context")
+(declare-function opencode-ide-run-command "opencode-ide-interactions")
+(declare-function opencode-ide-run-shell "opencode-ide-interactions")
+(declare-function opencode-ide-select-agent "opencode-ide-interactions")
+(declare-function opencode-ide-select-model "opencode-ide-interactions")
+(declare-function opencode-ide-session-bind "opencode-ide")
+(declare-function opencode-ide-session-bind-async "opencode-ide-session")
+(declare-function opencode-ide-session-diff "opencode-ide-diff-view")
+(declare-function opencode-ide-session-ensure-backend "opencode-ide-backend")
+(declare-function opencode-ide-session-owner "opencode-ide-session")
+(declare-function opencode-ide-session-reconcile-submission "opencode-ide-session")
+(declare-function opencode-ide-transcript-hydrate "opencode-ide-transcript")
+(declare-function opencode-ide-transcript-init "opencode-ide-transcript")
+(declare-function opencode-ide-transcript-notice "opencode-ide-transcript")
+(declare-function opencode-ide-transcript-schedule "opencode-ide-transcript")
+(declare-function opencode-ide-v2--cancel-review "opencode-ide-v2")
+(declare-function opencode-ide-v2-show-review "opencode-ide-v2")
+(defvar opencode-ide-prompt-start)
+(defvar opencode-ide-v2--reviews)
+(defvar opencode-ide-frontend)
+(defvar opencode-ide--session)
+(defvar opencode-ide-session-event-hook)
+(defvar opencode-ide-session-lifecycle-hook)
+(defvar opencode-ide-transcript-render-function)
+(defvar opencode-ide-context-selected-session)
+(defvar opencode-ide-prompt-end)
+(defvar opencode-ide-prompt-display-start)
+(defvar opencode-ide-diff-source)
+(require 'button)
+(require 'goto-addr)
+(require 'opencode-ide-renderer)
+(require 'opencode-ide-tool-view)
+(require 'opencode-ide-progress-view)
+(require 'opencode-ide-header)
+(require 'opencode-ide-section)
+(declare-function evil-insert-state "evil")
+(require 'opencode-ide-session)
+(require 'opencode-ide-prompt)
+(require 'opencode-ide-interactions)
+(require 'opencode-ide-diff-view)
+(require 'opencode-ide-startup)
+(require 'opencode-ide-browser)
+(require 'opencode-ide-forms)
+
+(defcustom opencode-ide-frontend 'native
+  "Primary frontend for new instances.  Existing instances retain their frontend."
+  :type '(choice (const native) (const tui)) :group 'opencode-ide)
+(defvar-local opencode-ide-native--conversation nil)
+(defvar-local opencode-ide-native--folded nil)
+(defvar-local opencode-ide-native--title nil)
+(defvar-local opencode-ide-native--expanded nil)
+(defvar-local opencode-ide-native--message-cache nil)
+(defvar opencode-ide-native--render-cache nil)
+(defvar opencode-ide-native--stopping nil)
+(defvar opencode-ide-session-mode-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "C-c C-c") #'opencode-ide-submit-prompt)
+    (define-key map (kbd "C-c RET") #'opencode-ide-submit-prompt)
+    (define-key map (kbd "C-c C-k") #'opencode-ide-interrupt)
+    (define-key map (kbd "C-c C-e") #'opencode-ide-edit-previous-prompt)
+    (define-key map (kbd "C-c C-r") #'opencode-ide-cancel-prompt-edit)
+    (define-key map (kbd "C-c C-t") #'opencode-ide-transcript-navigation)
+    (define-key map (kbd "C-c C-i") #'opencode-ide-focus-prompt)
+    (define-key map (kbd "C-c C-d") #'opencode-ide-session-diff)
+    (define-key map (kbd "C-c C-o") #'opencode-ide-open-tui)
+    (define-key map (kbd "C-c C-a") #'opencode-ide-attach-file)
+    (define-key map (kbd "C-c C-q") #'opencode-ide-answer-question)
+    (define-key map (kbd "C-c C-b") #'opencode-ide-question-leave)
+    (define-key map (kbd "C-c C-f") #'opencode-ide-section-toggle)
+    (define-key map (kbd "C-c C-n") #'opencode-ide-section-next)
+    (define-key map (kbd "C-c C-p") #'opencode-ide-section-previous)
+    (define-key map (kbd "M-RET") #'newline)
+    (define-key map (kbd "TAB") #'opencode-ide-navigation-tab)
+    (define-key map (kbd "<backtab>") #'opencode-ide-navigation-previous)
+    (define-key map (kbd "C-<escape>") #'opencode-ide-send-escape)
+    map))
+
+(define-derived-mode opencode-ide-session-mode text-mode "OpenCode"
+  "A native transcript and protected inline Emacs prompt."
+  (setq-local truncate-lines nil)
+  (visual-line-mode 1)
+  (setq-local line-spacing 0.12)
+  (opencode-ide-renderer-refresh-faces)
+  (opencode-ide-section-init)
+  (opencode-ide-forms-init)
+  (add-hook 'before-change-functions #'opencode-ide-question-before-change nil t)
+  (opencode-ide-composer-init)
+  (goto-address-mode 1)
+  (setq-local undo-equiv-table (make-hash-table :test 'eq))
+  (setq-local pending-undo-list nil)
+  (add-hook 'completion-at-point-functions #'opencode-ide-completion-at-point nil t)
+  (setq opencode-ide-prompt-start (copy-marker (point-max) nil))
+  (setq opencode-ide-prompt-end (copy-marker (point-max) t)
+        opencode-ide-prompt-display-start (copy-marker (point-max) nil))
+  (setq opencode-ide-native--folded (make-hash-table :test 'equal)
+        opencode-ide-native--expanded (make-hash-table :test 'equal))
+  ;; Bound the field before Evil expands line/block selections; widen only
+  ;; after Evil has refreshed/contracted its visual range.
+  (add-hook 'pre-command-hook #'opencode-ide-prompt-before-command -90 t)
+  (add-hook 'post-command-hook #'opencode-ide-prompt-after-command 90 t)
+  (add-hook 'kill-buffer-hook
+            (lambda () (unless opencode-ide-native--stopping
+                         (opencode-ide-native-stop opencode-ide--session t))) nil t)
+  (setq-local header-line-format '(:eval (opencode-ide-native-header)))
+  (when (bound-and-true-p evil-local-mode) (evil-insert-state)))
+
+(defun opencode-ide-native-header ()
+  "Return the cached native focus, model, context and session-title header."
+  (when opencode-ide--session (opencode-ide-header-format opencode-ide--session)))
+
+(defun opencode-ide-native-button (label function)
+  "Insert native action LABEL bound to FUNCTION."
+  (insert-text-button label 'follow-link t 'face 'opencode-ide-item-detail-face
+                      'mouse-face 'highlight 'action (lambda (_button) (funcall function)))
+  (insert " "))
+
+(defun opencode-ide-native-toggle-detail (session key &optional folded)
+  "Toggle SESSION's presentation KEY; FOLDED selects initially collapsed tools."
+  (when-let* ((buffer (opencode-ide-mcp-session-native-buffer session))
+              ((buffer-live-p buffer)))
+    (with-current-buffer buffer
+      (let ((table (if folded opencode-ide-native--folded opencode-ide-native--expanded)))
+        (puthash key (not (gethash key table folded)) table)))
+    (opencode-ide-native-render session)))
+
+(defun opencode-ide-native-error-label (error)
+  "Describe ERROR without exposing the enclosing wire record."
+  (cond ((stringp error) error)
+        ((opencode-ide-error-p error) (opencode-ide-error-text error))
+        ((listp error) (or (alist-get 'message error) (opencode-ide-renderer-payload error)))
+        (t (format "%s" error))))
+
+(defun opencode-ide-native-tool-summary (part)
+  "Describe tool PART using a readable action and conversation-relative target."
+  (opencode-ide-tool-view-summary part))
+
+(defun opencode-ide-native-content-text (content)
+  "Return readable CONTENT, preserving unsupported tool result types."
+  (mapconcat (lambda (part)
+               (let ((text (or (alist-get 'text part) (alist-get 'content part))))
+                 (if (stringp text) text (opencode-ide-renderer-payload part)))) content "\n"))
+
+(defun opencode-ide-native-context-label (context)
+  "Describe CONTEXT accurately without claiming whole-file attachment."
+  (if (not (alist-get 'filePath context)) "No file context"
+    (format "%s%s" (abbreviate-file-name (alist-get 'filePath context))
+            (if (string-empty-p (or (alist-get 'text context) "")) " (file reference)" " (selected text)"))))
+
+(defun opencode-ide-native-render-content (content session key)
+  "Render native tool CONTENT with bounded previews and explicit expansion."
+  (let ((text (opencode-ide-native-content-text content)))
+    (unless (string-empty-p text)
+      (if (or (< (length text) 4000) (gethash key opencode-ide-native--expanded))
+          (opencode-ide-renderer-code text)
+        (opencode-ide-renderer-code (substring text 0 4000))
+        (opencode-ide-native-button "[Show complete result]"
+                                    (lambda () (opencode-ide-native-toggle-detail session key))))
+      (opencode-ide-native-button "[Copy result]" (lambda () (kill-new text) (message "Result copied")))
+      (insert "\n"))))
+
+(defun opencode-ide-native-render-tool (session part &optional identity)
+  "Insert readable tool PART with clean previews and separate raw diagnostics."
+  (opencode-ide-tool-view-render session part identity))
+
+(defun opencode-ide-native-render-message-uncached (session message)
+  "Insert one stable native MESSAGE, including child-session ownership."
+  (let* ((start (point)) (id (alist-get 'id message)) (type (alist-get 'type message))
+         (native (alist-get 'sessionID message))
+         (metadata (alist-get 'opencodeIde (alist-get 'metadata message))))
+    (when (and native (not (equal native (opencode-ide-mcp-session-v2-id session))))
+      (opencode-ide-renderer-detail (format "Child session %s" native))
+      (opencode-ide-native-button "[Open child]" (lambda () (opencode-ide-native-show-child session native)))
+      (insert "\n"))
+    (pcase type
+      ("user"
+       (opencode-ide-renderer-prompt (or (alist-get 'displayText metadata) (alist-get 'text message) ""))
+       (when-let* ((origin (alist-get 'origin metadata))
+                   (path (alist-get 'filePath origin)))
+         (let ((cursor (alist-get 'cursor origin)))
+           (insert (propertize
+                    (format "Focus: %s%s%s\n"
+                            (file-name-nondirectory path)
+                            (if (alist-get 'line cursor)
+                                (format " %s:%s" (alist-get 'line cursor)
+                                        (or (alist-get 'column cursor) 0)) "")
+                            (if (string-empty-p (or (alist-get 'text origin) ""))
+                                "" " (selected text)"))
+                    'face 'opencode-ide-item-detail-face))))
+       (insert "  ")
+       (opencode-ide-native-button "[Changes]" (lambda () (opencode-ide-session-diff session id nil native)))
+       (when-let* ((item (cl-find id (opencode-ide-mcp-session-pending session) :key (lambda (x) (alist-get 'id x)) :test #'equal)))
+         (insert (format "(%s pending) " (alist-get 'delivery item)))
+         (opencode-ide-native-button "[Cancel prompt]" (lambda () (opencode-ide-cancel-pending-prompt session item)))))
+      ("assistant"
+       (cl-loop for part in (alist-get 'content message) for ordinal from 0 do
+         (pcase (alist-get 'type part)
+           ("text" (opencode-ide-renderer-markdown (or (alist-get 'text part) "")) (insert "\n"))
+           ("reasoning"
+            (let ((key (list native id 'reasoning ordinal)))
+              (insert (propertize "  └ " 'face 'opencode-ide-item-detail-face))
+              (opencode-ide-native-button
+               (concat (if (gethash key opencode-ide-native--expanded) "▾" "▸") " Thinking")
+               (lambda () (opencode-ide-native-toggle-detail session key)))
+              (insert "\n")
+              (when (gethash key opencode-ide-native--expanded)
+                (opencode-ide-renderer-markdown (or (alist-get 'text part) "")))))
+           ("tool" (opencode-ide-native-render-tool session part (list native id 'tool (alist-get 'id part))))
+           (_ (opencode-ide-renderer-detail (opencode-ide-renderer-payload part)))))
+       (when (alist-get 'error message)
+         (opencode-ide-renderer-detail (concat "Error: " (opencode-ide-native-error-label (alist-get 'error message))) 'error))
+       (when (alist-get 'retry message)
+         (opencode-ide-renderer-detail (format "Retry: %s" (opencode-ide-renderer-payload (alist-get 'retry message))) 'warning)))
+      ("shell"
+       (let ((output (alist-get 'output message)))
+         (insert (propertize (format "$ %s · %s\n" (alist-get 'command message) (alist-get 'status message))
+                             'face 'opencode-ide-item-summary-face))
+         (opencode-ide-renderer-code (if (stringp output) output (or (alist-get 'output output) "")))))
+      ("model-switched"
+       (let* ((model (alist-get 'model message))
+              (provider (alist-get 'providerID model)) (variant (alist-get 'variant model)))
+         (opencode-ide-renderer-detail
+          (format "Model changed to %s%s%s" (or (alist-get 'id model) "unknown")
+                  (if provider (format " [%s]" provider) "")
+                  (if variant (format " · %s" variant) "")))))
+      ("agent-switched"
+       (opencode-ide-renderer-detail (format "Agent changed to %s" (or (alist-get 'agent message) "unknown"))))
+      ("idle"
+       (opencode-ide-renderer-detail (format "Turn %s" (or (alist-get 'outcome message) "completed"))))
+      (_ (opencode-ide-renderer-detail (format "%s: %s" type (or (alist-get 'text message) (alist-get 'summary message) (format "%S" message))))))
+    (insert "\n")
+    (add-text-properties start (point) (list 'opencode-message-id id 'opencode-message-key (list native id)))))
+
+(defun opencode-ide-native-render-message (session message)
+  "Reuse unchanged message presentation while streaming other sections."
+  (let* ((native (alist-get 'sessionID message))
+         (conversation (opencode-ide-state-conversation (opencode-ide-session-init session) native))
+         (default-directory (or (and conversation (plist-get (opencode-ide-conversation-state-location conversation) :directory))
+                                (opencode-ide-mcp-session-project-dir session)))
+         (key (list native (alist-get 'id message)))
+         (signature (list message default-directory (opencode-ide-mcp-session-v2-id session)
+                          (mapcar (lambda (table) (let (entries) (maphash (lambda (id value) (push (cons id value) entries)) table) entries))
+                                  (list opencode-ide-native--expanded opencode-ide-native--folded))))
+         (cached (and opencode-ide-native--render-cache (gethash key opencode-ide-native--render-cache))))
+    (if (and cached (equal signature (car cached))) (insert (cdr cached))
+      (let* ((expanded opencode-ide-native--expanded) (folded opencode-ide-native--folded)
+             (output (with-temp-buffer
+                       (let ((opencode-ide-native--expanded expanded) (opencode-ide-native--folded folded))
+                         (opencode-ide-native-render-message-uncached session message)) (buffer-string))))
+        (when opencode-ide-native--render-cache
+          (when (> (hash-table-count opencode-ide-native--render-cache) 512) (clrhash opencode-ide-native--render-cache))
+          (puthash key (cons (copy-tree signature) output) opencode-ide-native--render-cache))
+        (insert output)))))
+
+(defun opencode-ide-native-preview (text &optional width)
+  "Return a compact single-line preview of TEXT at WIDTH."
+  (truncate-string-to-width (replace-regexp-in-string "[\n\r\t ]+" " " (string-trim (or text "")))
+                            (or width 100) nil nil "…"))
+
+(defun opencode-ide-native-render-queue (session)
+  "Render the bound conversation's durable inbox above the editable prompt."
+  (let* ((conversation (opencode-ide-header-conversation session))
+         (native (opencode-ide-mcp-session-v2-id session))
+         (items (and conversation (mapcar (lambda (id) (gethash id (opencode-ide-conversation-state-inbox conversation)))
+                                          (opencode-ide-conversation-state-inbox-order conversation)))))
+    (dolist (delivery '("queue" "steer"))
+      (let ((rows (cl-remove-if-not (lambda (item) (and (equal (plist-get item :type) "user")
+                                                      (equal (plist-get item :delivery) delivery))) items))
+            (number 0))
+        (when rows
+          (insert (propertize (format "%s (%d)\n" (if (equal delivery "queue") "Queued prompts" "Pending steering") (length rows))
+                              'face 'opencode-ide-item-summary-face))
+          (dolist (item rows)
+            (cl-incf number)
+            (let* ((message (plist-get item :message))
+                   (metadata (and message (alist-get 'opencodeIde (opencode-ide-message-metadata message))))
+                   (payload (plist-get item :payload))
+                   (text (or (alist-get 'displayText metadata) (and message (opencode-ide-message-text message))
+                             (alist-get 'text payload) ""))
+                   (key (list 'queue native (plist-get item :id)))
+                   (expanded (gethash key opencode-ide-native--expanded)))
+              (insert (format "  %d. %s\n    " number (opencode-ide-native-preview text)))
+              (opencode-ide-native-button (if expanded "[Hide prompt]" "[Show prompt]")
+                (lambda () (opencode-ide-native-toggle-detail session key)))
+              (opencode-ide-native-button "[Cancel prompt]"
+                (lambda () (opencode-ide-cancel-pending-prompt session (opencode-ide-transcript-wire-interaction item))))
+              (insert "\n")
+              (when-let* ((origin (alist-get 'origin metadata)))
+                (opencode-ide-renderer-detail (opencode-ide-native-context-label origin)))
+              (when-let* ((files (alist-get 'files payload)))
+                (opencode-ide-renderer-detail (format "Attachments: %s" (mapconcat (lambda (file) (or (alist-get 'name file) "file")) files ", "))))
+              (when expanded (opencode-ide-renderer-prompt text))))
+          (insert "\n"))))
+    (when-let* ((submission (opencode-ide-mcp-session-submitting session)))
+      (opencode-ide-renderer-detail
+       (format "%s · %s" (if (member (plist-get submission :id) (opencode-ide-mcp-session-uncertain session))
+                              "Submission uncertain — reconcile before retrying" "Submitting prompt")
+               (opencode-ide-native-preview (plist-get submission :text)))))))
+
+(defun opencode-ide-native-view-conversation (session native messages)
+  "Read NATIVE's shared conversation, supporting legacy display-only imports."
+  (or (opencode-ide-state-conversation (opencode-ide-mcp-session-model session) native)
+      (let ((conversation (opencode-ide-state-new-conversation native)))
+        (setf (opencode-ide-conversation-state-execution conversation) (opencode-ide-mcp-session-execution session))
+        (dolist (wire messages)
+          (let ((message (opencode-ide-event-normalize-message wire native)))
+            (opencode-ide-state-store-message conversation message)))
+        (opencode-ide-state-rebuild-turns conversation) conversation)))
+
+(defun opencode-ide-native-render-turn (session conversation turn number)
+  "Insert a collapsible TURN from CONVERSATION, numbered NUMBER."
+  (if (opencode-ide-progress-hidden-p)
+      (opencode-ide-progress-render-turn conversation turn)
+   (let* ((native (opencode-ide-conversation-state-id conversation))
+         (key (list 'turn native (plist-get turn :id)))
+         (inputs (plist-get turn :inputs))
+         (first (and inputs (gethash (car inputs) (opencode-ide-conversation-state-messages conversation))))
+         (prompt (and first (or (alist-get 'displayText (alist-get 'opencodeIde (opencode-ide-message-metadata first)))
+                               (opencode-ide-message-text first))))
+         (error (plist-get turn :error)) (start (plist-get turn :started)) (end (plist-get turn :ended))
+         (title (format "Turn %d · %s · %s · %d tools%s%s" number
+                        (if prompt (opencode-ide-native-preview prompt 65) "Activity")
+                        (or (plist-get turn :outcome) "running") (plist-get turn :tools)
+                        (if (and (plist-get turn :complete) (numberp start) (numberp end))
+                            (format " · %.1fs" (/ (max 0 (- end start)) 1000.0)) "")
+                        (cond (error (concat " · Error: " (opencode-ide-native-preview (opencode-ide-native-error-label error) 80)))
+                              ((plist-get turn :recovered-error) " · recovered tool error")
+                              (t ""))))
+         (hidden (opencode-ide-section-hidden-p key (plist-get turn :complete)
+                    (mapcar (lambda (id) (list 'turn native (concat "active:" id))) (plist-get turn :messages)))))
+    (opencode-ide-section-insert key (if error (propertize title 'face 'error) title)
+      (lambda ()
+        (let (response-started tools-since-prose)
+          (dolist (id (plist-get turn :messages))
+            (let* ((message (gethash id (opencode-ide-conversation-state-messages conversation)))
+                   (kind (opencode-ide-message-kind message))
+                   (segments (opencode-ide-message-segments message))
+                   (prose (cl-some (lambda (part)
+                                    (and (eq (opencode-ide-segment-kind part) 'text)
+                                         (not (string-empty-p (or (opencode-ide-segment-text part) ""))))) segments))
+                   (tools (cl-some (lambda (part) (eq (opencode-ide-segment-kind part) 'tool)) segments)))
+              ;; Steps are backend boundaries, not visual response boundaries.
+              ;; Keep rules outside cached message bodies so streaming a step
+              ;; from reasoning into prose cannot retain an obsolete divider.
+              (when (and (eq kind 'assistant)
+                         (or (not response-started) (and tools-since-prose prose)))
+                (opencode-ide-renderer-separator)
+                (insert "\n"))
+              (opencode-ide-native-render-message session (opencode-ide-transcript-wire-message message))
+              (pcase kind
+                ('user (setq response-started nil tools-since-prose nil))
+                ('assistant
+                 (setq response-started t)
+                 (when prose (setq tools-since-prose nil))
+                 (when tools (setq tools-since-prose t)))))))) hidden
+      (when inputs (lambda () (opencode-ide-native-button "[Changes]"
+        (lambda () (opencode-ide-session-diff session (car inputs) (car (last inputs)) native))))))
+    (insert "\n"))))
+
+(defun opencode-ide-native-render-turns (session)
+  "Render independent root and child timelines using stable turn sections."
+  (let ((groups (make-hash-table :test 'equal)) (bound (opencode-ide-mcp-session-v2-id session)))
+    (dolist (message (opencode-ide-mcp-session-messages session))
+      (let ((id (or (alist-get 'sessionID message) bound)))
+        (puthash id (append (gethash id groups) (list message)) groups)))
+    (let ((ids (sort (hash-table-keys groups) #'string<)))
+      (when (member bound ids) (setq ids (cons bound (remove bound ids))))
+      (dolist (native ids)
+        (let* ((conversation (opencode-ide-native-view-conversation session native (gethash native groups)))
+               (body (lambda ()
+                       (let ((number 0))
+                         (dolist (turn (opencode-ide-conversation-state-turns conversation))
+                           (cl-incf number) (opencode-ide-native-render-turn session conversation turn number))))))
+          (if (equal native bound) (funcall body)
+           (unless (opencode-ide-progress-hidden-p)
+            (let ((key (list 'child native)))
+              (opencode-ide-section-insert key (concat "Child session " native) body
+                (opencode-ide-section-hidden-p key
+                  (cl-every (lambda (turn) (plist-get turn :complete)) (opencode-ide-conversation-state-turns conversation)))
+                (lambda () (opencode-ide-native-button "[Open child]" (lambda () (opencode-ide-native-show-child session native)))))))))))))
+
+(defun opencode-ide-native-render-interactions (session)
+  "Render server-owned permissions, forms and local review status."
+  (dolist (request (opencode-ide-mcp-session-permissions session))
+    (insert (propertize (format "Approval required · %s\n" (alist-get 'action request)) 'face 'opencode-ide-approval-header-face))
+    (opencode-ide-renderer-detail (opencode-ide-renderer-payload (alist-get 'resources request)))
+    (when (alist-get 'message request) (opencode-ide-renderer-detail (alist-get 'message request)))
+    (insert "  ")
+    (dolist (choice '(("[Allow once]" . "once") ("[Always]" . "always") ("[Reject]" . "reject")))
+      (opencode-ide-native-button (car choice) (lambda () (opencode-ide-permission-reply session request (cdr choice)))))
+    (insert "\n\n"))
+  (dolist (form (opencode-ide-mcp-session-forms session))
+    (opencode-ide-forms-render session form (opencode-ide-mcp-session-native-buffer session)))
+  (maphash (lambda (id review)
+            (when (or (not (opencode-ide-progress-hidden-p))
+                      (member (alist-get 'status review) '("pending" "waiting")))
+             (insert (propertize (format "Review · %s · %s\n" (or (alist-get 'path review) id) (alist-get 'status review))
+                                 'face 'opencode-ide-item-summary-face))
+             (when (alist-get 'reason review) (opencode-ide-renderer-detail (alist-get 'reason review)))
+             (when (member (alist-get 'status review) '("pending" "waiting"))
+               (opencode-ide-native-button "[Open review]" (lambda () (opencode-ide-v2-show-review id)))
+               (opencode-ide-native-button "[Cancel review]" (lambda () (opencode-ide-v2--cancel-review id))))
+             (insert "\n"))) (opencode-ide-mcp-session-reviews session)))
+
+(defun opencode-ide-native-render-session-controls (session buffer)
+  "Insert the welcome block and optional session controls for SESSION/BUFFER."
+  (insert (propertize "*** Welcome to OpenCode IDE ***\n" 'face 'bold)
+          (propertize (format "OpenCode · %s\nProject: %s\n"
+                              (concat (opencode-ide--session-display-name session)
+                                      (when-let* ((c (opencode-ide-header-conversation session))
+                                                  (title (opencode-ide-conversation-state-title c)))
+                                        (concat " · " title)))
+                              (abbreviate-file-name (opencode-ide-mcp-session-project-dir session)))
+                      'face 'font-lock-comment-face))
+  (opencode-ide-native-button
+   (concat (if (gethash 'session-actions opencode-ide-native--expanded) "▾" "▸") " Session actions")
+   (lambda () (opencode-ide-native-toggle-detail session 'session-actions)))
+  (opencode-ide-native-button "[Older messages]" (lambda () (opencode-ide-native-load-older session)))
+  (insert "\n")
+  (when (gethash 'session-actions opencode-ide-native--expanded)
+    (insert "  ")
+    (opencode-ide-native-button "[Model]" (lambda () (with-current-buffer buffer (opencode-ide-select-model))))
+    (opencode-ide-native-button "[Variant]" (lambda () (with-current-buffer buffer (opencode-ide-select-variant))))
+    (opencode-ide-native-button "[Agent]" (lambda () (with-current-buffer buffer (opencode-ide-select-agent))))
+    (opencode-ide-native-button "[Command]" (lambda () (with-current-buffer buffer (opencode-ide-run-command))))
+    (opencode-ide-native-button "[Shell]" (lambda () (with-current-buffer buffer (opencode-ide-run-shell))))
+    (opencode-ide-native-button "[Sessions]" (lambda () (with-current-buffer buffer (opencode-ide-status))))
+    (opencode-ide-native-button "[History]" (lambda () (with-current-buffer buffer (opencode-ide-history))))
+    (opencode-ide-native-button "[Edit previous prompt]" (lambda () (with-current-buffer buffer (opencode-ide-edit-previous-prompt))))
+    (opencode-ide-native-button "[Restart/reconnect]" (lambda () (opencode-ide-native-restart session)))
+    (opencode-ide-native-button "[Reconcile submission]" (lambda () (opencode-ide-native-reconcile-submission session)))
+    (insert "\n"))
+  (insert "\n"))
+
+(defun opencode-ide-native-render-prompt-context (session buffer)
+  "Insert attachment details and optional controls for SESSION/BUFFER."
+  (when-let* ((conversation (opencode-ide-state-conversation (opencode-ide-session-init session)
+                                                          (opencode-ide-mcp-session-v2-id session)))
+              (revert (opencode-ide-conversation-state-revert conversation)))
+    (insert (propertize "Editing a previous prompt — submit to replace it. " 'face 'warning))
+    (opencode-ide-native-button "[Cancel edit / redo]"
+      (lambda () (with-current-buffer buffer (opencode-ide-cancel-prompt-edit))))
+    (insert "\n"))
+  (when (opencode-ide-mcp-session-input-files session)
+    (opencode-ide-renderer-detail
+     (concat "Attachments: " (mapconcat (lambda (file) (or (alist-get 'name file) "file"))
+                                         (opencode-ide-mcp-session-input-files session) ", "))))
+  (insert "  ")
+  (opencode-ide-native-button
+   (concat (if (gethash 'context-actions opencode-ide-native--expanded) "▾" "▸") " Context & attachments")
+   (lambda () (opencode-ide-native-toggle-detail session 'context-actions)))
+  (when (opencode-ide-mcp-session-uncertain session)
+    (opencode-ide-native-button "[Reconcile submission]" (lambda () (opencode-ide-native-reconcile-submission session))))
+  (insert "\n")
+  (when (gethash 'context-actions opencode-ide-native--expanded)
+    (insert "  ")
+    (opencode-ide-native-button "[Attach file]" (lambda () (with-current-buffer buffer (call-interactively #'opencode-ide-attach-file))))
+    (opencode-ide-native-button "[Clear attachments]" (lambda () (with-current-buffer buffer (opencode-ide-clear-attachments))))
+    (opencode-ide-native-button "[Replace context]" (lambda () (with-current-buffer buffer (opencode-ide-replace-prompt-context))))
+    (opencode-ide-native-button "[Clear context]" (lambda () (opencode-ide-mcp-clear-selection session)))
+    (insert "\n")))
+
+(defun opencode-ide-native-render (session)
+  "Refresh the transcript while preserving draft, undo, point and window state."
+  (when-let* ((buffer (opencode-ide-mcp-session-native-buffer session)))
+    (when (buffer-live-p buffer)
+      (with-current-buffer buffer
+        (opencode-ide-renderer-refresh-faces)
+        (opencode-ide-forms-sync)
+        (opencode-ide-forms-prune session)
+        (let* ((old-start (or (and (markerp opencode-ide-prompt-start)
+                                   (marker-position opencode-ide-prompt-start))
+                              (point-min)))
+               (old-end (and (markerp opencode-ide-prompt-end)
+                             (marker-position opencode-ide-prompt-end)))
+               (old-prefix (save-restriction (widen) (buffer-substring (point-min) old-start)))
+               (old-draft (save-restriction
+                            (widen)
+                            (buffer-substring-no-properties old-start (or old-end (point-max)))))
+               (old-point (point))
+               (answer-key (get-text-property old-point 'opencode-answer))
+               (answer-bounds (and answer-key (opencode-ide-forms-bounds answer-key)))
+               (evil-view (when (fboundp 'opencode-ide-evil-capture) (opencode-ide-evil-capture)))
+               (answer-offset (and answer-bounds (- old-point (car answer-bounds))))
+               (point-in-input (and old-end (>= old-point old-start) (<= old-point old-end)))
+               (offset (if point-in-input (- old-point old-start) 0))
+               (mark-was-active mark-active)
+               (mark-offset (when (and (mark t) old-end (>= (mark t) old-start) (<= (mark t) old-end))
+                              (- (mark t) old-start)))
+               (anchor (unless point-in-input (opencode-ide-section-capture-anchor (point))))
+               (mark-anchor (when (and (mark t) (not mark-offset)) (opencode-ide-section-capture-anchor (mark t))))
+               (windows (mapcar (lambda (w)
+                                  (let ((p (window-point w)))
+                                    (list w (opencode-ide-section-capture-anchor (window-start w))
+                                          (and (>= p old-start) (- p old-start))
+                                          (when (< p old-start) (opencode-ide-section-capture-anchor p)))))
+                                (get-buffer-window-list buffer nil t)))
+               (choices opencode-ide-section--choices) rendered-sections
+               (folded opencode-ide-native--folded) (expanded opencode-ide-native--expanded)
+               (prefix (let ((opencode-ide-native--render-cache
+                               (or opencode-ide-native--message-cache
+                                   (setq opencode-ide-native--message-cache (make-hash-table :test 'equal)))))
+                         (let ((opencode-ide-forms-render-drafts opencode-ide-forms-drafts))
+                         (with-temp-buffer
+                         (let ((opencode-ide-native--folded folded) (opencode-ide-native--expanded expanded)
+                               (opencode-ide-section--choices choices) (opencode-ide-section--building nil))
+                           (opencode-ide-native-render-session-controls session buffer)
+                           (opencode-ide-native-render-turns session)
+                           (opencode-ide-native-render-interactions session)
+                           (when (or (not (opencode-ide-progress-hidden-p))
+                                     (opencode-ide-progress-interaction-p session))
+                           (when (opencode-ide-mcp-session-notices session)
+                             (opencode-ide-native-button "[Dismiss notices]" (lambda () (opencode-ide-dismiss-notices session)))
+                             (insert "\n"))
+                           (dolist (notice (reverse (opencode-ide-mcp-session-notices session)))
+                             (opencode-ide-renderer-detail notice)))
+                           (insert "\n")
+                           (unless (opencode-ide-progress-hidden-p)
+                             (opencode-ide-native-render-queue session))
+                           (opencode-ide-native-render-prompt-context session buffer)
+                           (insert (propertize "\n" 'face 'opencode-ide-user-prompt-face))
+                           (insert (propertize "> " 'face 'opencode-ide-prompt-prefix-face
+                                               'rear-nonsticky '(read-only field transcript)
+                                               'front-sticky '(read-only)))
+                           (setq rendered-sections (nreverse opencode-ide-section--building)))
+                         (buffer-string)))))
+               (new-start (1+ (length prefix))) (delta (- new-start old-start)))
+          (save-restriction
+            (widen)
+            (let ((buffer-undo-list t) (inhibit-read-only t) (inhibit-modification-hooks t))
+              ;; Replace only the transcript/prompt prefix so prompt undo records
+              ;; remain valid while streaming output changes above the input.
+              (let ((common 0) (suffix 0) (old-length (length old-prefix)) (new-length (length prefix)))
+                (while (and (< common (min old-length new-length)) (eq (aref old-prefix common) (aref prefix common)))
+                  (cl-incf common))
+                (while (and (< suffix (- (min old-length new-length) common))
+                            (eq (aref old-prefix (- old-length suffix 1)) (aref prefix (- new-length suffix 1))))
+                  (cl-incf suffix))
+                (delete-region (1+ common) (1+ (- old-length suffix)))
+                (goto-char (1+ common)) (insert (substring prefix common (- new-length suffix)))
+                (let ((pos 0))
+                  (while (< pos new-length)
+                    (let ((end (next-property-change pos prefix new-length)))
+                      (set-text-properties (1+ pos) (1+ end) (text-properties-at pos prefix))
+                      (setq pos end)))))
+              ;; Rebuild the editable field and its read-only bottom padding
+              ;; after the prefix.  Rendering never imports transcript locks
+              ;; into the user's draft.
+              (goto-char new-start)
+              (unless (equal (buffer-substring-no-properties new-start (min (point-max) (+ new-start (length old-draft)))) old-draft)
+                (delete-region new-start (point-max)) (insert old-draft))
+              (set-marker opencode-ide-prompt-start new-start)
+              (set-marker opencode-ide-prompt-end (+ new-start (length old-draft)))
+              (set-marker-insertion-type opencode-ide-prompt-end t)
+              (set-marker opencode-ide-prompt-display-start (- new-start 3))
+              (add-text-properties (point-min) new-start
+                                   '(read-only t rear-nonsticky (read-only field transcript)
+                                     front-sticky (read-only) field transcript))
+              (let ((position (point-min)))
+                (while (< position new-start)
+                  (let ((next (next-single-property-change position 'opencode-answer nil new-start)))
+                    (when (get-text-property position 'opencode-answer)
+                      (add-text-properties position next (list 'read-only nil 'front-sticky '(opencode-answer field)
+                                                               'field (get-text-property position 'opencode-answer))))
+                    (setq position next))))
+              (when (< new-start (marker-position opencode-ide-prompt-end))
+                (remove-text-properties new-start (marker-position opencode-ide-prompt-end)
+                                        '(read-only nil field nil front-sticky nil rear-nonsticky nil)))
+              (when (< new-start (marker-position opencode-ide-prompt-end))
+                (add-text-properties new-start (marker-position opencode-ide-prompt-end)
+                                     '(field opencode-ide-prompt)))
+              (opencode-ide-section-apply rendered-sections)
+              (cond
+               ((and answer-key (opencode-ide-forms-bounds answer-key))
+                (let ((bounds (opencode-ide-forms-bounds answer-key)))
+                  (goto-char (min (cdr bounds) (+ (car bounds) answer-offset)))))
+               (point-in-input
+                (goto-char (min (marker-position opencode-ide-prompt-end) (+ new-start offset))))
+               (anchor (goto-char (opencode-ide-section-restore-anchor anchor new-start)))
+               (t (goto-char (min (point-max) (max (point-min) old-point)))))
+              (when mark-offset
+                (set-mark (min (marker-position opencode-ide-prompt-end) (+ new-start mark-offset))))
+              (when mark-anchor (set-mark (opencode-ide-section-restore-anchor mark-anchor new-start)))
+              (setq mark-active mark-was-active))
+            (if opencode-ide-forms-active
+                (progn
+                  (when-let* ((bounds (opencode-ide-forms-bounds opencode-ide-forms-active))
+                              (old (gethash opencode-ide-forms-active opencode-ide-forms-starts)))
+                    (opencode-ide-prompt-rebase-undo (- (car bounds) old)))
+                  (let ((buffer-undo-list opencode-ide-forms-prompt-undo) (pending-undo-list nil))
+                    (opencode-ide-prompt-rebase-undo delta)))
+              (opencode-ide-prompt-rebase-undo delta))
+            (opencode-ide-forms-rebase)
+            (opencode-ide-prompt--refresh-placeholder)
+            (when evil-view (opencode-ide-evil-restore evil-view))
+            (dolist (entry windows)
+              (let ((window (nth 0 entry)))
+                (when (window-live-p window)
+                  (set-window-point window
+                    (if (nth 2 entry) (min (marker-position opencode-ide-prompt-end) (+ new-start (nth 2 entry)))
+                      (opencode-ide-section-restore-anchor (nth 3 entry) new-start)))
+                  (unless (window-parameter window 'opencode-composer-follow)
+                    (set-window-start window (opencode-ide-section-restore-anchor (nth 1 entry) new-start) t))
+                  (when (window-parameter window 'opencode-composer-follow)
+                    (opencode-ide-composer-ensure-visible window))
+                  (set-window-parameter window 'opencode-composer-start (window-start window))))))
+          (opencode-ide-composer-prompt-mode (if (opencode-ide-composer-active-p) 1 -1))
+          (opencode-ide-header-refresh session))))))
+
+(defun opencode-ide-native-create (session &optional name)
+  "Create SESSION's ordinary Emacs buffer without a terminal dependency."
+  (opencode-ide-transcript-init session)
+  (let ((buffer (generate-new-buffer (or name (opencode-ide--instance-buffer-name
+                                              (opencode-ide-mcp-session-project-dir session)
+                                              (opencode-ide-mcp-session-instance-name session))))))
+    (with-current-buffer buffer
+      (opencode-ide-session-mode)
+      (add-hook 'before-change-functions #'opencode-ide-prompt-capture-origin nil t)
+      (setq-local opencode-ide--session session default-directory (opencode-ide-mcp-session-project-dir session)
+                  opencode-ide-native--conversation (opencode-ide-mcp-session-v2-id session)))
+    (setf (opencode-ide-mcp-session-native-buffer session) buffer)
+    (opencode-ide-native-render session)
+    (with-current-buffer buffer (opencode-ide-composer-focus)) buffer))
+
+(defun opencode-ide-native-start (&optional continue resume)
+  "Start a native instance with the same managed OpenCode backend."
+  (unless (opencode-ide--ensure-cli) (user-error "OpenCode executable unavailable"))
+  (let* ((directory (opencode-ide--get-working-directory))
+         (name (when (and (not continue) (not resume)
+                          (or current-prefix-arg (opencode-ide-mcp--sessions-for-project directory)))
+                 (opencode-ide--read-instance-name directory)))
+         (id (opencode-ide--generate-session-id directory)) session)
+    (condition-case err
+        (progn
+          (setq session (opencode-ide-mcp-create-session directory id name))
+          (opencode-ide-mcp-server-session-started id directory nil)
+          (setf (opencode-ide-mcp-session-frontend session) 'native
+                (opencode-ide-mcp-session-window-slot session) (opencode-ide--assign-window-slot directory))
+          (if resume
+              (progn (opencode-ide--cleanup-session session) (setq session nil) (opencode-ide-history))
+            (setf (opencode-ide-mcp-session-connection session) 'connecting)
+            (let ((buffer (opencode-ide-native-create session)))
+              (setf (opencode-ide-mcp-session-buffer session) buffer)
+              (opencode-ide-mcp-server-update-session-buffer id buffer)
+              (opencode-ide--display-buffer-in-side-window buffer))
+            (opencode-ide-session-prepare-async session
+             (lambda (_instance failure)
+               (when (opencode-ide-core-live-p session)
+                 (if failure
+                     (progn (setf (opencode-ide-mcp-session-connection session) 'failed)
+                            (opencode-ide-transcript-notice session failure))
+                   (let ((finish (lambda (owner error)
+                          (when (opencode-ide-core-live-p session)
+                            (if error
+                                (progn
+                                  (opencode-ide-transcript-notice (or owner session) error)
+                                  (when owner (opencode-ide-browser-show-owner owner))
+                                  (when continue (opencode-ide-native-stop session)))
+                              (if (not (eq owner session))
+                                  (progn (opencode-ide-native-stop session) (opencode-ide-browser-show-owner owner))
+                                (with-current-buffer (opencode-ide-mcp-session-native-buffer session)
+                                  (setq opencode-ide-native--conversation (opencode-ide-mcp-session-v2-id session)))
+                                (opencode-ide-context-select session)
+                                (with-current-buffer (opencode-ide-mcp-session-native-buffer session)
+                                  (opencode-ide-completion-refresh))
+                                (opencode-ide-protocol-connect session)
+                                (opencode-ide--maybe-install-global-advice)))))))
+                     (if continue (opencode-ide-session-continue session finish)
+                       (opencode-ide-client-create-session session
+                        (lambda (info error)
+                          (if error (funcall finish nil error)
+                            (opencode-ide-session-bind-async session (plist-get info :id) finish)))))))))))
+          session)
+      ((error quit)
+       (when session (opencode-ide--cleanup-session session))
+       (signal (car err) (cdr err))))))
+
+(defun opencode-ide-native-load-older (session)
+  (let ((cursor (opencode-ide-mcp-session-cursor session)))
+    (if cursor (opencode-ide-transcript-hydrate session nil cursor) (message "No older messages"))))
+
+(defun opencode-ide-native-stop (session &optional buffer-dying)
+  "Release all owned resources, preserving a stopped native transcript."
+  (when (and session (not (opencode-ide-mcp-session-cleanup-done session)))
+    ;; Keep a handle to the managed server before the compatibility cleanup
+    ;; clears transport fields.  Native Stop keeps its transcript buffer alive,
+    ;; but it must still terminate the private server just like TUI cleanup.
+    (let ((server-process (opencode-ide-mcp-session-v2-process session)))
+      (opencode-ide-protocol-stop session)
+      (let ((buffer (opencode-ide-mcp-session-native-buffer session))
+            (terminal (opencode-ide-mcp-session-terminal-buffer session))
+            (process (opencode-ide-mcp-session-terminal-process session))
+            (diff (opencode-ide-mcp-session-diff-buffer session))
+            (opencode-ide-native--stopping t))
+        (setf (opencode-ide-mcp-session-buffer session) nil (opencode-ide-mcp-session-process session) nil)
+        (when (processp process) (set-process-sentinel process #'ignore) (when (process-live-p process) (delete-process process)))
+        (when (buffer-live-p terminal) (kill-buffer terminal))
+        (when (buffer-live-p diff) (kill-buffer diff))
+        (opencode-ide--cleanup-tui-session session buffer-dying)
+        (setf (opencode-ide-mcp-session-buffer session) (unless buffer-dying buffer)
+              (opencode-ide-mcp-session-connection session) 'stopped
+              (opencode-ide-mcp-session-execution session) 'idle
+              (opencode-ide-mcp-session-permissions session) nil
+              (opencode-ide-mcp-session-forms session) nil
+              (opencode-ide-mcp-session-pending session) nil)
+        (when (eq opencode-ide-context-selected-session session) (setq opencode-ide-context-selected-session nil))
+        ;; `opencode-ide-mcp--stop-session' normally owns this termination.  A
+        ;; native view can arrive here through a frontend-only stop, however,
+        ;; and older cleanup paths may have already marked the instance done.
+        ;; Make the ownership invariant explicit and idempotent.
+        (when (and (processp server-process) (process-live-p server-process))
+          (set-process-sentinel server-process #'ignore)
+          (ignore-errors (signal-process server-process 'SIGTERM))
+          (ignore-errors (delete-process server-process)))
+        (unless buffer-dying (opencode-ide-native-render session))))))
+
+(defun opencode-ide-native-close (session)
+  "Stop SESSION and close its native buffer after an explicit user stop."
+  (let ((buffer (opencode-ide-mcp-session-native-buffer session)))
+    (opencode-ide-native-stop session)
+    (when (buffer-live-p buffer)
+      (let ((opencode-ide-native--stopping t)
+            (kill-buffer-query-functions nil))
+        (kill-buffer buffer)))))
+
+(defun opencode-ide-native-server-exited (session)
+  "Preserve frontend and history when a private server dies."
+  (opencode-ide-protocol-stop session)
+  (opencode-ide-session-connection session 'failed "Server exited")
+  (maphash (lambda (id review) (when (eq (plist-get review :session) session) (opencode-ide-v2--cancel-review id))) opencode-ide-v2--reviews)
+  (opencode-ide-transcript-notice session "Server exited. Draft preserved; use Restart/reconnect."))
+
+(defun opencode-ide-native-restart (session)
+  "Reconnect, or explicitly restart the server without replaying prompts."
+  (when (opencode-ide-mcp-session-cleanup-done session) (user-error "This instance was stopped; use continue/resume"))
+  (unless (process-live-p (opencode-ide-mcp-session-v2-process session))
+    (let ((opencode-ide-native--stopping t)
+          (terminal (opencode-ide-mcp-session-terminal-buffer session)))
+      (when (buffer-live-p terminal) (kill-buffer terminal)))
+    (setf (opencode-ide-mcp-session-terminal-buffer session) nil
+          (opencode-ide-mcp-session-terminal-process session) nil
+          (opencode-ide-mcp-session-process session) nil
+          (opencode-ide-mcp-session-buffer session) (opencode-ide-mcp-session-native-buffer session)
+          (opencode-ide-mcp-session-frontend session) 'native))
+  (opencode-ide-session-prepare-async session
+   (lambda (_instance error)
+     (when (opencode-ide-core-live-p session)
+       (if error (opencode-ide-transcript-notice session error)
+         (opencode-ide-protocol-connect session))))))
+
+(defun opencode-ide-native-reconcile-submission (session)
+  "Reconcile the frozen prompt without automatically resending it."
+  (unless (opencode-ide-mcp-session-submitting session) (user-error "No uncertain submission"))
+  (let ((text (plist-get (opencode-ide-mcp-session-submitting session) :text)))
+    (opencode-ide-session-reconcile-submission session
+      (lambda (item failure)
+        (cond (failure (opencode-ide-transcript-notice session failure))
+              (item (opencode-ide-prompt-admitted session text item))
+              (t (opencode-ide-transcript-notice session "Submission was not admitted; draft can be submitted.")))))))
+
+(defun opencode-ide-open-native (&optional session no-display)
+  "Switch the frontend without replacing its server/conversation.
+With NO-DISPLAY, initialize it without opening the chat sidebar."
+  (interactive)
+  (let* ((session (or session opencode-ide--session (opencode-ide--resolve-session 'auto)))
+         (buffer (and session (opencode-ide-mcp-session-native-buffer session))))
+    (unless session (user-error "No OpenCode instance"))
+    (when (opencode-ide-mcp-session-cleanup-done session) (user-error "This instance was stopped; use continue/resume"))
+    (unless (buffer-live-p buffer)
+      (setq buffer (opencode-ide-native-create session (generate-new-buffer-name (opencode-ide--instance-buffer-name
+                                                                                (opencode-ide-mcp-session-project-dir session)
+                                                                                (opencode-ide-mcp-session-instance-name session))))))
+    (with-current-buffer buffer
+      (unless (equal opencode-ide-native--conversation (opencode-ide-mcp-session-v2-id session))
+        (setq opencode-ide-native--conversation (opencode-ide-mcp-session-v2-id session))
+        (setf (opencode-ide-mcp-session-messages session) nil (opencode-ide-mcp-session-cursor session) nil
+              (opencode-ide-mcp-session-pending session) nil (opencode-ide-mcp-session-permissions session) nil
+              (opencode-ide-mcp-session-forms session) nil (opencode-ide-mcp-session-uncertain session) nil)
+        (clrhash (opencode-ide-mcp-session-children session))
+        (clrhash (opencode-ide-mcp-session-seen-events session))))
+    (setf (opencode-ide-mcp-session-buffer session) buffer (opencode-ide-mcp-session-process session) nil
+          (opencode-ide-mcp-session-frontend session) 'native)
+    (opencode-ide-mcp-server-update-session-buffer (opencode-ide-mcp-session-session-id session) buffer)
+    (opencode-ide-context-select session)
+    (opencode-ide-protocol-connect session)
+    (unless no-display (opencode-ide--display-buffer-in-side-window buffer))))
+
+(defun opencode-ide-native-show-child (session native)
+  "Explicitly select child NATIVE on its owning server, preserving family scope."
+  (opencode-ide-session-bind-async session native
+    (lambda (owner error)
+      (if error (opencode-ide-transcript-notice session error)
+        (opencode-ide-open-native owner)))))
+
+(defun opencode-ide-open-tui (&optional session)
+  "Attach the configured terminal backend to this exact server/conversation."
+  (interactive)
+  (let* ((session (or session opencode-ide--session (opencode-ide--resolve-session 'auto)))
+         (buffer (and session (opencode-ide-mcp-session-terminal-buffer session))))
+    (unless session (user-error "No OpenCode instance"))
+    (when (opencode-ide-mcp-session-cleanup-done session) (user-error "This instance was stopped; use continue/resume"))
+    ;; First create a native view so closing an auxiliary terminal cannot orphan the server.
+    (unless (buffer-live-p (opencode-ide-mcp-session-native-buffer session)) (opencode-ide-native-create session))
+    (unless (and (buffer-live-p buffer) (process-live-p (opencode-ide-mcp-session-terminal-process session)))
+      (let* ((pair (opencode-ide--create-terminal-session
+                    (generate-new-buffer-name (format "*opencode TUI %s*" (opencode-ide--session-display-name session)))
+                    (opencode-ide-mcp-session-project-dir session) (opencode-ide-mcp-session-port session) nil nil
+                    (opencode-ide-mcp-session-session-id session)))
+             (process (cdr pair)) (previous (or (process-get process 'opencode-ide--ghostel-sentinel) (process-sentinel process))))
+        (setq buffer (car pair))
+        (setf (opencode-ide-mcp-session-terminal-buffer session) buffer (opencode-ide-mcp-session-terminal-process session) process)
+        (with-current-buffer buffer
+          (setq-local opencode-ide--session session)
+          (opencode-ide--setup-terminal-keybindings)
+          (when (boundp 'eat-kill-buffer-on-exit) (setq-local eat-kill-buffer-on-exit nil))
+          (add-hook 'kill-buffer-hook (lambda () (unless opencode-ide-native--stopping (opencode-ide-native-terminal-closed session))) nil t))
+        (set-process-sentinel process (lambda (proc event)
+                                       (when previous (ignore-errors (funcall previous proc event)))
+                                       (unless (or (process-live-p proc) opencode-ide-native--stopping)
+                                         (opencode-ide-native-terminal-closed session))))))
+    (setf (opencode-ide-mcp-session-frontend session) 'tui
+          (opencode-ide-mcp-session-buffer session) buffer
+          (opencode-ide-mcp-session-process session) (opencode-ide-mcp-session-terminal-process session))
+    (opencode-ide-context-select session)
+    (opencode-ide--display-buffer-in-side-window buffer)))
+
+(defun opencode-ide-native-terminal-closed (session)
+  "Detach an auxiliary terminal; the native frontend retains ownership."
+  (unless (opencode-ide-mcp-session-cleanup-done session)
+    (setf (opencode-ide-mcp-session-terminal-buffer session) nil (opencode-ide-mcp-session-terminal-process session) nil)
+    (when (eq (opencode-ide-mcp-session-frontend session) 'tui)
+      (setf (opencode-ide-mcp-session-frontend session) 'native
+            (opencode-ide-mcp-session-buffer session) (opencode-ide-mcp-session-native-buffer session)
+            (opencode-ide-mcp-session-process session) nil)
+      (opencode-ide-transcript-hydrate session))))
+
+(defun opencode-ide-native-state-event (_kind session event)
+  "Refresh chrome using normalized EVENT; never derive cwd from editor focus."
+  (when (opencode-ide-event-p event)
+    (when (eq (opencode-ide-event-kind event) 'session-updated)
+      (when-let* ((buffer (opencode-ide-mcp-session-native-buffer session)))
+        (when (and (buffer-live-p buffer) (equal (opencode-ide-event-conversation-id event) (opencode-ide-mcp-session-v2-id session)))
+          (with-current-buffer buffer (setq opencode-ide-native--title (plist-get (opencode-ide-event-data event) :title))))))
+    (when (memq (opencode-ide-event-kind event) '(step-finished execution-ended))
+      (when-let* ((buffer (opencode-ide-mcp-session-diff-buffer session)))
+        (when (and (buffer-live-p buffer) (eq (buffer-local-value 'opencode-ide-diff-source buffer) 'live))
+          (with-current-buffer buffer (opencode-ide-diff-refresh))))))
+  (opencode-ide-transcript-schedule session))
+(defun opencode-ide-native-lifecycle (session kind)
+  "Apply frontend-specific server-exit behavior after neutral lifecycle KIND."
+  (when (eq kind 'server-exited)
+    (if (buffer-live-p (opencode-ide-mcp-session-native-buffer session))
+        (opencode-ide-native-server-exited session)
+      (opencode-ide--cleanup-session session))))
+(add-hook 'opencode-ide-session-lifecycle-hook #'opencode-ide-native-lifecycle t)
+
+(add-hook 'opencode-ide-session-event-hook #'opencode-ide-native-state-event)
+(setq opencode-ide-transcript-render-function #'opencode-ide-native-render)
+(provide 'opencode-ide-native)
+;;; opencode-ide-native.el ends here

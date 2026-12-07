@@ -1,0 +1,72 @@
+;;; opencode-ide-model-selection-tests.el --- Confirmed model UI state -*- lexical-binding: t; -*-
+;; SPDX-License-Identifier: GPL-3.0-or-later
+(require 'opencode-ide-native-tests)
+(require 'opencode-ide-catalog)
+
+(ert-deftest opencode-ide-model-selection-updates-header-before-readback ()
+  (opencode-ide-native-test
+    (let ((variant "high") (reads 0))
+      (should (string-match-p "Model: OpenCode default" (opencode-ide-header-format s)))
+      (cl-letf (((symbol-function 'opencode-ide-catalog-load)
+                 (lambda (_ _kind callback &rest _)
+                   (funcall callback '((:id "chosen" :provider-id "provider" :variants (((id . "high"))))) nil)))
+                ((symbol-function 'completing-read)
+                 (lambda (prompt &rest _)
+                   (if (equal prompt "Variant: ") variant "provider / chosen [chosen]")))
+                ((symbol-function 'opencode-ide-client-select-model)
+                 (lambda (_ conversation _model callback)
+                   (should (equal conversation "ses_test"))
+                   (funcall callback nil nil)))
+                ;; A successful selection must be visible without waiting for
+                ;; the subsequent GET or a session.model.selected SSE event.
+                ((symbol-function 'opencode-ide-session-read-info)
+                 (lambda (&rest _) (cl-incf reads))))
+        (opencode-ide-select-model)
+        (should (string-match-p "Model: chosen (high)" (opencode-ide-header-format s)))
+        (setq variant "default variant")
+        (opencode-ide-select-variant)
+        (should (= reads 2))
+        (should (equal (opencode-ide-conversation-state-model (opencode-ide-header-conversation s))
+                       '((id . "chosen") (providerID . "provider"))))
+        (should (string-match-p "Model: chosen |" (opencode-ide-header-format s)))))))
+
+(ert-deftest opencode-ide-model-selection-rejects-preselection-readback ()
+  (opencode-ide-native-test
+    (let (readback)
+      (cl-letf (((symbol-function 'opencode-ide-client-get-session)
+                 (lambda (_ _id callback) (setq readback callback))))
+        (opencode-ide-session-read-info s "ses_test"))
+      (cl-letf (((symbol-function 'opencode-ide-catalog-load)
+                 (lambda (_ _kind callback &rest _)
+                   (funcall callback '((:id "chosen" :provider-id "provider")) nil)))
+                ((symbol-function 'completing-read)
+                 (lambda (prompt &rest _)
+                   (if (equal prompt "Variant: ") "default variant" "provider / chosen [chosen]")))
+                ((symbol-function 'opencode-ide-client-select-model)
+                 (lambda (_ _conversation _model callback) (funcall callback nil nil)))
+                ((symbol-function 'opencode-ide-session-read-info) #'ignore))
+        (opencode-ide-select-model))
+      (cl-letf (((symbol-function 'opencode-ide-session-refresh-models) #'ignore))
+        (funcall readback '(:id "ses_test" :model nil :location (:directory "/tmp/")) nil))
+      (should (string-match-p "Model: chosen" (opencode-ide-header-format s))))))
+
+(ert-deftest opencode-ide-model-selection-failure-keeps-previous-header ()
+  (opencode-ide-native-test
+    (opencode-ide-session-dispatch s
+      (make-opencode-ide-event :kind 'session-updated :source 'snapshot :conversation-id "ses_test"
+                              :data '(:model ((id . "previous") (providerID . "provider")))) t)
+    (cl-letf (((symbol-function 'opencode-ide-catalog-load)
+               (lambda (_ _kind callback &rest _)
+                 (funcall callback '((:id "chosen" :provider-id "provider")) nil)))
+              ((symbol-function 'completing-read)
+               (lambda (prompt &rest _)
+                 (if (equal prompt "Variant: ") "default variant" "provider / chosen [chosen]")))
+              ((symbol-function 'opencode-ide-client-select-model)
+               (lambda (_ _conversation _model callback) (funcall callback nil "Selection failed")))
+              ((symbol-function 'opencode-ide-catalog-report) #'ignore)
+              ((symbol-function 'opencode-ide-session-read-info)
+               (lambda (&rest _) (ert-fail "Readback after failed selection"))))
+      (opencode-ide-select-model))
+    (should (string-match-p "Model: previous" (opencode-ide-header-format s)))))
+
+(provide 'opencode-ide-model-selection-tests)

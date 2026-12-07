@@ -1,0 +1,2569 @@
+.tagstudio-sidebar {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tagstudio-sidebar-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.tagstudio-section-title {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tagstudio-search-input,
+.tagstudio-text-input,
+.tagstudio-select {
+  width: 100%;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: var(--background-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tagstudio-search-input:hover,
+.tagstudio-text-input:hover,
+.tagstudio-select:hover {
+  border-color: var(--interactive-accent);
+}
+
+.tagstudio-search-input:focus,
+.tagstudio-text-input:focus,
+.tagstudio-select:focus {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+  outline: none;
+}
+
+.tagstudio-graph-jump-wrap {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(420px, calc(100% - 24px));
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-graph-jump-wrap .tagstudio-search-input {
+  width: 100%;
+}
+
+.tagstudio-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.tagstudio-search-card {
+  cursor: pointer;
+}
+
+.tagstudio-search-card-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.tagstudio-search-result-row {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tagstudio-search-result-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-status {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tagstudio-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tagstudio-preview-card {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--background-secondary);
+}
+
+.tagstudio-preview-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.tagstudio-preview-title:hover {
+  text-decoration: underline;
+}
+
+.tagstudio-preview-image {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.tagstudio-preview-fallback {
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.tagstudio-selected-preview-plaintext {
+  font-size: 11px;
+  color: var(--text-normal);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+.tagstudio-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tagstudio-node-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tagstudio-inline-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tagstudio-field-editor {
+  flex-wrap: wrap;
+}
+
+.tagstudio-pill-remove {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.tagstudio-pill-edit {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--interactive-accent);
+  font-size: 11px;
+  text-transform: lowercase;
+}
+
+.tagstudio-tagmeta-wrap h5 {
+  margin: 0;
+}
+
+.tagstudio-autocomplete-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 180px;
+  overflow-y: auto;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-autocomplete-item {
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tagstudio-autocomplete-item:hover,
+.tagstudio-autocomplete-item.is-active {
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-gallery-search-completions.cm-tooltip-autocomplete {
+  z-index: 9999;
+  overflow: hidden;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-gallery-search-completions.cm-tooltip-autocomplete > ul {
+  min-width: 260px;
+  max-width: min(520px, calc(100vw - 24px));
+  max-height: 280px;
+  padding: 4px;
+  font-family: var(--font-interface);
+}
+
+.tagstudio-gallery-search-completions.cm-tooltip-autocomplete > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--text-normal);
+}
+
+.tagstudio-gallery-search-completions.cm-tooltip-autocomplete > ul > li[aria-selected="true"] {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tagstudio-gallery-search-completions .cm-completionLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagstudio-gallery-search-completions .cm-completionDetail {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.tagstudio-gallery-completion-hotkey {
+  flex: 0 0 auto;
+  min-width: 27px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.tagstudio-fields-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tagstudio-field-row,
+.tagstudio-empty {
+  font-size: 12px;
+  color: var(--text-normal);
+}
+
+.tagstudio-gallery-path-warning {
+  margin: 0 20px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--text-error);
+  border-radius: 6px;
+  color: var(--text-error);
+  background: var(--background-modifier-error);
+}
+
+.tagstudio-taggraph-wrap {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--background-secondary);
+}
+
+.tagstudio-taggraph-wrap h5 {
+  margin: 0 0 6px;
+}
+
+.tagstudio-taggraph {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tagstudio-taggraph-row {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tagstudio-taggraph-row.is-editing {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: bold;
+}
+
+.tagstudio-nodepage {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.tagstudio-nodepage-title {
+  margin: 0 0 4px;
+}
+
+.tagstudio-nodepage-search {
+  margin-top: 4px;
+}
+
+.tagstudio-nodepage-search-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: visible;
+}
+
+.tagstudio-nodepage-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tagstudio-nodepage-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  flex-wrap: wrap;
+}
+
+.tagstudio-nodegrid-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tagstudio-nodegrid-sliders-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.tagstudio-nodegrid-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+}
+
+.tagstudio-nodegrid-slider-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tagstudio-nodegrid-slider {
+  flex: 1;
+  min-width: 120px;
+  max-width: 280px;
+  accent-color: var(--interactive-accent);
+}
+
+.tagstudio-nodegrid-slider-value {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 7em;
+}
+
+.tagstudio-nodegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-height: none;
+  overflow: visible;
+  padding-right: 4px;
+  --tagstudio-nodegrid-card-snippet-max: 190px;
+  --tagstudio-nodegrid-card-image-max: 130px;
+  --tagstudio-nodecard-media-aspect: 1.25;
+}
+
+.tagstudio-nodegrid-card {
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: var(--tagstudio-nodecard-media-aspect, 1.25);
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Let card-level handlers receive clicks (sidebar / jump) instead of embedded PDFs or links. */
+.tagstudio-nodegrid-card iframe {
+  pointer-events: none;
+}
+
+.tagstudio-nodegrid-card .tagstudio-nodecard-render a,
+.tagstudio-nodegrid-card .tagstudio-nodecard-render .internal-link,
+.tagstudio-nodegrid-card .tagstudio-nodecard-render .external-link,
+.tagstudio-nodegrid-card .tagstudio-nodecard-render [data-href] {
+  pointer-events: none;
+  cursor: default;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tagstudio-nodegrid-card .tagstudio-nodecard-render {
+  max-height: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tagstudio-nodegrid-card .tagstudio-preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Image is a direct child of the card (no wrapper div) —
+   use absolute positioning so it fills the card's aspect-ratio box
+   and object-fit: contain scales the image to fit without cropping. */
+.tagstudio-nodegrid-card > img.tagstudio-preview-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tagstudio-nodegrid-card.is-active {
+  outline: 2px solid var(--interactive-accent);
+}
+
+.tagstudio-nodegrid-card.is-selected {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 0;
+}
+
+.tagstudio-nodecard-render {
+  max-height: 170px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  font-size: 12px;
+}
+
+.tagstudio-nodecard-render img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.tagstudio-nodepage-image {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tagstudio-nodepage-content-wrap {
+  margin-top: 8px;
+}
+
+.tagstudio-nodepage-render {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.tagstudio-nodepage-render img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.tagstudio-nodepage-render pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tagstudio-nodepage-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.tagstudio-nodepage-pdf-embed {
+  width: 100%;
+  min-height: 50vh;
+  max-height: 70vh;
+  border: 0;
+  border-radius: 8px;
+  background: var(--background-primary);
+}
+
+.tagstudio-preview-pdf,
+.tagstudio-nodecard-pdf-embed {
+  width: 100%;
+  min-height: 140px;
+  max-height: 220px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--background-primary);
+}
+
+.tagstudio-nodegrid-card .tagstudio-nodecard-pdf-embed {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.tagstudio-nodegrid-card .tagstudio-preview-fallback,
+.tagstudio-nodegrid-card .tagstudio-nodegrid-vault-pdf {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.tagstudio-nodegrid-vault-pdf {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tagstudio-nodegrid-vault-pdf-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* Folder Card Styles */
+.tagstudio-nodegrid-folder-card {
+  background: linear-gradient(135deg, var(--background-secondary) 0%, var(--background-secondary-alt) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tagstudio-nodegrid-folder-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-l);
+}
+
+.tagstudio-folder-icon-large {
+  color: var(--interactive-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+}
+
+.tagstudio-folder-icon-large svg {
+  width: 48px;
+  height: 48px;
+}
+
+.tagstudio-folder-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tagstudio-folder-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-normal);
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced Grid Card Aesthetics */
+.tagstudio-nodegrid-card {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-s);
+  transition: border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tagstudio-nodegrid-card:hover {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tagstudio-nodepage-title {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--text-normal), var(--interactive-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Icon Card Styles */
+.tagstudio-nodegrid-icon-card {
+  background: var(--background-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  gap: 8px;
+}
+
+.tagstudio-file-icon-container {
+  width: 60%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.tagstudio-file-icon-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.tagstudio-file-icon-container svg {
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted);
+}
+
+.tagstudio-file-icon-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  word-break: break-all;
+  color: var(--text-normal);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Plaintext Card Styles */
+.tagstudio-nodegrid-plaintext-card {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tagstudio-plaintext-preview {
+  margin: 0;
+  padding: 4px;
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ── Virtual-scroll sentinel spacers (Universal Browser windowing) ── */
+.tagstudio-ub-spacer {
+  grid-column: 1 / -1;
+  display: block;
+  min-height: 0;
+  pointer-events: none;
+  /* height is set dynamically by the windowing code */
+}
+
+/* ── Command Palette Search Styles ── */
+.tagstudio-search-trigger {
+  cursor: pointer;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 8px 12px;
+  border-radius: 6px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 13px;
+  color: var(--text-normal);
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-search-trigger:hover {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+  box-shadow: var(--shadow-m);
+}
+
+.tagstudio-hotkey-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-left: 8px;
+  opacity: 0.8;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tagstudio-search-clear-btn {
+  margin-left: auto;
+  padding: 0 8px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tagstudio-search-clear-btn:hover {
+  background: var(--background-modifier-border);
+  color: var(--text-normal);
+  transform: scale(1.1);
+}
+
+/* ── Search Pills ── */
+.tagstudio-search-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 10px;
+  min-height: 38px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.tagstudio-search-pills-wrap:hover {
+  border-color: var(--interactive-accent);
+}
+
+.tagstudio-search-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  pointer-events: none;
+}
+
+.tagstudio-search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border-emphasis);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-normal);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.tagstudio-search-pill:hover {
+  background: var(--text-error);
+  color: white;
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+.tagstudio-search-pill:active {
+  transform: scale(0.97);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRAPH WORKSPACE
+═══════════════════════════════════════════════════════════════ */
+.tagstudio-full-graph-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.tagstudio-full-graph-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.tagstudio-full-graph-canvas { flex: 1; min-height: 0; }
+.tagstudio-full-graph-selection { display:flex; gap:8px; align-items:center; padding:6px 14px; border-bottom:1px solid var(--background-modifier-border); }
+.tagstudio-full-graph-settings {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 4px);
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.tagstudio-full-graph-settings label { display: flex; gap: 7px; align-items: center; }
+
+.tagstudio-graph-workspace-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+.tagstudio-graph-workspace-graph {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tagstudio-graph-workspace-inspector {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  flex: 0 0 300px;
+  overflow: hidden;
+  border-left: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.tagstudio-graph-workspace-resizer {
+  width: 6px;
+  cursor: ew-resize;
+  background: transparent;
+  flex-shrink: 0;
+  z-index: 2;
+  transition: background 0.2s ease;
+}
+
+.tagstudio-graph-workspace-resizer:hover,
+.tagstudio-graph-workspace-resizer.is-resizing {
+  background: var(--interactive-accent);
+}
+
+.tagstudio-graph-inspector-drag-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary-alt);
+  user-select: none;
+  touch-action: none;
+}
+
+.tagstudio-graph-workspace-inspector-content {
+  min-height: 0;
+  overflow: auto;
+}
+
+.tagstudio-graph-workspace-inspector-content .tagstudio-text-input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .tagstudio-graph-workspace-body { flex-direction: column; }
+  .tagstudio-graph-workspace-inspector {
+    width: auto;
+    flex: 0 0 190px;
+    border-left: none;
+    border-top: 1px solid var(--background-modifier-border);
+  }
+  .tagstudio-graph-workspace-resizer {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INSPECTOR (node & edge details in right sidebar)
+═══════════════════════════════════════════════════════════════ */
+.tagstudio-inspector-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tagstudio-inspector-header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+}
+
+.tagstudio-inspector-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-normal);
+  line-height: 1.3;
+}
+
+.tagstudio-node-inspector-header {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.tagstudio-inspector-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tagstudio-inspector-btn {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.tagstudio-inspector-btn:hover {
+  background: var(--background-modifier-hover);
+}
+.tagstudio-inspector-btn-danger {
+  color: var(--text-error);
+  border-color: var(--text-error);
+}
+.tagstudio-inspector-btn-danger:hover {
+  background: var(--text-error);
+  color: #fff;
+}
+
+/* Properties table */
+.tagstudio-props-wrap {
+  overflow-y: auto;
+  flex: 1;
+  padding: 6px 0;
+}
+
+.tagstudio-inspector-label-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 6px;
+}
+
+.tagstudio-inspector-label-title {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tagstudio-inspector-label-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.tagstudio-inspector-properties-divider {
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  margin: 2px 8px 6px;
+}
+
+.tagstudio-props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.tagstudio-props-table.is-typed {
+  table-layout: fixed;
+}
+
+.tagstudio-props-drag-col {
+  width: 24px;
+}
+
+.tagstudio-props-delete-col {
+  width: 32px;
+}
+
+.tagstudio-props-table td {
+  padding: 3px 8px;
+  vertical-align: middle;
+}
+
+.tagstudio-props-key {
+  width: 38%;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+.tagstudio-props-val {
+  width: 54%;
+}
+
+.tagstudio-props-table.is-typed .tagstudio-props-key,
+.tagstudio-props-table.is-typed .tagstudio-props-val,
+.tagstudio-props-table.is-typed .tagstudio-props-type {
+  width: auto;
+}
+
+.tagstudio-props-del {
+  width: 8%;
+  text-align: center;
+}
+
+.tagstudio-props-table.is-typed .tagstudio-props-del {
+  width: 7%;
+}
+
+.tagstudio-entry-system-metadata {
+  margin: 8px 0;
+}
+
+.tagstudio-entry-system-metadata > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tagstudio-props-header th {
+  padding: 4px 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tagstudio-props-header th.tagstudio-props-resizable-header {
+  position: relative;
+  padding-right: 14px;
+}
+
+.tagstudio-props-column-resizer {
+  position: absolute;
+  z-index: 3;
+  top: 1px;
+  right: -7px;
+  width: 14px;
+  height: calc(100% - 2px);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.tagstudio-props-column-resizer::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--text-faint);
+}
+
+.tagstudio-props-column-resizer:hover::after,
+.tagstudio-props-column-resizer:focus-visible::after,
+.tagstudio-props-table.is-resizing-columns .tagstudio-props-column-resizer::after {
+  width: 4px;
+  left: 5px;
+  background: var(--interactive-accent);
+}
+
+.tagstudio-props-header th.tagstudio-props-drag-th {
+  width: 14px;
+  padding: 4px 0;
+}
+
+.tagstudio-props-type select.tagstudio-props-input {
+  min-width: 76px;
+  cursor: pointer;
+}
+
+.tagstudio-property-type-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tagstudio-property-type-controls select.tagstudio-props-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tagstudio-props-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--text-normal);
+  font-size: 12px;
+  padding: 2px 2px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.tagstudio-command-node-label {
+  color: var(--text-muted);
+}
+
+.tagstudio-property-drag-handle { color: var(--text-muted); cursor: grab; width: 14px; text-align: center; }
+.tagstudio-property-drag-handle.is-dragging { color: var(--interactive-accent); cursor: grabbing; }
+.tagstudio-props-table tr.is-reorder-target { box-shadow: inset 0 2px 0 var(--interactive-accent); }
+.tagstudio-props-input:focus {
+  border-bottom-color: var(--interactive-accent);
+}
+.tagstudio-props-input::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.tagstudio-add-row-btn {
+  width: 100%;
+  padding: 5px 10px;
+  margin: 4px 8px;
+  width: calc(100% - 16px);
+  border-radius: 5px;
+  border: 1px dashed var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+.tagstudio-add-row-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tagstudio-remove-row-btn {
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+}
+.tagstudio-remove-row-btn:hover {
+  background: var(--text-error);
+  color: #fff;
+}
+
+.tagstudio-delete-confirm {
+  margin: 4px 12px 0;
+  padding: 8px 10px;
+  background: var(--background-secondary);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Instance-level entity attributes (canvas sidebar only) ─────────────── */
+
+.tagstudio-attributes-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tagstudio-entity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  position: relative;
+}
+
+.tagstudio-entity-card-header {
+  margin-bottom: 2px;
+}
+
+.tagstudio-attr-tree-children {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.tagstudio-attr-tree-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 2px 10px;
+  border-left: 1px solid var(--background-modifier-border);
+  position: relative;
+}
+
+.tagstudio-attr-parent-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.tagstudio-attr-parent-row .tagstudio-attr-pill {
+  flex-shrink: 0;
+}
+
+.tagstudio-attr-always {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tagstudio-attr-always input {
+  margin: 0;
+}
+
+.tagstudio-attr-add-input {
+  flex: 1 1 auto;
+  min-width: 80px;
+  width: auto !important;
+}
+
+.tagstudio-attr-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: grab;
+  color: var(--text-faint);
+  opacity: 0.55;
+  border-radius: 3px;
+}
+
+.tagstudio-attr-drag-handle:hover {
+  opacity: 1;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-attr-drag-handle:active {
+  cursor: grabbing;
+}
+
+.tagstudio-attr-tree-node.tagstudio-attr-dragging {
+  opacity: 0.45;
+}
+
+.tagstudio-attr-tree-node.tagstudio-attr-drop-before::before,
+.tagstudio-entity-card.tagstudio-attr-drop-before::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--interactive-accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.tagstudio-attr-tree-node.tagstudio-attr-drop-after::after,
+.tagstudio-entity-card.tagstudio-attr-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--interactive-accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.tagstudio-attr-tree-node.tagstudio-attr-drop-into,
+.tagstudio-entity-card.tagstudio-attr-drop-into {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+
+.tagstudio-attr-section-header.tagstudio-attr-drop-promote,
+.tagstudio-attributes-wrap.tagstudio-attr-drop-promote,
+.tagstudio-entity-card.tagstudio-attr-drop-promote {
+  outline: 2px dashed var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+}
+
+.tagstudio-attr-promote-hint {
+  opacity: 0.7;
+}
+
+.tagstudio-attr-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tagstudio-attr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.tagstudio-attr-pill:hover {
+  transform: scale(1.02);
+}
+
+.tagstudio-attr-pill--instance {
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.tagstudio-attr-pill--instance:hover {
+  border-color: var(--interactive-accent);
+}
+
+.tagstudio-attr-pill--permanent {
+  background: transparent;
+  border: 1px dashed var(--interactive-accent);
+  color: var(--interactive-accent);
+}
+
+.tagstudio-attr-pill--permanent:hover {
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-attr-rel-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-family: var(--font-monospace);
+  line-height: 1.4;
+  cursor: pointer;
+  max-width: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagstudio-attr-rel-chip:hover {
+  color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+.tagstudio-draggable-widget {
+  min-height: 100px;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible;
+}
+
+.tagstudio-widget-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin-bottom: 8px;
+}
+
+.tagstudio-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  cursor: grab;
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.tagstudio-widget-collapse-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.tagstudio-widget-collapse-toggle:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tagstudio-widget-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tagstudio-widget-content {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tagstudio-draggable-widget.is-collapsed {
+  min-height: 0;
+}
+
+.tagstudio-draggable-widget.is-collapsed > .tagstudio-widget-header {
+  margin-bottom: 0;
+}
+
+.tagstudio-draggable-widget.is-collapsed > .tagstudio-widget-content {
+  max-height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+.tagstudio-widget-header--hierarchy {
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.tagstudio-draggable-widget.is-collapsed .tagstudio-hierarchy-mode-toggle {
+  display: none !important;
+}
+
+.tagstudio-hierarchy-widget-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 8px;
+}
+
+.tagstudio-hierarchy-widget-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+.tagstudio-hierarchy-widget-inspector {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 8px;
+}
+
+.tagstudio-draggable-widget[data-widget-id="hierarchy-graph"],
+.tagstudio-draggable-widget[data-widget-id="house-graph"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.tagstudio-draggable-widget[data-widget-id="hierarchy-graph"] .tagstudio-hierarchy-widget-root,
+.tagstudio-draggable-widget[data-widget-id="house-graph"] .tagstudio-hierarchy-widget-root {
+  flex: 0 0 auto;
+  min-height: initial;
+}
+
+.tagstudio-draggable-widget[data-widget-id="hierarchy-graph"] .tagstudio-hierarchy-widget-canvas,
+.tagstudio-draggable-widget[data-widget-id="house-graph"] .tagstudio-hierarchy-widget-canvas {
+  height: 160px;
+  min-height: 120px;
+  flex: 0 0 auto;
+}
+
+.tagstudio-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 10;
+}
+
+.tagstudio-resize-handle:hover,
+.tagstudio-resize-handle:active {
+  background: var(--interactive-accent);
+}
+
+.canvas-preview-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 1px);
+  grid-auto-rows: 1px;
+  grid-auto-columns: 1px;
+  grid-auto-flow: dense;
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Scope the new layout to an initialized virtualizer. Obsidian reloads CSS
+   independently of JavaScript, so an older open view must keep its grid. */
+.canvas-preview-gallery.is-virtualized {
+  display: block;
+  overflow-anchor: none;
+}
+
+.canvas-preview-card {
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Keep touching cards distinct even when they aren't selected. */
+  border: 2px solid color-mix(in srgb, var(--text-normal) 65%, #719ac4 35%);
+  box-sizing: border-box;
+}
+
+/* Keep selection-border/z-index changes from rasterizing neighbouring photos
+   again. Large JPEGs otherwise decode on every click. The virtualizer bounds
+   the number of mounted cards, and therefore the number of composited layers. */
+.canvas-preview-gallery.is-virtualized > .canvas-preview-card {
+  transform: translateZ(0);
+}
+
+.canvas-preview-card.is-gallery-selected {
+  z-index: 1;
+}
+
+.canvas-preview-card.is-gallery-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--interactive-accent);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tagstudio-gallery-selection-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tagstudio-gallery-selection-marquee {
+  position: absolute;
+  border: 1.5px dashed var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.canvas-preview-body {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--background-primary);
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Option 1: Minimap */
+.minimap-bg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--background-primary);
+}
+
+.minimap-group-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed var(--interactive-accent);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Keyboard access only; a gallery-wide rectangle centered on the pointer can
+   hide several labels simultaneously. */
+.tagstudio-group-label-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: inherit;
+  outline: none;
+  pointer-events: none;
+}
+
+.tagstudio-group-label-trigger:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.tagstudio-group-label-overlay {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(100% - 10px);
+  z-index: 4;
+  max-height: min(96px, calc(100% - 10px));
+  box-sizing: border-box;
+  padding: clamp(3px, 2cqw, 7px) clamp(5px, 3cqw, 10px);
+  border-radius: 5px;
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--background-primary) 72%, transparent);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+  font-size: clamp(9px, min(7cqw, 14cqh), 18px);
+  line-height: 1.2;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.canvas-preview-body.is-group-label-hovered .tagstudio-group-label-overlay {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.minimap-node {
+  position: absolute;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  overflow: hidden;
+  color: var(--text-muted);
+}
+
+.minimap-node img {
+  max-width: 100%;
+  height: auto;
+}
+
+.minimap-node.type-text { background: rgba(130,170,255,0.2); border-color: rgba(130,170,255,0.4); }
+.minimap-node.type-file { background: rgba(199,146,234,0.2); border-color: rgba(199,146,234,0.4); }
+
+.file-card-body {
+  background: transparent;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Strip native Obsidian padding/margins from text nodes */
+.canvas-preview-card .canvas-node-container,
+.canvas-preview-card .canvas-node-content,
+.canvas-preview-card .markdown-embed-content,
+.canvas-preview-card .markdown-preview-view {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Only the outer text-card preview grows with its content. Native canvas
+   previews are 100%-height scroll containers, which hide late image growth
+   from ResizeObserver and leave the gallery card stuck at its text-only size. */
+.canvas-preview-text-card .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view {
+  height: auto;
+  max-height: none;
+  display: flow-root;
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+
+/* Native canvas spacers depend on the node height; gallery previews already
+   remove padding and should not feed their fitted height back into measurement. */
+.canvas-preview-text-card .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::before,
+.canvas-preview-text-card .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::after {
+  content: none;
+}
+
+.canvas-preview-card img,
+.canvas-preview-card video,
+.canvas-preview-card audio {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Preview images are part of the card. Hit-test the card content so native
+   image menus and dragging cannot take over gallery gestures. */
+.canvas-preview-card img {
+  pointer-events: none;
+}
+
+/* ─── Graph Appearance Menu & Groups ─────────────────────────────────────── */
+
+.tagstudio-graph-appearance-menu {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: auto;
+  min-width: 0;
+  height: auto;
+}
+
+.tagstudio-graph-appearance-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-graph-appearance-trigger:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tagstudio-graph-appearance-panel {
+  position: fixed;
+  z-index: var(--layer-popover, 10000);
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  padding: 12px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-l, 0 8px 24px rgba(0, 0, 0, 0.25));
+  box-sizing: border-box;
+}
+
+.tagstudio-graph-appearance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tagstudio-graph-appearance-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-normal);
+  margin-bottom: 2px;
+}
+
+.tagstudio-graph-appearance-description {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.tagstudio-graph-settings-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--background-primary-alt);
+  padding: 2px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.tagstudio-tag-graph-setting {
+  margin-bottom: 16px;
+}
+.tagstudio-tag-graph-setting > label {
+  display: block;
+  font-weight: 500;
+}
+.tagstudio-tag-graph-setting input[type="text"],
+.tagstudio-tag-graph-setting textarea,
+.tagstudio-tag-graph-setting select {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.tagstudio-graph-settings-tab-btn {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tagstudio-graph-settings-tab-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-graph-settings-tab-btn.is-active {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-weight: 600;
+  box-shadow: var(--shadow-s);
+}
+
+.tagstudio-graph-settings-subheading {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.tagstudio-graph-settings-subheading:first-child {
+  margin-top: 0;
+}
+
+.tagstudio-graph-filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 140px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.tagstudio-graph-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-normal);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.tagstudio-graph-filter-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.tagstudio-graph-filter-item input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.tagstudio-graph-image-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.tagstudio-graph-image-select {
+  width: 100%;
+  font-size: 12px;
+  padding: 4px 6px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+}
+
+.tagstudio-graph-appearance-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tagstudio-graph-appearance-control {
+  margin-bottom: 6px;
+}
+
+.tagstudio-graph-appearance-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.tagstudio-graph-appearance-control-heading output {
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  color: var(--text-accent);
+}
+
+.tagstudio-graph-appearance-control input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+  margin: 0;
+}
+
+.tagstudio-graph-appearance-footer {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tagstudio-graph-appearance-footer button {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+button.tagstudio-settings-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: auto;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+button.tagstudio-settings-section-toggle:hover {
+  background: var(--background-modifier-hover);
+}
+
+button.tagstudio-settings-section-toggle:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+.tagstudio-settings-section-chevron {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.tagstudio-settings-section-toggle[aria-expanded="true"] .tagstudio-settings-section-chevron {
+  transform: rotate(45deg);
+}
+
+.tagstudio-appearance-group-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.tagstudio-appearance-groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tagstudio-appearance-group-row {
+  background: var(--background-secondary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.tagstudio-appearance-ungrouped-row {
+  border-style: dashed;
+  opacity: 0.9;
+}
+
+.tagstudio-appearance-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.tagstudio-appearance-group-name-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tagstudio-appearance-group-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+.tagstudio-appearance-group-name:hover {
+  text-decoration: underline;
+}
+
+.tagstudio-appearance-rename-btn {
+  font-size: 11px;
+  padding: 2px 6px;
+  height: auto;
+  opacity: 0.7;
+}
+
+.tagstudio-appearance-rename-btn:hover {
+  opacity: 1;
+}
+
+.tagstudio-appearance-group-name-edit-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tagstudio-appearance-ungrouped-label {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.tagstudio-appearance-group-name-input {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--background-primary);
+  border: 1px solid var(--interactive-accent);
+}
+
+.tagstudio-appearance-group-editor-name-input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+.tagstudio-appearance-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tagstudio-appearance-group-editor {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+
+.tagstudio-appearance-group-surfaces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tagstudio-appearance-surface-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 11px;
+  color: var(--text-normal);
+}
+
+.tagstudio-appearance-surface-reassign {
+  font-size: 11px;
+  padding: 1px 4px;
+  height: auto;
+}
+
+.tagstudio-appearance-surface-empty {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.tagstudio-appearance-empty-state {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+.tagstudio-graph-appearance-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.tagstudio-graph-appearance-control-heading output {
+  font-size: 11px;
+  font-family: var(--font-monospace);
+  color: var(--text-accent);
+}
+
+.tagstudio-graph-shape-segmented {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tagstudio-graph-shape-segmented button {
+  flex: 1;
+  padding: 4px 8px;
+  font-size: 11px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.tagstudio-graph-shape-segmented button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.tagstudio-create-group-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* House image avatar cropper */
+.tagstudio-avatar-crop-stage { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 12px auto; overflow: hidden; background: var(--background-secondary); touch-action: none; }
+.tagstudio-avatar-crop-stage > img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; pointer-events: none; }
+.tagstudio-avatar-crop-frame { position: absolute; box-sizing: border-box; border: 2px solid var(--interactive-accent); box-shadow: 0 0 0 200vmax rgba(0,0,0,.48); cursor: move; min-width: 5%; min-height: 5%; }
+.tagstudio-avatar-crop-frame.is-circle { border-radius: 50%; }
+.tagstudio-avatar-crop-handle { position: absolute; width: 14px; height: 14px; right: -8px; bottom: -8px; border-radius: 50%; background: var(--interactive-accent); cursor: nwse-resize; }
+.tagstudio-avatar-crop-controls { display: flex; justify-content: center; }
+.tagstudio-graph-path-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.tagstudio-graph-path-thumbnail {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 6px;
+  object-fit: cover;
+  transition: width 0.15s ease, height 0.15s ease, flex 0.15s ease;
+}
+
+/* Modal size modifiers for avatar cycling via Tab */
+.tagstudio-size-small .tagstudio-graph-path-suggestion { min-height: 40px; }
+.tagstudio-size-small .tagstudio-graph-path-thumbnail { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 4px; }
+
+.tagstudio-size-medium .tagstudio-graph-path-suggestion { min-height: 56px; }
+.tagstudio-size-medium .tagstudio-graph-path-thumbnail { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 6px; }
+
+.tagstudio-size-large .tagstudio-graph-path-suggestion { min-height: 80px; }
+.tagstudio-size-large .tagstudio-graph-path-thumbnail { width: 80px; height: 80px; flex: 0 0 80px; border-radius: 8px; }
+
+.tagstudio-size-xlarge .tagstudio-graph-path-suggestion { min-height: 110px; }
+.tagstudio-size-xlarge .tagstudio-graph-path-thumbnail { width: 110px; height: 110px; flex: 0 0 110px; border-radius: 10px; }
+
+.tagstudio-graph-path-suggestion-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tagstudio-graph-path-name {
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 1.05em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagstudio-graph-path-meta {
+  display: flex;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  margin-top: 2px;
+}
+
+.tagstudio-graph-path-breadcrumb {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagstudio-graph-path-id {
+  flex: 0 0 auto;
+  font-family: var(--font-monospace);
+}
+
+.tagstudio-setting-choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 10px;
+  max-width: 420px;
+}
+
+.tagstudio-setting-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+.tagstudio-graph-edge-colors {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.tagstudio-graph-edge-color-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.tagstudio-graph-edge-color-row,
+.tagstudio-graph-edge-color-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tagstudio-graph-edge-color-label {
+  flex: 1;
+  min-width: 0;
+}
+.tagstudio-graph-edge-color-label span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.tagstudio-graph-edge-color-label input[type="color"] {
+  width: 30px;
+  height: 26px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.tagstudio-graph-edge-color-auto {
+  color: var(--text-muted);
+  font-size: var(--font-smallest);
+}
+.tagstudio-favorites-search {
+  position: relative;
+  min-width: 0;
+  padding-right: 60px;
+}
+.tagstudio-favorites-search > .cm-editor[hidden],
+.tagstudio-favorites-filter[hidden] { display: none !important; }
+.tagstudio-favorites-filter {
+  width: 100%;
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.tagstudio-favorites-buttons {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  display: flex;
+  gap: 2px;
+}
+.tagstudio-favorites-buttons button {
+  padding: 4px;
+  height: 26px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.tagstudio-favorites-buttons button[aria-expanded="true"] { color: var(--text-accent); }
+.tagstudio-favorites-buttons svg { width: 16px; height: 16px; }
+.tagstudio-favorites-dropdown {
+  position: fixed;
+  z-index: var(--layer-popover, 1000);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.tagstudio-favorites-dropdown .suggestion-content { min-width: 0; flex: 1; }
+.tagstudio-favorite-query {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 4em;
+  overflow: hidden;
+}
+.tagstudio-favorites-empty { padding: 12px; color: var(--text-muted); }
+
+.tagstudio-superset-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.tagstudio-superset-search-editor { flex: 1; min-width: 0; border: 1px solid var(--background-modifier-border); border-radius: var(--input-radius); background: var(--background-modifier-form-field); }
+.tagstudio-superset-search-editor .cm-content { white-space: pre; }
+.tagstudio-superset-search-hint { flex-basis: 100%; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.tagstudio-full-graph-toolbar:has(.tagstudio-superset-search) { flex-wrap: wrap; }
+.tagstudio-superset-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--text-muted);
+  text-align: center;
+  pointer-events: none;
+}
+.tagstudio-entry-edit-history-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.tagstudio-entry-edit-history-row > span,
+.tagstudio-entry-edit-history-row > input {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tagstudio-entry-edit-history-error {
+  flex-basis: 100%;
+  color: var(--text-error);
+}
+
+.tagstudio-entry-edit-history-error:empty {
+  display: none;
+}
+.tagstudio-card-dates {
+  margin-top: 12px;
+  font-size: var(--font-ui-small);
+}
+
+.tagstudio-card-dates h5 {
+  margin: 0 0 6px;
+}
+
+.tagstudio-card-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tagstudio-card-date-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.tagstudio-card-dates-error {
+  color: var(--text-error);
+}
+
+.tagstudio-date-value {
+  background: transparent;
+  box-shadow: none;
+  height: auto;
+  padding: 2px 4px;
+  text-align: left;
+  white-space: normal;
+}
+
+.tagstudio-date-value:hover {
+  text-decoration: underline;
+}
+
+.tagstudio-date-editor .cm-cursorLayer:not(.cm-vimCursorLayer) .cm-cursor {
+  border-left-color: white;
+}
+
+.tagstudio-date-editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* Track the rendered transform during zoom; native multiplier is a fallback
+   for views whose canvas plane has not mounted yet. */
+.canvas-node.tagstudio-canvas-tagged > .canvas-node-container {
+  outline: calc(4px * var(--tagstudio-canvas-inverse-zoom, calc(var(--zoom-multiplier, 1) * var(--zoom-multiplier, 1)))) dashed #22c55e;
+  outline-offset: calc(3px * var(--tagstudio-canvas-inverse-zoom, calc(var(--zoom-multiplier, 1) * var(--zoom-multiplier, 1))));
+}
+
+.canvas-node > .tagstudio-canvas-ignore-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border-radius: 3px;
+  pointer-events: none;
+  transform-origin: top right;
+  transform: scale(var(--tagstudio-canvas-inverse-zoom, 1));
+}
+
+.tagstudio-canvas-ignore-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Canvas Minimap clones the toolbar outside the canvas wrapper. */
+.canvas-wrapper:not(.mod-readonly) ~ #_minimap_toolbar_ .show-while-readonly {
+  display: none;
+}

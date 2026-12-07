@@ -1,5 +1,0 @@
----
-pid: 72835
-cwd: /Users/jesh
----
-[jesh@MacBookPro ~]$

@@ -1,0 +1,36 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { ImageAssets } = require('../browser/images.cjs');
+const { SessionStore, createServer } = require('../bridge.cjs');
+
+test('image objects become private session assets in buffers and UI strings', async t => {
+  const directory = await fs.mkdtemp('/private/tmp/canvas-image-test-');
+  t.after(()=>fs.rm(directory,{recursive:true,force:true}));
+  const token='a'.repeat(64), images=new ImageAssets(token);
+  const store=new SessionStore(directory,async options=>images.begin(options.id));
+  const session=await store.create('![Local](fixture.svg)',{baseDirectory:directory});
+  const file=path.join(directory,'fixture.svg');
+  await fs.writeFile(file,'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"/>');
+  const image={type:'svg',file,width:null,height:null,maxWidth:600,maxHeight:400};
+  const state=images.decorate({op:'render',runs:[{start:1,end:20,image}],headerLine:[{start:0,end:1,image:{type:'svg',data:Buffer.from('<svg/>').toString('base64')}}]});
+  assert.ok(state.runs[0].image.src.startsWith('/api/image?'));
+  assert.equal(state.runs[0].image.file,undefined,'File paths must not become arbitrary browser requests');
+  assert.ok(state.headerLine[0].image.src);
+  const server=createServer(store,token,path.join(__dirname,'../browser/public'),{readImage:asset=>images.read(asset)});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();}));
+  const origin=`http://127.0.0.1:${server.address().port}`;
+  const url=new URL(state.runs[0].image.src,origin);
+  assert.equal((await fetch(url)).status,200);
+  assert.equal((await fetch(url)).headers.get('content-type'),'image/svg+xml');
+  assert.match(await (await fetch(url)).text(),/width="20"/);
+  const unsigned=new URL(url);unsigned.searchParams.delete('token');
+  assert.equal((await fetch(unsigned)).status,403);
+  assert.equal((await fetch(url,{headers:{Origin:'https://example.com'}})).status,403);
+  const unknown=new URL(url);unknown.searchParams.set('asset','not-a-file-path');
+  assert.equal((await fetch(unknown)).status,404);
+  store.release(session.id);
+  assert.equal((await fetch(url)).status,404);
+});

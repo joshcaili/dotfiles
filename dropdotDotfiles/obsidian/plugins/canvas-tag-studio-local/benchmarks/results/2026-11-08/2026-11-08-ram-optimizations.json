@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-08",
+  "environment": {
+    "node": "v26.12.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "leafRetention": {
+    "fixture": "1000 opened/closed synthetic leaves, each with 100 small node objects; explicit GC; each sample uses a fresh isolated Node process",
+    "samples": {
+      "before": [
+        {
+          "retainedHeapBytes": 34164624,
+          "elapsedMs": 36.386125,
+          "globalCleanupRecords": 1001,
+          "leafCleanupRecords": null
+        },
+        {
+          "retainedHeapBytes": 34157392,
+          "elapsedMs": 30.910708,
+          "globalCleanupRecords": 1001,
+          "leafCleanupRecords": null
+        },
+        {
+          "retainedHeapBytes": 34157368,
+          "elapsedMs": 29.704790999999997,
+          "globalCleanupRecords": 1001,
+          "leafCleanupRecords": null
+        }
+      ],
+      "after": [
+        {
+          "retainedHeapBytes": 719080,
+          "elapsedMs": 12.647041999999999,
+          "globalCleanupRecords": 1,
+          "leafCleanupRecords": 0
+        },
+        {
+          "retainedHeapBytes": 719080,
+          "elapsedMs": 12.345875,
+          "globalCleanupRecords": 1,
+          "leafCleanupRecords": 0
+        },
+        {
+          "retainedHeapBytes": 719080,
+          "elapsedMs": 12.282374999999998,
+          "globalCleanupRecords": 1,
+          "leafCleanupRecords": 0
+        }
+      ]
+    }
+  },
+  "gallery": {
+    "retention": {
+      "scenario": "Synthetic 500-card catalog, alternating text and 2048-square images; scroll 0..6000 in 200px steps; 10,000 settled metadata jobs",
+      "before": {
+        "cacheCards": 116,
+        "mediaCards": 58,
+        "estimatedDecodedImageBytes": 973078528,
+        "cachedTextZero": true,
+        "settledMetadataJobs": 10000
+      },
+      "after": {
+        "cacheCards": 60,
+        "mediaCards": 2,
+        "estimatedDecodedImageBytes": 33554432,
+        "cachedTextZero": true,
+        "settledMetadataJobs": 0
+      },
+      "caveat": "Image bytes are naturalWidth*naturalHeight*4 estimates from synthetic DOM properties, not process RSS."
+    },
+    "responsiveness": {
+      "before": {
+        "frameP95Ms": 18.5,
+        "windowP95Ms": 1.9000000059604645,
+        "warmRenders": 0,
+        "longTasks": 0
+      },
+      "after": {
+        "frameP95Ms": 17.5,
+        "windowP95Ms": 1.8999999910593033,
+        "warmRenders": 0,
+        "longTasks": 0
+      }
+    },
+    "caveat": "One isolated synthetic text-scroll sample per version; timings are a regression check, not evidence of speedup."
+  },
+  "bundle": {
+    "beforeInstalledBundleBytes": 10877159,
+    "afterInstalledBundleBytes": 1408254,
+    "sha256": "9b6abd41649ad2e28eeeb090c17fe07df7c26ce67bbe4cb40a7aaf60df0f3437",
+    "react": [
+      "node_modules/react/cjs/react.production.js",
+      "node_modules/react-dom/cjs/react-dom.production.js",
+      "node_modules/react-dom/cjs/react-dom-client.production.js"
+    ]
+  },
+  "validation": {
+    "sourceCheck": "passed",
+    "node": {
+      "tests": 695,
+      "passed": 684,
+      "failed": 11,
+      "note": "Same documented graph removal, edge insertion, clipboard shortcut and renderer-diagnostic baseline failures"
+    },
+    "browser": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "limits": "Synthetic isolated fixtures only. No live-vault RAM/RSS, GPU-memory or reload measurement. Image estimates and bundle sizes are not process RAM savings."
+}

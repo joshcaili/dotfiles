@@ -1,0 +1,29 @@
+{
+  "vimMode": true,
+  "showLineNumber": true,
+  "alwaysUpdateLinks": true,
+  "showInlineTitle": false,
+  "livePreview": true,
+  "newLinkFormat": "relative",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Storage",
+  "attachmentFolderPath": "./attachments",
+  "useMarkdownLinks": false,
+  "showUnsupportedFiles": true,
+  "pdfExportSettings": {
+    "includeName": false,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "1",
+    "downscalePercent": 100
+  },
+  "tabSize": 2,
+  "promptDelete": false,
+  "autoPairMarkdown": true,
+  "userIgnoreFilters": [
+    "Storage/Daily Notes/",
+    "Storage/attachments/"
+  ],
+  "readableLineLength": false,
+  "foldIndent": false
+}

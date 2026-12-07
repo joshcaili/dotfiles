@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DEV</key>
+	<dict>
+		<key>cdnUrl</key>
+		<string>https://i-dev.raftr.com/</string>
+		<key>restUrlServer</key>
+		<string>https://restapi-develop.raftr.com/api/</string>
+		<key>sharpUrl</key>
+		<string>https://img-dev.raftr.com/</string>
+		<key>urlShare</key>
+		<string>https://test-new.raftr.com</string>
+		<key>urlWebSocket</key>
+		<string>https://socketapi-develop.raftr.com/</string>
+		<key>S3BucketName</key>
+		<string>raftr-media-dev</string>
+		<key>Test 1</key>
+		<array>
+			<string>Tu jovie</string>
+		</array>
+	</dict>
+	<key>QA</key>
+	<dict>
+		<key>cdnUrl</key>
+		<string>https://i-qa.raftr.com/</string>
+		<key>restUrlServer</key>
+		<string>https://restapi-qa.raftr.com/api/</string>
+		<key>sharpUrl</key>
+		<string>https://img-qa.raftr.com/</string>
+		<key>urlShare</key>
+		<string>https://qa-new.raftr.com</string>
+		<key>urlWebSocket</key>
+		<string>https://socketapi-qa.raftr.com/</string>
+		<key>S3BucketName</key>
+		<string>raftr-media-qa</string>
+	</dict>
+	<key>PROD</key>
+	<dict>
+		<key>cdnUrl</key>
+		<string>https://images.raftr.com/</string>
+		<key>restUrlServer</key>
+		<string>https://restapi.raftr.com/api/</string>
+		<key>sharpUrl</key>
+		<string>https://img.raftr.com/</string>
+		<key>urlShare</key>
+		<string>https://www.raftr.com</string>
+		<key>urlWebSocket</key>
+		<string>https://socketapi.raftr.com/</string>
+		<key>S3BucketName</key>
+		<string>raftr-media</string>
+	</dict>
+</dict>
+</plist>

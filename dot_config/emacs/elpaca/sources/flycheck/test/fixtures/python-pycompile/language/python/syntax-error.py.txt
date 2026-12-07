@@ -1,4 +1,0 @@
-  File "syntax-error.py", line 3
-    foo = import bar
-          ^^^^^^
-SyntaxError: invalid syntax

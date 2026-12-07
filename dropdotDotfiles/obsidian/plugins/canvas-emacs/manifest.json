@@ -1,0 +1,9 @@
+{
+  "id": "canvas-emacs",
+  "name": "Canvas Emacs",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Edit Obsidian Canvas nodes in embedded, windowless Emacs with Markdown Modern typography.",
+  "author": "Canvas Emacs",
+  "isDesktopOnly": true
+}

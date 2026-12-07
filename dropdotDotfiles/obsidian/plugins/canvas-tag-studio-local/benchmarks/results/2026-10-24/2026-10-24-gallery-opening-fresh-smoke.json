@@ -1,0 +1,144 @@
+{
+  "note": "One plugin reload before each opening; user galleries restored after measurement to avoid warming plugin metadata first. OS caches retained. Actual Obsidian commands/rendering.",
+  "samples": [
+    {
+      "scenario": "School|Files",
+      "destination": "tab",
+      "trial": 0,
+      "session": "fresh-1",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.30000001192092896,
+          "elapsedMs": 3.399999976158142,
+          "maxSyncMs": 0.20000004768371582
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 4.400000035762787,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 4.399999976158142,
+          "elapsedMs": 4.399999976158142,
+          "maxSyncMs": 4.399999976158142
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 28,
+          "syncMs": 0.09999996423721313,
+          "elapsedMs": 0.09999996423721313,
+          "maxSyncMs": 0.09999996423721313
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.10000002384185791,
+          "elapsedMs": 0.10000002384185791,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 24.5,
+          "elapsedMs": 24.5,
+          "maxSyncMs": 24.5
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 0.699999988079071,
+          "elapsedMs": 0.699999988079071,
+          "maxSyncMs": 0.699999988079071
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 24.399999976158142,
+          "elapsedMs": 25.399999976158142,
+          "maxSyncMs": 24.399999976158142
+        },
+        "renderVirtualMediaCard": {
+          "calls": 28,
+          "syncMs": 0.10000002384185791,
+          "elapsedMs": 0.10000002384185791,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "renderMedia": {
+          "calls": 28,
+          "syncMs": 1.0000000596046448,
+          "elapsedMs": 1.0000000596046448,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "getMediaRatio": {
+          "calls": 28,
+          "syncMs": 0,
+          "elapsedMs": 0.40000009536743164,
+          "maxSyncMs": 0
+        }
+      },
+      "events": [
+        {
+          "name": "leafAcquired",
+          "leafId": "67210f9d29529b38",
+          "at": 4.5
+        },
+        {
+          "name": "onOpen",
+          "at": 5.199999988079071
+        },
+        {
+          "name": "setState",
+          "at": 8.5
+        },
+        {
+          "name": "onOpen",
+          "at": 12.400000035762787
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 134.4000000357628
+        },
+        {
+          "name": "mountGallery",
+          "at": 138.80000001192093
+        },
+        {
+          "name": "renderGallery",
+          "at": 138.9000000357628
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 163.60000002384186
+        }
+      ],
+      "longTasks": [],
+      "fixtureQuery": "",
+      "commandPromiseMs": 16.69999998807907,
+      "shellMs": 164.4000000357628,
+      "firstCardsMs": 171.30000001192093,
+      "viewportMs": 171.30000001192093,
+      "settledMs": 171.30000001192093,
+      "records": 28,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 28,
+        "cacheHits": 0,
+        "updates": 2,
+        "maxMounted": 28,
+        "layoutMs": 0,
+        "maxLayoutSliceMs": 0,
+        "repacks": 2
+      },
+      "signature": "4104f03993e594fc12ce0cc737bb237749a15772bc3b999ebceff58fee12f9a6",
+      "orderSignature": "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46",
+      "maxFrameGapMs": 99.90000000002328
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "School|Files",
+      "destination": "tab",
+      "session": 0,
+      "pluginReadyMs": 1299.6000000238419,
+      "bundleSha256": "275f661cb7c2372137e8a9f281fffc6f6fc150a56728e5201aa14a7bdd49e276"
+    }
+  ]
+}

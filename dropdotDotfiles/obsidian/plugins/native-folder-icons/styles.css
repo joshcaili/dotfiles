@@ -1,0 +1,13 @@
+.native-folder-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+}

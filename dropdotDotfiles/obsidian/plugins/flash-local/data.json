@@ -1,0 +1,16 @@
+{
+  "letters": ".,asdfghjklqwertyuiopzxcvbn/m",
+  "jumpToAnywhereRegex": "(?<![\\p{L}\\p{N}_])[\\p{L}\\p{N}]{3,}(?![\\p{L}\\p{N}_])",
+  "jumpAnywhereJumpPosition": "first-char",
+  "jumpAnywhereJumpPositionCapital": "first-char",
+  "flashCaseSensitive": false,
+  "flashJumpPosition": "match-start",
+  "flashJumpPositionCapital": "match-start",
+  "flashCharacterCount": 0,
+  "flashLabelBackground": "#6ffbe4",
+  "flashLabelColor": "#000000",
+  "flashMatchHighlight": "#d3d4a1",
+  "flashDimOpacity": 0.1,
+  "flashInheritFont": false,
+  "jumpToLinkIfOneLinkOnly": false
+}

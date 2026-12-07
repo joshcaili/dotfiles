@@ -1,0 +1,703 @@
+{
+  "before": [
+    {
+      "scenario": "regular-search/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        2
+      ],
+      "orderSignatures": [
+        "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 1170.8999999761581,
+          "p95": 1282
+        },
+        "commandPromiseMs": {
+          "median": 25.899999976158142,
+          "p95": 33.299999952316284
+        },
+        "firstCardsMs": {
+          "median": 4410,
+          "p95": 4964.899999976158
+        },
+        "viewportMs": {
+          "median": 4410,
+          "p95": 4964.899999976158
+        },
+        "settledMs": {
+          "median": 4590.799999952316,
+          "p95": 5138.600000023842
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 3142.899999999907,
+          "p95": 3558.600000000093
+        }
+      },
+      "maxTaskMs": 1256,
+      "maxOverlapMs": 1256,
+      "longTaskCount": 5,
+      "renderCalls": [
+        3
+      ]
+    },
+    {
+      "scenario": "regular-search/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        2
+      ],
+      "orderSignatures": [
+        "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 1069.4000000357628,
+          "p95": 1276.4000000357628
+        },
+        "commandPromiseMs": {
+          "median": 17.5,
+          "p95": 19.30000001192093
+        },
+        "firstCardsMs": {
+          "median": 4394.700000047684,
+          "p95": 4861.900000035763
+        },
+        "viewportMs": {
+          "median": 4394.700000047684,
+          "p95": 4861.900000035763
+        },
+        "settledMs": {
+          "median": 4588.800000011921,
+          "p95": 5054.699999988079
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 3228.8000000000466,
+          "p95": 3468.600000000093
+        }
+      },
+      "maxTaskMs": 1255,
+      "maxOverlapMs": 1255,
+      "longTaskCount": 5,
+      "renderCalls": [
+        3
+      ]
+    },
+    {
+      "scenario": "regular-empty/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        6337,
+        6338
+      ],
+      "orderSignatures": [
+        "f7d10905cac0dd29129e41a12535bd2384bc631f2c40fc495f456593e6fc3b6f",
+        "ada1a99a874af76077c13c6d075e03b6d347d43f709ae8cef893d3ba94ee0ac3"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 43.19999998807907,
+          "p95": 48.69999998807907
+        },
+        "commandPromiseMs": {
+          "median": 27.80000001192093,
+          "p95": 30.100000023841858
+        },
+        "firstCardsMs": {
+          "median": 3620.600000023842,
+          "p95": 3845.5
+        },
+        "viewportMs": {
+          "median": 4936.399999976158,
+          "p95": 5391.5
+        },
+        "settledMs": {
+          "median": 10207,
+          "p95": 12088.300000011921
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 3328.100000000093,
+          "p95": 3491.5
+        }
+      },
+      "maxTaskMs": 157,
+      "maxOverlapMs": 157,
+      "longTaskCount": 65,
+      "renderCalls": [
+        2
+      ]
+    },
+    {
+      "scenario": "regular-empty/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        6337,
+        6338
+      ],
+      "orderSignatures": [
+        "f7d10905cac0dd29129e41a12535bd2384bc631f2c40fc495f456593e6fc3b6f",
+        "ada1a99a874af76077c13c6d075e03b6d347d43f709ae8cef893d3ba94ee0ac3"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 43.299999952316284,
+          "p95": 44.30000001192093
+        },
+        "commandPromiseMs": {
+          "median": 16.099999964237213,
+          "p95": 28.80000001192093
+        },
+        "firstCardsMs": {
+          "median": 3381.199999988079,
+          "p95": 4007.900000035763
+        },
+        "viewportMs": {
+          "median": 4962.900000035763,
+          "p95": 5223.600000023842
+        },
+        "settledMs": {
+          "median": 11097.900000035763,
+          "p95": 12011.400000035763
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 3235.600000000093,
+          "p95": 3471.100000000093
+        }
+      },
+      "maxTaskMs": 142,
+      "maxOverlapMs": 142,
+      "longTaskCount": 60,
+      "renderCalls": [
+        2
+      ]
+    },
+    {
+      "scenario": "House/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        0
+      ],
+      "orderSignatures": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 1158,
+          "p95": 1354.699999988079
+        },
+        "commandPromiseMs": {
+          "median": 26.399999976158142,
+          "p95": 50.19999998807907
+        },
+        "firstCardsMs": {},
+        "viewportMs": {},
+        "settledMs": {
+          "median": 1158,
+          "p95": 1354.699999988079
+        },
+        "emptyReadyMs": {
+          "median": 1158,
+          "p95": 1354.699999988079
+        },
+        "maxFrameGapMs": {
+          "median": 1118.3000000000466,
+          "p95": 1292.5
+        }
+      },
+      "maxTaskMs": 1291,
+      "maxOverlapMs": 1291,
+      "longTaskCount": 4,
+      "renderCalls": [
+        2
+      ]
+    },
+    {
+      "scenario": "House/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        0
+      ],
+      "orderSignatures": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 1112.5,
+          "p95": 1303.3999999761581
+        },
+        "commandPromiseMs": {
+          "median": 5.800000011920929,
+          "p95": 18.30000001192093
+        },
+        "firstCardsMs": {},
+        "viewportMs": {},
+        "settledMs": {
+          "median": 1112.5,
+          "p95": 1303.3999999761581
+        },
+        "emptyReadyMs": {
+          "median": 1112.5,
+          "p95": 1303.3999999761581
+        },
+        "maxFrameGapMs": {
+          "median": 1092.6999999999534,
+          "p95": 1265.3000000000466
+        }
+      },
+      "maxTaskMs": 1264,
+      "maxOverlapMs": 1264,
+      "longTaskCount": 4,
+      "renderCalls": [
+        2
+      ]
+    },
+    {
+      "scenario": "School|Files/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        28
+      ],
+      "orderSignatures": [
+        "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 71.69999998807907,
+          "p95": 74.10000002384186
+        },
+        "commandPromiseMs": {
+          "median": 28.30000001192093,
+          "p95": 29.100000023841858
+        },
+        "firstCardsMs": {
+          "median": 78.60000002384186,
+          "p95": 85.70000004768372
+        },
+        "viewportMs": {
+          "median": 78.60000002384186,
+          "p95": 85.70000004768372
+        },
+        "settledMs": {
+          "median": 78.60000002384186,
+          "p95": 85.70000004768372
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 41.799999999813735,
+          "p95": 53.81000000005588
+        }
+      },
+      "maxTaskMs": 55,
+      "maxOverlapMs": 28.600000023841858,
+      "longTaskCount": 2,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "School|Files/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        28
+      ],
+      "orderSignatures": [
+        "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 46.10000002384186,
+          "p95": 90.80000001192093
+        },
+        "commandPromiseMs": {
+          "median": 4.199999988079071,
+          "p95": 36.10000002384186
+        },
+        "firstCardsMs": {
+          "median": 53.40000003576279,
+          "p95": 98.69999998807907
+        },
+        "viewportMs": {
+          "median": 53.40000003576279,
+          "p95": 98.69999998807907
+        },
+        "settledMs": {
+          "median": 53.40000003576279,
+          "p95": 98.69999998807907
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 42,
+          "p95": 91.17799999983981
+        }
+      },
+      "maxTaskMs": 87,
+      "maxOverlapMs": 36.10000002384186,
+      "longTaskCount": 1,
+      "renderCalls": [
+        1
+      ]
+    }
+  ],
+  "after": [
+    {
+      "scenario": "regular-search/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        2
+      ],
+      "orderSignatures": [
+        "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 61.200000047683716,
+          "p95": 98
+        },
+        "commandPromiseMs": {
+          "median": 11.600000023841858,
+          "p95": 30.30000001192093
+        },
+        "firstCardsMs": {
+          "median": 131.60000002384186,
+          "p95": 185.39999997615814
+        },
+        "viewportMs": {
+          "median": 131.60000002384186,
+          "p95": 185.39999997615814
+        },
+        "settledMs": {
+          "median": 131.60000002384186,
+          "p95": 185.39999997615814
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 41.79999999993015,
+          "p95": 58.5
+        }
+      },
+      "maxTaskMs": 61,
+      "maxOverlapMs": 29.5,
+      "longTaskCount": 1,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "regular-search/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        2
+      ],
+      "orderSignatures": [
+        "015d3362838e3c43b699342e6d9c8021d5e1fa3b487310f18277935aff79595d"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 49.90000003576279,
+          "p95": 53.60000002384186
+        },
+        "commandPromiseMs": {
+          "median": 6.5,
+          "p95": 7.400000035762787
+        },
+        "firstCardsMs": {
+          "median": 116.30000001192093,
+          "p95": 117.20000004768372
+        },
+        "viewportMs": {
+          "median": 116.30000001192093,
+          "p95": 117.20000004768372
+        },
+        "settledMs": {
+          "median": 116.30000001192093,
+          "p95": 117.20000004768372
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 33.29999999993015,
+          "p95": 41.699999999953434
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "regular-empty/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        6338
+      ],
+      "orderSignatures": [
+        "590725aa2f8e064e013b20d42b58ea6714b35edba4bef9e999f678b0874f6850"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 25.899999976158142,
+          "p95": 26
+        },
+        "commandPromiseMs": {
+          "median": 13.600000023841858,
+          "p95": 14.099999964237213
+        },
+        "firstCardsMs": {
+          "median": 286.19999998807907,
+          "p95": 292.60000002384186
+        },
+        "viewportMs": {
+          "median": 292.60000002384186,
+          "p95": 299.30000001192093
+        },
+        "settledMs": {
+          "median": 1772.8999999761581,
+          "p95": 1929.0999999642372
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 33.699999999953434,
+          "p95": 42.09999999997672
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "regular-empty/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        6338
+      ],
+      "orderSignatures": [
+        "590725aa2f8e064e013b20d42b58ea6714b35edba4bef9e999f678b0874f6850"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 24.399999976158142,
+          "p95": 24.400000035762787
+        },
+        "commandPromiseMs": {
+          "median": 11.399999976158142,
+          "p95": 12.800000011920929
+        },
+        "firstCardsMs": {
+          "median": 182.19999998807907,
+          "p95": 203.69999998807907
+        },
+        "viewportMs": {
+          "median": 182.19999998807907,
+          "p95": 203.69999998807907
+        },
+        "settledMs": {
+          "median": 1740.699999988079,
+          "p95": 1783.199999988079
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 41.59999999997672,
+          "p95": 41.70000000006985
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "House/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        0
+      ],
+      "orderSignatures": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 146.89999997615814,
+          "p95": 147
+        },
+        "commandPromiseMs": {
+          "median": 16.19999998807907,
+          "p95": 19.19999998807907
+        },
+        "firstCardsMs": {},
+        "viewportMs": {},
+        "settledMs": {
+          "median": 146.89999997615814,
+          "p95": 147
+        },
+        "emptyReadyMs": {
+          "median": 146.89999997615814,
+          "p95": 147
+        },
+        "maxFrameGapMs": {
+          "median": 116.20000000006985,
+          "p95": 116.69999999995343
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "House/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        0
+      ],
+      "orderSignatures": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 141.29999995231628,
+          "p95": 148
+        },
+        "commandPromiseMs": {
+          "median": 8.100000023841858,
+          "p95": 8.399999976158142
+        },
+        "firstCardsMs": {},
+        "viewportMs": {},
+        "settledMs": {
+          "median": 141.29999995231628,
+          "p95": 148
+        },
+        "emptyReadyMs": {
+          "median": 141.29999995231628,
+          "p95": 148
+        },
+        "maxFrameGapMs": {
+          "median": 116.59999999997672,
+          "p95": 125
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "School|Files/tab",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        28
+      ],
+      "orderSignatures": [
+        "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 47.60000002384186,
+          "p95": 50.799999952316284
+        },
+        "commandPromiseMs": {
+          "median": 14.5,
+          "p95": 17.5
+        },
+        "firstCardsMs": {
+          "median": 53.80000001192093,
+          "p95": 57.5
+        },
+        "viewportMs": {
+          "median": 53.80000001192093,
+          "p95": 57.5
+        },
+        "settledMs": {
+          "median": 53.80000001192093,
+          "p95": 57.5
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 25,
+          "p95": 25
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    },
+    {
+      "scenario": "School|Files/current",
+      "count": 3,
+      "invalid": 0,
+      "records": [
+        28
+      ],
+      "orderSignatures": [
+        "a4f4abc6aa73989b66240a967c0a56a6bc2aa30ff74f2cc50e9168b4be720c46"
+      ],
+      "metrics": {
+        "shellMs": {
+          "median": 48.59999996423721,
+          "p95": 58.10000002384186
+        },
+        "commandPromiseMs": {
+          "median": 7,
+          "p95": 14.199999988079071
+        },
+        "firstCardsMs": {
+          "median": 55.30000001192093,
+          "p95": 72.30000001192093
+        },
+        "viewportMs": {
+          "median": 55.30000001192093,
+          "p95": 72.30000001192093
+        },
+        "settledMs": {
+          "median": 55.30000001192093,
+          "p95": 72.30000001192093
+        },
+        "emptyReadyMs": {},
+        "maxFrameGapMs": {
+          "median": 33.40000000002328,
+          "p95": 33.40000000002328
+        }
+      },
+      "maxTaskMs": 0,
+      "maxOverlapMs": 0,
+      "longTaskCount": 0,
+      "renderCalls": [
+        1
+      ]
+    }
+  ],
+  "orderedCatalogParity": false
+}

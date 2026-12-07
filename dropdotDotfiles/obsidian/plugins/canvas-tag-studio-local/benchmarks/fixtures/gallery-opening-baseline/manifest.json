@@ -1,0 +1,12 @@
+{
+  "note": "Working-tree snapshots before the corresponding optimization, not Git HEAD. Compile module snapshots with their original source filenames so relative imports resolve to the project.",
+  "files": {
+    "CardGalleryView.js": "f224dfb595b1bcb5daf51e52221420eaa6d30d46608b6964eaa0f82cccadd2fc",
+    "query-language.js": "0175452eac99fe05401862cb4d6e11d999db0d679fdffc18da6582b0fc128e8f",
+    "gallery-layout.js": "685d00e62c7dc57c55268edf3b118a0d8ebb1dff8ad22bfd753c83855cf7312e",
+    "house-folder-sync-service.js": "741c949d21852845b91fcb9333fa6643eb2037317646c9523d48a28c5ff17a3f",
+    "saved-preview-gallery-commands.js": "66b7afff2ee75ed1710d67281a1e3af82609e6e6242778884c42e27c0cb54e76",
+    "gallery-virtualizer.js": "21d0feb52b5a98ac8e314c0bfafb75394f60776410e3abc2f96c1eec814491f2"
+  },
+  "originalBundleSha256": "e1e8f5e2b23c3c0efb37be5c170c36d6826e66a30c91c834cf614509d43696bc"
+}

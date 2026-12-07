@@ -1,0 +1,264 @@
+{
+  "main": {
+    "id": "a6f3b3160272192e",
+    "type": "split",
+    "children": [
+      {
+        "id": "6133805558b84888",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b2d24ebd2ad1a05e",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "acf3318e9ec75ada",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "ad7c2bc11f97f9d4",
+        "type": "leaf",
+        "state": {
+          "type": "file-explorer",
+          "state": {
+            "sortOrder": "alphabetical",
+            "autoReveal": false
+          },
+          "icon": "lucide-folder-closed",
+          "title": "Files"
+        }
+      },
+      {
+        "id": "c1d465798d291d3d",
+        "type": "leaf",
+        "state": {
+          "type": "search",
+          "state": {
+            "query": "",
+            "matchingCase": false,
+            "explainSearch": false,
+            "collapseAll": false,
+            "extraContext": false,
+            "sortOrder": "alphabetical"
+          },
+          "icon": "lucide-search",
+          "title": "Search"
+        }
+      },
+      {
+        "id": "57c37a359d6fe492",
+        "type": "leaf",
+        "state": {
+          "type": "bookmarks",
+          "state": {},
+          "icon": "lucide-bookmark",
+          "title": "Bookmarks"
+        }
+      },
+      {
+        "id": "6d2bafe0b204009b",
+        "type": "leaf",
+        "state": {
+          "type": "tag",
+          "state": {
+            "sortOrder": "frequency",
+            "useHierarchy": true,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-tags",
+          "title": "Tags"
+        }
+      },
+      {
+        "id": "540dce0fd05f3d99",
+        "type": "leaf",
+        "state": {
+          "type": "runjs-codelist-view",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "runjs-codelist-view"
+        }
+      },
+      {
+        "id": "f4349192f4ff24e6",
+        "type": "leaf",
+        "state": {
+          "type": "all-properties",
+          "state": {
+            "sortOrder": "frequency",
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-archive",
+          "title": "All properties"
+        }
+      }
+    ],
+    "currentTab": 0
+  },
+  "right": {
+    "id": "32a177466710246d",
+    "type": "mobile-drawer",
+    "children": [
+      {
+        "id": "ea0e6c8255e2e50e",
+        "type": "leaf",
+        "state": {
+          "type": "backlink",
+          "state": {
+            "file": "Storage/questions.md",
+            "collapseAll": true,
+            "extraContext": false,
+            "sortOrder": "alphabetical",
+            "showSearch": false,
+            "searchQuery": "",
+            "backlinkCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "lucide-ghost",
+          "title": "backlink"
+        }
+      },
+      {
+        "id": "e5b83cd5647cd857",
+        "type": "leaf",
+        "state": {
+          "type": "outgoing-link",
+          "state": {
+            "file": "Storage/geology.md",
+            "linksCollapsed": false,
+            "unlinkedCollapsed": true
+          },
+          "icon": "links-going-out",
+          "title": "Outgoing links"
+        }
+      },
+      {
+        "id": "147ead3d09ed777e",
+        "type": "leaf",
+        "state": {
+          "type": "outline",
+          "state": {
+            "file": "Ignore/Daily Notes/2025-12-05.md",
+            "followCursor": false,
+            "showSearch": false,
+            "searchQuery": ""
+          },
+          "icon": "lucide-list",
+          "title": "Outline"
+        }
+      },
+      {
+        "id": "4a00367d756f01cb",
+        "type": "leaf",
+        "state": {
+          "type": "Strange New Worlds",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "Strange New Worlds"
+        }
+      },
+      {
+        "id": "d7dfb413025f7d06",
+        "type": "leaf",
+        "state": {
+          "type": "pw.todo-list",
+          "state": {},
+          "icon": "lucide-ghost",
+          "title": "pw.todo-list"
+        }
+      },
+      {
+        "id": "318687e5288cae40",
+        "type": "leaf",
+        "state": {
+          "type": "calendar",
+          "state": {},
+          "icon": "calendar-with-checkmark",
+          "title": "Calendar"
+        }
+      }
+    ],
+    "currentTab": 5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "canvas-filter:Open Canvas Tag Studio": false,
+      "workspaces:Manage workspace layouts": false,
+      "audio-recorder:Start/stop recording": false,
+      "bases:Create new base": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "obsidian-plugin-update-tracker:Plugin Update Tracker": false,
+      "obsidian42-brat:BRAT": false,
+      "darlal-switcher-plus:Open in Headings Mode": false,
+      "darlal-switcher-plus:Open Symbols for the active editor": false,
+      "broken-links:View broken links": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-media-db-plugin:Add new Media DB entry": false,
+      "runjs:RunJS": false,
+      "pdf-plus:PDF++: Toggle auto-copy": false,
+      "pdf-plus:PDF++: Toggle auto-focus": false,
+      "pdf-plus:PDF++: Toggle auto-paste": false,
+      "note-mover-shortcut:NoteMover": false
+    }
+  },
+  "active": "b2d24ebd2ad1a05e",
+  "lastOpenFiles": [
+    "Ignore/Daily Notes/2025-12-21.md",
+    "Storage/toolsiLearnedforoptimization.md",
+    "Ignore/Daily Notes/2026-01-06.md",
+    "Ignore/Daily Notes/2026-01-07.md",
+    "Ignore/Daily Notes/2026-01-01.md",
+    "Ignore/Uni/rmp.md",
+    "Storage/dominos.md",
+    "Storage/modcuthair.canvas",
+    "Ignore/Uni/315database.canvas",
+    "cpp326.canvas",
+    "Storage/todo.md",
+    "modcuthair.canvas",
+    "hair.canvas",
+    "Storage/hair.md",
+    "Storage/attachments/myopia-1771643971521.png",
+    "Storage/attachments/myopia-1771644020552.png",
+    "Storage/attachments/myopia-1771644101870.png",
+    "Storage/attachments/myopia-1771643992827.png",
+    "Storage/attachments/myopia-1771644070615.png",
+    "Storage/attachments/IMG_3594.jpeg",
+    "attachments/Pasted image 20260212005734.png",
+    "attachments/Pasted image 20260212004346.png",
+    "attachments/Pasted image 20260212003952.png",
+    "attachments/Pasted image 20260212001759.png",
+    "Storage/test.md",
+    "Storage/He no clean his phone.md",
+    "Storage/cal.canvas",
+    "Storage/223class.md",
+    "Storage/220lab5.md",
+    "new.md",
+    "Storage/talkthingstotalkabout shit apps tommy abe.md",
+    "Storage/googlemeeting.md",
+    "Storage/adhd therapy, therapist.md",
+    "cpp.canvas",
+    "Storage/questions.md",
+    "3D Determinate.md",
+    "Storage/uniqlo.md",
+    "Storage/geology.md",
+    "Storage/thingstotalkabout shit apps.md"
+  ]
+}

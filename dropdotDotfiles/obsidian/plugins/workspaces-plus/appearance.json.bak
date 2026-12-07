@@ -1,0 +1,13 @@
+{
+  "cssTheme": "Mado Miniflow",
+  "enabledCssSnippets": [
+    "testcenter"
+  ],
+  "interfaceFontFamily": "PT Mono,JetBrains Mono",
+  "textFontFamily": "Brass Mono Code,BM Dohyeon",
+  "showRibbon": true,
+  "accentColor": "#c7ac4d",
+  "theme": "obsidian",
+  "nativeMenus": true,
+  "showViewHeader": true
+}

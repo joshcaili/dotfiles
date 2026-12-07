@@ -1,0 +1,86 @@
+{
+  "environment": "Installed Obsidian GraphPage, real Ladybug WASM in memory; no disk mount",
+  "records": 500,
+  "actions": [
+    {
+      "operation": "single create",
+      "gestureMs": 50.2,
+      "afterPaintMs": 60.2,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "create and connect",
+      "gestureMs": 48.4,
+      "afterPaintMs": 55.2,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "midpoint insertion",
+      "gestureMs": 47.1,
+      "afterPaintMs": 59.6,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "remove 20",
+      "gestureMs": 55.6,
+      "afterPaintMs": 64.3,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "subtree removal",
+      "gestureMs": 57.5,
+      "afterPaintMs": 64,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "clipboard paste",
+      "gestureMs": 46.9,
+      "afterPaintMs": 64.8,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "bulk add to 20 targets",
+      "gestureMs": 55.4,
+      "afterPaintMs": 63,
+      "commits": 1,
+      "projectionReads": 1,
+      "rebuilds": 1,
+      "historyActions": 1
+    },
+    {
+      "operation": "unchanged gesture",
+      "gestureMs": 1.4,
+      "afterPaintMs": 8.2,
+      "commits": 0,
+      "projectionReads": 0,
+      "rebuilds": 0,
+      "historyActions": 0
+    }
+  ],
+  "persistence": {
+    "checkpoints": 1,
+    "indexedDbSaves": 1,
+    "checkpointAfterFrame": true,
+    "reopenedFromIndexedDb": true,
+    "elapsedMs": 420
+  },
+  "userDatabaseUntouched": true
+}

@@ -1,0 +1,31 @@
+{
+  "name": "canvas-zoom-controller",
+  "version": "1.0.0",
+  "description": "Canvas Zoom Controller for Obsidian",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "check": "tsc --noEmit --skipLibCheck --target es2018 --moduleResolution node --esModuleInterop --module commonjs --lib DOM,ES2018 --noImplicitAny --strictNullChecks main.ts additive-selection.ts selection-geometry.ts native-marquee-scroll.ts",
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node --test tests/*.browser.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^16.11.29",
+    "@typescript-eslint/eslint-plugin": "5.29.0",
+    "@typescript-eslint/parser": "5.29.0",
+    "builtin-modules": "3.3.0",
+    "esbuild": "0.17.3",
+    "obsidian": "latest",
+    "tslib": "2.4.0",
+    "typescript": "4.7.4",
+    "jsdom": "^27.0.1"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.7.2",
+    "@codemirror/view": "^6.43.10"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "note": "Live vault, same source with original per-icon lookup versus index; fixed fixture clock. Collection and image geometry only; excludes React, packing, rendering and image decode.",
+  "identicalCards": true,
+  "samples": [
+    {
+      "mode": "before",
+      "trial": 0,
+      "reads": 108,
+      "readMs": 36.1000000089407,
+      "avatarCalls": 973,
+      "avatarMs": 845.2000000625849,
+      "records": 2026,
+      "catalogMs": 931.2000000029802,
+      "totalMs": 932.8000000119209,
+      "geometryMs": 1.6000000089406967
+    },
+    {
+      "mode": "before",
+      "trial": 1,
+      "reads": 108,
+      "readMs": 8.89999994635582,
+      "avatarCalls": 973,
+      "avatarMs": 863.3999999910593,
+      "records": 2026,
+      "catalogMs": 913.8000000119209,
+      "totalMs": 915.5,
+      "geometryMs": 1.699999988079071
+    },
+    {
+      "mode": "before",
+      "trial": 2,
+      "reads": 108,
+      "readMs": 8.099999994039536,
+      "avatarCalls": 973,
+      "avatarMs": 838.2999999523163,
+      "records": 2026,
+      "catalogMs": 886.7000000029802,
+      "totalMs": 888,
+      "geometryMs": 1.2999999970197678
+    },
+    {
+      "mode": "after",
+      "trial": 0,
+      "reads": 108,
+      "readMs": 6.799999982118607,
+      "avatarCalls": 0,
+      "avatarMs": 0,
+      "records": 2026,
+      "catalogMs": 50,
+      "totalMs": 52.400000005960464,
+      "geometryMs": 2.4000000059604645
+    },
+    {
+      "mode": "after",
+      "trial": 1,
+      "reads": 108,
+      "readMs": 6.399999991059303,
+      "avatarCalls": 0,
+      "avatarMs": 0,
+      "records": 2026,
+      "catalogMs": 48.400000005960464,
+      "totalMs": 50,
+      "geometryMs": 1.5999999940395355
+    },
+    {
+      "mode": "after",
+      "trial": 2,
+      "reads": 108,
+      "readMs": 6.899999961256981,
+      "avatarCalls": 0,
+      "avatarMs": 0,
+      "records": 2026,
+      "catalogMs": 45.900000005960464,
+      "totalMs": 47.5,
+      "geometryMs": 1.5999999940395355
+    }
+  ],
+  "medians": {
+    "before": {
+      "totalMs": 915.5,
+      "catalogMs": 913.8000000119209,
+      "geometryMs": 1.6000000089406967
+    },
+    "after": {
+      "totalMs": 50,
+      "catalogMs": 48.400000005960464,
+      "geometryMs": 1.5999999940395355
+    }
+  }
+}

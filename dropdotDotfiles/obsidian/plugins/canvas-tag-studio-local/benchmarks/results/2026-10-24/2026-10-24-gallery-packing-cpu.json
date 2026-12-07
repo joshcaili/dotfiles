@@ -1,0 +1,45 @@
+{
+  "note": "Node CPU timings on captured live gallery sizes; exact rectangle parity asserted.",
+  "samples": [
+    {
+      "mode": "before",
+      "trial": 0,
+      "ms": 284.809333
+    },
+    {
+      "mode": "after",
+      "trial": 0,
+      "ms": 262.599833
+    },
+    {
+      "mode": "before",
+      "trial": 1,
+      "ms": 280.45795799999996
+    },
+    {
+      "mode": "after",
+      "trial": 1,
+      "ms": 223.42508299999997
+    },
+    {
+      "mode": "before",
+      "trial": 2,
+      "ms": 266.97683400000005
+    },
+    {
+      "mode": "after",
+      "trial": 2,
+      "ms": 217.0115830000002
+    },
+    {
+      "mode": "before",
+      "trial": 3,
+      "ms": 259.15033400000016
+    },
+    {
+      "mode": "after",
+      "trial": 3,
+      "ms": 195.58295799999996
+    }
+  ]
+}

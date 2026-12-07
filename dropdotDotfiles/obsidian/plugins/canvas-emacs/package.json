@@ -1,0 +1,24 @@
+{
+  "name": "canvas-emacs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "scripts": {
+    "build:plugin": "node build-plugin.cjs",
+    "build": "node browser/build.cjs && node build-plugin.cjs .",
+    "setup": "npm run build",
+    "test": "node --test tests/*.test.cjs",
+    "test:display": "emacs --batch -Q -l tests/browser-display-test.el -f ert-run-tests-batch-and-exit",
+    "test:layout": "node browser/chrome-smoke.cjs",
+    "test:browser": "node browser/smoke.cjs",
+    "test:windowless": "node browser/windowless-smoke.cjs",
+    "test:long-document": "node browser/long-document-smoke.cjs"
+  },
+  "dependencies": {
+    "ws": "8.18.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "jsdom": "27.0.1"
+  }
+}

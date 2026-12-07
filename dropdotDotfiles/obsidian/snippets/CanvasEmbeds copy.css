@@ -1,0 +1,24 @@
+/* Give embedded notes inside Canvas text cards a visible frame */
+.canvas-node .markdown-embed,
+.canvas-node .internal-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  padding: 8px 10px;
+  margin: 4px 0;
+}
+
+/* Remove the extra default spacing around the embedded content */
+.canvas-node .markdown-embed-content {
+  padding: 0;
+}
+
+/* Red accent for embedded notes, including Canvas editing mode */
+.canvas-node .internal-embed.markdown-embed,
+.mod-inside-iframe .internal-embed.markdown-embed,
+.canvas-node .ac-card-embed,
+.mod-inside-iframe .ac-card-embed {
+  border-left: 3px solid #ff0000 !important;
+  border-inline-start: 3px solid #ff0000 !important;
+}

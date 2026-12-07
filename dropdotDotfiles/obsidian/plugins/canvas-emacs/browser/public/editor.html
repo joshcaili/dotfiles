@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emacs browser display</title><style>
+html,body { margin:0; width:100%; height:100%; overflow:hidden; }
+#screen { height:100%; display:flex; flex-direction:column; }
+#document { flex:1; overflow:auto; margin:0; padding:8px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:normal; cursor:text; }
+#document:focus { outline:none; }
+.buffer-line { display:flex; align-items:baseline; width:100%; }
+.line-number { flex:none; text-align:right; padding-right:.8ch; user-select:none; }
+.buffer-line-text { flex:1; min-width:0; position:relative; white-space:pre-wrap; }
+.emacs-image { vertical-align:middle; object-fit:contain; }
+.table-line { white-space:pre; overflow-wrap:normal; }
+#headerline,#modeline,#search,#echo,#minibuffer { flex:none; white-space:pre-wrap; padding:3px 8px; font:13px monospace; }
+#modeline { display:flex; justify-content:space-between; gap:8px; }
+#modeline-left { overflow:hidden; white-space:pre; flex:1; }
+#modeline-right { white-space:pre; flex:none; }
+#minibuffer { max-height:45%; overflow:auto; }
+#minibuffer-count { float:right; }
+[hidden] { display:none!important; }
+.caret { position:absolute; display:block; pointer-events:none; width:0; height:0; background:var(--caret-color,currentColor); }
+.caret.block { border:0; }
+.caret.box { background:var(--caret-color,currentColor); }
+.caret.hollow { background:transparent; outline:1px solid var(--caret-color,currentColor); color:transparent; }
+.caret.hbar { color:transparent; }
+#minibuffer-input { position:relative; }
+.selected { background:var(--region-background,Highlight)!important; color:var(--region-color,HighlightText)!important; }
+textarea { position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; pointer-events:none; }
+</style></head><body><div id="screen"><div id="headerline" hidden></div><div id="document" tabindex="0" aria-label="Emacs buffer"></div><div id="modeline" aria-label="Emacs mode line"><span id="modeline-left"></span><span id="modeline-right"></span></div><div id="search" aria-label="Emacs search" hidden></div><div id="echo" role="status">Starting Emacs browser display…</div><div id="minibuffer" aria-label="Emacs minibuffer" hidden><span id="minibuffer-count"></span><div id="minibuffer-input"></div><div id="minibuffer-candidates" aria-label="Completion candidates"></div></div></div><textarea aria-label="Emacs keyboard input" autocapitalize="off" spellcheck="false"></textarea><script type="module" src="/editor.js"></script></body></html>

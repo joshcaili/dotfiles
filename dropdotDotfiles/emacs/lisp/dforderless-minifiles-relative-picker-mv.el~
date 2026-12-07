@@ -1,0 +1,634 @@
+;;; dforderless-minifiles-relative-picker-mv.el --- Single-pane fd move picker -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;; A minibuffer filter over one minifiles buffer.  Only displayed rows enter
+;; the edit baseline: an fd filter can never imply filesystem deletion.
+;; Marks use absolute paths and survive filtering.  Writes leave the filter
+;; minibuffer before running the existing minifiles transaction machinery.
+
+;;; Code:
+(require 'cl-lib)
+(require 'minifiles)
+(require 'orderless)
+(require 'subr-x)
+
+(declare-function dforderlessmv--relative-root "dforderless" ())
+(declare-function evil-define-key* "evil-core" (state keymap key def &rest bindings))
+(declare-function evil-exit-visual-state "evil-states" ())
+
+(defgroup dforderless-minifiles-relative-picker-mv nil
+  "Single-pane recursive file operations." :group 'minifiles)
+(defcustom dforderless-minifiles-relative-picker-mv-debounce 0.15
+  "Idle seconds before refreshing the fd results." :type 'number)
+
+(cl-defstruct (dfm--state (:constructor dfm--state-create))
+  root session buffer window minibuffer process timer (generation 0)
+  (stage 'source) (query "") (source-query "") source-point sources
+  marks entries candidates error focus-results reading closing ready loaded)
+(defvar-local dfm--state nil)
+(defvar-local dfm--rendered-stage nil
+  "Picker stage currently represented by this results buffer.")
+(defvar dfm--current nil "Dynamically bound picker while its command is running.")
+
+(defun dfm--session-state (session)
+  (plist-get (minifiles--session-adapter session) :state))
+
+(defun dfm--header ()
+  (format " %s below %s | %d marked%s%s | m/u/U marks  RET move  = save  q quit"
+          (if (eq (dfm--state-stage dfm--state) 'source) "Sources" "Destination")
+          (abbreviate-file-name (dfm--state-root dfm--state))
+          (hash-table-count (dfm--state-marks dfm--state))
+          (if (buffer-modified-p) " | EDITS: filter paused" "")
+          (if (dfm--state-error dfm--state)
+              (concat " | " (dfm--state-error dfm--state)) "")))
+
+(defun dfm--show (session)
+  (let ((state (dfm--session-state session)))
+    (when (and (window-live-p (dfm--state-window state))
+               (buffer-live-p (dfm--state-buffer state)))
+      (set-window-buffer (dfm--state-window state) (dfm--state-buffer state)))))
+
+(defun dfm--report (session buffer)
+  (let ((state (dfm--session-state session)))
+    (with-current-buffer buffer
+      (setq-local minifiles--session session dfm--state state)
+      (local-set-key (kbd "q") (lambda () (interactive) (dfm--show minifiles--session))))
+    (set-window-buffer (dfm--state-window state) buffer)))
+
+(defun dfm--cancel-scan (state)
+  (cl-incf (dfm--state-generation state))
+  (when (timerp (dfm--state-timer state)) (cancel-timer (dfm--state-timer state)))
+  (setf (dfm--state-timer state) nil)
+  (when-let ((process (dfm--state-process state)))
+    (set-process-sentinel process #'ignore)
+    (when (process-live-p process) (delete-process process))
+    (dolist (buffer (list (process-buffer process) (process-get process 'stderr)))
+      (when (buffer-live-p buffer) (kill-buffer buffer))))
+  (setf (dfm--state-process state) nil))
+
+(defun dfm--dirty-p (state)
+  (or (minifiles--session-failure (dfm--state-session state))
+      (and (buffer-live-p (dfm--state-buffer state))
+           (buffer-modified-p (dfm--state-buffer state)))))
+
+(defun dfm--decorate ()
+  (when dfm--state
+    (let ((inhibit-modification-hooks t))
+      (with-silent-modifications
+        (remove-overlays (point-min) (point-max) 'dfm-decoration t)
+        (save-excursion
+          (goto-char (point-min))
+          (while (< (point) (point-max))
+            (pcase-let* ((`(,id ,name ,start) (minifiles--line))
+                         (entry (gethash id (minifiles--session-baseline minifiles--session)))
+                         (prefix (or (file-name-directory name) "")))
+              (when entry
+                (let ((mark (make-overlay (line-beginning-position) (line-beginning-position))))
+                  (overlay-put mark 'dfm-decoration t)
+                  (overlay-put mark 'before-string
+                               (propertize (if (gethash (minifiles--entry-path entry)
+                                                        (dfm--state-marks dfm--state)) "* " "  ")
+                                           'face 'dired-mark)))
+                (let ((ov (make-overlay start (+ start (length prefix)))))
+                  (overlay-put ov 'dfm-decoration t)
+                  (overlay-put ov 'face 'shadow))))
+            (forward-line 1)))))))
+
+(defun dfm--highlight (regexps case-fold)
+  (let ((case-fold-search case-fold))
+    (save-excursion
+      (dolist (regexp regexps)
+        (goto-char (point-min))
+        (while (< (point) (point-max))
+          (goto-char (nth 2 (minifiles--line)))
+          (let ((end (line-end-position)))
+            (while (and (< (point) end) (re-search-forward regexp end t))
+              (if (= (match-beginning 0) (match-end 0))
+                  (forward-char 1)
+                (let ((ov (make-overlay (match-beginning 0) (match-end 0))))
+                  (overlay-put ov 'dfm-decoration t)
+                  (overlay-put ov 'face 'match)))))
+          (forward-line 1))))))
+
+(defun dfm--matches-p (name regexps case-fold)
+  (let ((case-fold-search case-fold))
+    (cl-every (lambda (regexp) (string-match-p regexp name)) regexps)))
+
+(defun dfm--destination-p (state path)
+  (and (file-directory-p path)
+       (or (equal (file-truename path)
+                  (file-truename (directory-file-name (dfm--state-root state))))
+           (file-in-directory-p path (dfm--state-root state)))
+       (cl-every
+        (lambda (entry)
+          (let ((source (minifiles--entry-path entry)))
+            (not (and (file-directory-p source)
+                      (or (equal (file-truename source) (file-truename path))
+                          (file-in-directory-p path source))))))
+        (dfm--state-sources state))))
+
+(defun dfm--selected-path (state)
+  "Return the identified row at STATE's visible results cursor.
+The buffer's own point can differ while the minibuffer is selected, and
+`read-from-minibuffer' can restore it on exit.  Never use it as a fallback
+when the results window displays this buffer."
+  (with-current-buffer (dfm--state-buffer state)
+    (save-excursion
+      (let ((window (dfm--state-window state)))
+        (when (and (window-live-p window)
+                   (eq (window-buffer window) (current-buffer)))
+          (goto-char (window-point window))))
+      (when-let ((entry (gethash (car (minifiles--line))
+                                (minifiles--session-baseline (dfm--state-session state)))))
+        (minifiles--entry-path entry)))))
+
+(defun dfm--render (state candidates regexps case-fold)
+  "Replace only a clean view, taking a baseline of the displayed candidates."
+  (when (and (buffer-live-p (dfm--state-buffer state)) (not (dfm--dirty-p state)))
+    (with-current-buffer (dfm--state-buffer state)
+      (let ((reset-view nil))
+       (let* ((inhibit-read-only t) (inhibit-modification-hooks t)
+             (buffer-undo-list t)
+             (old-path (or (and (eq (dfm--state-stage state) 'source)
+                                (dfm--state-source-point state))
+                           (and (eq dfm--rendered-stage (dfm--state-stage state))
+                                (dfm--selected-path state))))
+             (baseline (minifiles--session-baseline minifiles--session))
+             (root (dfm--state-root state)))
+        (erase-buffer)
+        (clrhash baseline)
+        (dolist (path candidates)
+          (let ((name (if (equal path (directory-file-name root)) "./"
+                        (file-relative-name path root))))
+            (when (and (dfm--matches-p name regexps case-fold)
+                       (or (eq (dfm--state-stage state) 'source)
+                           (dfm--destination-p state path)))
+              (let ((entry (or (gethash path (dfm--state-entries state))
+                               (let ((new (minifiles--entry-create
+                                           :id (cl-incf minifiles--next-id) :path path
+                                           :kind (minifiles--kind path)
+                                           :signature (minifiles--signature path))))
+                                 (puthash path new (dfm--state-entries state)) new))))
+                (puthash (minifiles--entry-id entry) entry baseline)
+                (insert (format "/%d %s\n" (minifiles--entry-id entry) name))))))
+        (goto-char (point-min))
+        ;; The old source row is not a destination selection.  A failed
+        ;; lookup also leaves point at EOB, so explicitly fall back to row 1.
+        (unless (and old-path (minifiles--select-entry (current-buffer) old-path))
+          (goto-char (point-min))
+          (setq reset-view t))
+        (setq dfm--rendered-stage (dfm--state-stage state))
+        (set-buffer-modified-p nil))
+      (setf (dfm--state-ready state) t)
+      (when (eq (dfm--state-stage state) 'source)
+        (setf (dfm--state-source-point state) nil))
+      (setq buffer-undo-list nil)
+      (minifiles--decorate)
+      (dfm--decorate)
+      (dfm--highlight regexps case-fold)
+      (minifiles--constrain-point)
+      (when (and (window-live-p (dfm--state-window state))
+                 (eq (window-buffer (dfm--state-window state)) (current-buffer)))
+        (set-window-point (dfm--state-window state) (point))
+        (when reset-view
+          (set-window-start (dfm--state-window state) (point-min))))
+      (force-mode-line-update)))))
+
+(defun dfm--filter-current (state)
+  "Filter the completed fd snapshot using the latest minibuffer input."
+  (setf (dfm--state-timer state) nil)
+  (when (and (dfm--state-loaded state) (not (dfm--state-closing state))
+             (not (dfm--dirty-p state)))
+    (condition-case err
+        (let* ((regexps (cdr (orderless-compile (dfm--state-query state))))
+               (case-fold (cl-every (lambda (regexp) (isearch-no-upper-case-p regexp t)) regexps)))
+          (setf (dfm--state-error state) nil)
+          (dfm--render state (dfm--state-candidates state) regexps case-fold))
+      (error (setf (dfm--state-ready state) nil
+                   (dfm--state-error state) (error-message-string err)))))
+  (force-mode-line-update t))
+
+(defun dfm--scan-done (state generation _regexps _case-fold process)
+  (unwind-protect
+      (when (and (= generation (dfm--state-generation state))
+                 (not (dfm--state-closing state))
+                 (buffer-live-p (dfm--state-buffer state)))
+        (if (/= (process-exit-status process) 0)
+            (setf (dfm--state-error state)
+                  (with-current-buffer (process-get process 'stderr)
+                    (string-trim (buffer-string))))
+          (let* ((root (dfm--state-root state))
+                 (names (with-current-buffer (process-buffer process)
+                          (split-string (buffer-string) "\0" t)))
+                 (unsupported (cl-some (lambda (name) (string-match-p "[\n\r]" name)) names))
+                 (paths (mapcar (lambda (name) (directory-file-name
+                                                (expand-file-name (concat root name))))
+                                (cl-remove-if (lambda (name) (string-match-p "[\n\r]" name)) names))))
+            (when (eq (dfm--state-stage state) 'destination)
+              (push (directory-file-name root) paths))
+            (setq paths (sort (delete-dups paths) #'string-lessp))
+            (setf (dfm--state-candidates state) paths
+                  (dfm--state-loaded state) t)
+            ;; Input can change during enumeration.  Never render the query
+            ;; captured when the process started, or restart fd for typing.
+            (dfm--filter-current state)
+            (when unsupported
+              (setf (dfm--state-error state) "Skipped newline-containing paths"))))
+        (setf (dfm--state-process state) nil)
+        (force-mode-line-update t))
+    (dolist (buffer (list (process-buffer process) (process-get process 'stderr)))
+      (when (buffer-live-p buffer) (kill-buffer buffer)))))
+
+(defun dfm--scan (state)
+  (dfm--cancel-scan state)
+  (unless (or (dfm--dirty-p state) (dfm--state-closing state))
+    (setf (dfm--state-ready state) nil (dfm--state-loaded state) nil)
+    (condition-case err
+        (let* ((generation (dfm--state-generation state))
+               (default-directory (dfm--state-root state))
+               (output (generate-new-buffer " *minifiles fd output*"))
+               (stderr (generate-new-buffer " *minifiles fd stderr*")))
+          (setf (dfm--state-error state) nil)
+          (condition-case process-error
+              (let ((process
+                     (make-process
+                      :name "minifiles-fd" :buffer output :stderr stderr :noquery t
+                      :connection-type 'pipe :coding 'utf-8-unix
+                      :command (append (list "fd" "--color=never" "--print0" "--type=directory")
+                                       (when (eq (dfm--state-stage state) 'source) '("--type=file"))
+                                       '("." "."))
+                      :sentinel (lambda (proc _event)
+                                  (when (memq (process-status proc) '(exit signal))
+                                    (dfm--scan-done state generation nil nil proc))))))
+                (process-put process 'stderr stderr)
+                (setf (dfm--state-process state) process))
+            (error (kill-buffer output) (kill-buffer stderr)
+                   (signal (car process-error) (cdr process-error)))))
+      (error (setf (dfm--state-error state) (error-message-string err)))))
+  (force-mode-line-update t))
+
+(defun dfm--query-changed (&rest _)
+  (when (and dfm--state (minibufferp))
+    (let ((query (minibuffer-contents-no-properties)))
+      (unless (equal query (dfm--state-query dfm--state))
+        (setf (dfm--state-query dfm--state) query)
+        (when (timerp (dfm--state-timer dfm--state))
+          (cancel-timer (dfm--state-timer dfm--state)))
+        (unless (dfm--dirty-p dfm--state)
+          (setf (dfm--state-ready dfm--state) nil
+                (dfm--state-timer dfm--state)
+                (run-with-timer dforderless-minifiles-relative-picker-mv-debounce
+                                nil #'dfm--filter-current dfm--state)))))))
+
+(defun dfm--query-exit ()
+  "Detach query observers before Emacs clears the minibuffer."
+  (remove-hook 'after-change-functions #'dfm--query-changed t)
+  (remove-hook 'post-command-hook #'dfm--query-changed t))
+
+(defun dfm--before-change (beg end)
+  "Protect identities/prefixes, allowing deletion of complete rows."
+  (when (and dfm--state (not undo-in-progress))
+    (when (eq (dfm--state-stage dfm--state) 'destination)
+      (user-error "Destination results are read-only"))
+    (unless (and (< beg end)
+                 (save-excursion (goto-char beg) (bolp))
+                 (save-excursion (goto-char end) (or (bolp) (eobp))))
+      (save-excursion
+        (goto-char beg)
+        (let* ((line (minifiles--line))
+               (entry (gethash (car line) (minifiles--session-baseline minifiles--session)))
+               (prefix (and entry (file-name-directory
+                                  (file-relative-name (minifiles--entry-path entry) default-directory))))
+               (start (+ (nth 2 line) (length prefix))))
+          (unless (and entry (>= beg start) (<= end (line-end-position)))
+            (user-error "Edit only the basename, or delete complete rows")))))))
+
+(defun dfm--edited (&rest _)
+  (when dfm--state
+    (dfm--cancel-scan dfm--state)
+    (dfm--decorate)
+    (force-mode-line-update)))
+
+(defun dfm--operations (session)
+  "Validate basename-only desired rows against the visible baseline."
+  (let ((state (dfm--session-state session)) (seen (make-hash-table :test 'eql)) operations)
+    (with-current-buffer (dfm--state-buffer state)
+      (save-excursion
+        (goto-char (point-min))
+        (while (< (point) (point-max))
+          (pcase-let* ((`(,id ,name ,_) (minifiles--line))
+                       (entry (gethash id (minifiles--session-baseline session))))
+            (unless (and (null id) (string-empty-p name))
+              (unless entry (user-error "Creation and pasted copies are not supported"))
+              (when (gethash id seen) (user-error "Duplicate entry: copying is not supported"))
+              (puthash id t seen)
+              (let* ((source (minifiles--entry-path entry))
+                     (original (file-relative-name source (dfm--state-root state)))
+                     (destination (minifiles--name-path name (dfm--state-root state))))
+                (unless (and (equal (file-name-directory name) (file-name-directory original))
+                             (not (string-suffix-p "/" name)))
+                  (user-error "Only basenames are editable; use RET to move entries"))
+                (unless (equal source destination)
+                  (push (minifiles--operation-create :kind 'move :source source
+                                                    :destination destination :entry entry) operations)))))
+          (forward-line 1))))
+    (maphash (lambda (id entry)
+               (unless (gethash id seen)
+                 (push (minifiles--operation-create :kind 'delete
+                                                   :source (minifiles--entry-path entry) :entry entry)
+                       operations)))
+             (minifiles--session-baseline session))
+    operations))
+
+(defun dfm--mark (mark)
+  (unless (eq (dfm--state-stage dfm--state) 'source) (user-error "Mark sources, not destinations"))
+  (let* ((visual (bound-and-true-p evil-visual-state-minor-mode))
+         (range (when visual (evil-visual-refresh) (evil-visual-range)))
+         (beg (cond (range (car range)) ((use-region-p) (region-beginning))
+                    (t (line-beginning-position))))
+         (end (if (or range (use-region-p))
+                  (save-excursion
+                    (goto-char (if range (cadr range) (region-end)))
+                    (if (and (bolp) (> (point) beg)) (1- (point)) (point)))
+                (line-end-position))))
+    (save-excursion
+      (goto-char beg)
+      (beginning-of-line)
+      (while (and (< (point) (point-max)) (<= (point) end))
+        (when-let ((path (minifiles--current-path)))
+          (if mark (puthash path t (dfm--state-marks dfm--state))
+            (remhash path (dfm--state-marks dfm--state))))
+        (forward-line 1)))
+    (when visual (evil-exit-visual-state))
+    (deactivate-mark)
+    (forward-line 1)
+    (minifiles--constrain-point)
+    (dfm--decorate)
+    (force-mode-line-update)))
+(defun dfm-mark () (interactive) (dfm--mark t))
+(defun dfm-unmark () (interactive) (dfm--mark nil))
+(defun dfm-unmark-all ()
+  (interactive)
+  (clrhash (dfm--state-marks dfm--state)) (dfm--decorate) (force-mode-line-update))
+
+(defun dfm-toggle-focus ()
+  (interactive)
+  (let* ((state (or dfm--state dfm--current))
+         (in-query (minibufferp)))
+    (setf (dfm--state-focus-results state) in-query)
+    (if in-query
+        (select-window (dfm--state-window state))
+      (when (active-minibuffer-window) (select-window (active-minibuffer-window))))))
+
+(defun dfm--event (action)
+  (let ((state (or dfm--state dfm--current)))
+    (unless (and state (dfm--state-reading state)) (user-error "Picker filter is not active"))
+    ;; Freeze the visible selection before minibuffer teardown restores point.
+    (throw 'dfm-event (if (eq action 'accept)
+                          (cons action (dfm--selected-path state))
+                        action))))
+(defun dfm-accept () (interactive) (dfm--event 'accept))
+(defun dfm-back () (interactive) (dfm--event 'back))
+(defun dfm-save () (interactive) (dfm--event 'save))
+(defun dfm-quit () (interactive) (dfm--event 'quit))
+(defun dfm-discard () (interactive) (dfm--event 'discard))
+(defun dfm-recover () (interactive) (dfm--event 'recover))
+(defun dfm-insert-basename (count)
+  (interactive "p")
+  (pcase-let ((`(,_ ,name ,start) (minifiles--line)))
+    (goto-char (+ start (length (file-name-directory name))))
+    (evil-insert count)))
+
+(defvar dfm-results-mode-map
+  (let ((map (make-sparse-keymap)))
+    (dolist (binding '(("m" . dfm-mark) ("u" . dfm-unmark) ("U" . dfm-unmark-all)
+                       ("RET" . dfm-accept) ("C-c C-c" . dfm-accept)
+                       ("C-c C-b" . dfm-back) ("<backtab>" . dfm-toggle-focus)
+                       ("S-TAB" . dfm-toggle-focus) ("C-x C-s" . minifiles-synchronize)
+                       ("=" . minifiles-synchronize) ("q" . minifiles-close)
+                       ("C-c C-k" . minifiles-close) ("C-c C-r" . dfm-discard)
+                       ("C-c C-f" . dfm-recover)))
+      (define-key map (kbd (car binding)) (cdr binding)))
+    map))
+
+(define-derived-mode dfm-results-mode minifiles-mode "Minifiles fd"
+  "One editable recursive result list, with Dired-like marks."
+  ;; This mode intentionally has no navigation/preview/column bindings.
+  (set-keymap-parent dfm-results-mode-map nil)
+  (remove-hook 'post-command-hook #'minifiles--post-command t)
+  (add-hook 'post-command-hook #'minifiles--constrain-point nil t)
+  (add-hook 'before-change-functions #'dfm--before-change nil t)
+  (add-hook 'after-change-functions #'dfm--edited nil t)
+  (setq-local header-line-format '(:eval (dfm--header))))
+
+(with-eval-after-load 'evil
+  (evil-set-initial-state 'dfm-results-mode 'normal)
+  (evil-define-key* '(normal motion) dfm-results-mode-map
+    "m" #'dfm-mark "u" #'dfm-unmark "U" #'dfm-unmark-all
+    "=" #'minifiles-synchronize "q" #'minifiles-close
+    "I" #'dfm-insert-basename
+    (kbd "RET") #'dfm-accept (kbd "C-c C-c") #'dfm-accept
+    (kbd "<backtab>") #'dfm-toggle-focus (kbd "S-TAB") #'dfm-toggle-focus)
+  (evil-define-key* 'visual dfm-results-mode-map "m" #'dfm-mark "u" #'dfm-unmark)
+  (evil-define-key* 'insert dfm-results-mode-map
+    (kbd "<backtab>") #'dfm-toggle-focus (kbd "S-TAB") #'dfm-toggle-focus))
+
+(defvar dfm-query-map
+  (let ((map (make-sparse-keymap)))
+    (set-keymap-parent map minibuffer-local-map)
+    (dolist (binding '(("RET" . dfm-accept) ("C-c C-c" . dfm-accept)
+                       ("C-c C-b" . dfm-back) ("<backtab>" . dfm-toggle-focus)
+                       ("S-TAB" . dfm-toggle-focus)))
+      (define-key map (kbd (car binding)) (cdr binding)))
+    map))
+
+(defun dfm--read-event (state)
+  (setf (dfm--state-reading state) t)
+  (unwind-protect
+      (condition-case nil
+          (catch 'dfm-event
+            (minibuffer-with-setup-hook
+                (lambda ()
+                  (setq-local dfm--state state)
+                  (setf (dfm--state-minibuffer state) (current-buffer))
+                  (add-hook 'after-change-functions #'dfm--query-changed nil t)
+                  ;; Some input commands inhibit modification hooks.  Observe
+                  ;; their final text as well, without re-scheduling unchanged input.
+                  (add-hook 'post-command-hook #'dfm--query-changed nil t)
+                  (add-hook 'minibuffer-exit-hook #'dfm--query-exit nil t)
+                  (when (dfm--state-focus-results state)
+                    (select-window (dfm--state-window state))))
+              (read-from-minibuffer
+               (if (eq (dfm--state-stage state) 'source) "Move sources: " "Move to directory: ")
+               (dfm--state-query state) dfm-query-map))
+            (cons 'accept (dfm--selected-path state)))
+        (quit 'quit))
+    (setf (dfm--state-reading state) nil (dfm--state-minibuffer state) nil)))
+
+(defun dfm--sources (state &optional selected-path)
+  (let* ((paths (or (hash-table-keys (dfm--state-marks state))
+                    (when-let ((path (or selected-path (dfm--selected-path state))))
+                      (list path))))
+         (entries (mapcar (lambda (path)
+                            (or (gethash path (dfm--state-entries state))
+                                (user-error "Marked source no longer exists: %s" path))) paths)))
+    (unless entries (user-error "No source selected"))
+    (cl-remove-if
+     (lambda (entry)
+       (cl-some (lambda (other)
+                  (and (not (eq entry other))
+                       (eq (minifiles--entry-kind other) 'directory)
+                       (file-in-directory-p (minifiles--entry-path entry)
+                                            (minifiles--entry-path other)))) entries)) entries)))
+
+(defun dfm--move-operations (state destination)
+  (unless (dfm--destination-p state destination) (user-error "Invalid destination"))
+  (let (operations)
+    (dolist (entry (dfm--state-sources state))
+      (let* ((source (minifiles--entry-path entry))
+             (target (concat (file-name-as-directory destination) (file-name-nondirectory source))))
+        (unless (equal source target)
+          (push (minifiles--operation-create :kind 'move :source source :destination target :entry entry)
+                operations))))
+    (minifiles--validate operations)))
+
+(defun dfm--refresh (session &optional _operations)
+  (let ((state (dfm--session-state session)))
+    (with-current-buffer (dfm--state-buffer state) (set-buffer-modified-p nil))
+    ;; Hidden marked entries must retain identities after an explicit refresh.
+    (maphash (lambda (path entry)
+               (if (not (minifiles--exists-p path))
+                   (remhash path (dfm--state-entries state))
+                 (setf (minifiles--entry-signature entry) (minifiles--signature path)
+                       (minifiles--entry-kind entry) (minifiles--kind path))))
+             (dfm--state-entries state))
+    (maphash (lambda (path _) (unless (minifiles--exists-p path)
+                              (remhash path (dfm--state-marks state))))
+             (dfm--state-marks state))
+    (dfm--scan state)
+    (dfm--show session)))
+
+(defun dfm--apply (state operations)
+  "Use the same validated, confirmed transaction boundary as minifiles."
+  (let ((session (dfm--state-session state)) completed)
+    (dfm--cancel-scan state)
+    (when (minifiles--session-failure session)
+      (user-error "Inspect *minifiles recovery*, then use C-c C-f to recover"))
+    (minifiles--validate operations)
+    (when (and operations (minifiles--confirm session operations))
+      (minifiles--validate operations)
+      (condition-case err
+          ;; Track successful primitives for the existing recovery journal,
+          ;; while preserving the House advice around the batch executor.
+          (let ((execute (symbol-function 'minifiles--execute-one)))
+            (cl-letf (((symbol-function 'minifiles--execute-one)
+                       (lambda (op) (prog1 (funcall execute op) (push op completed)))))
+              (minifiles--apply-operations operations)))
+        (error
+         (minifiles--record-failure session operations completed err)
+         (signal (car err) (cdr err)))))
+    (dfm--refresh session)))
+
+(defun dfm--return-source (state)
+  (setf (dfm--state-stage state) 'source
+        (dfm--state-focus-results state) nil
+        (dfm--state-query state) (dfm--state-source-query state))
+  (dfm--scan state))
+
+(defun dfm--resolve-edits (state)
+  (if (not (dfm--dirty-p state)) t
+    (pcase (read-char-choice "Pending edits: [s]ave, [d]iscard, [c]ancel: " '(?s ?d ?c))
+      (?s (dfm--apply state (dfm--operations (dfm--state-session state))) t)
+      (?d (when (minifiles--session-failure (dfm--state-session state))
+            (user-error "Use recovery before continuing"))
+          (dfm--refresh (dfm--state-session state)) t)
+      (_ nil))))
+
+(defun dfm--make (root window)
+  (let* ((session (minifiles--new-session root window))
+         (buffer (generate-new-buffer "*minifiles fd results*"))
+         (state (dfm--state-create :root (minifiles--directory root) :session session
+                                  :buffer buffer :window window
+                                  :marks (make-hash-table :test 'equal)
+                                  :entries (make-hash-table :test 'equal))))
+    (setf (minifiles--session-adapter session)
+          (list :state state :show #'dfm--show :refresh #'dfm--refresh
+                :operations #'dfm--operations :report #'dfm--report
+                :synchronize #'dfm-save :close #'dfm-quit :recover #'dfm-recover))
+    (with-current-buffer buffer
+      (dfm-results-mode)
+      (setq-local dfm--state state minifiles--session session default-directory (dfm--state-root state)))
+    (puthash (dfm--state-root state) buffer (minifiles--session-buffers session))
+    state))
+
+(defun dfm--cleanup (state)
+  (setf (dfm--state-closing state) t)
+  (dfm--cancel-scan state)
+  (minifiles--dispose (dfm--state-session state)))
+
+;;;###autoload
+(defun dforderless-minifiles-relative-picker-mv ()
+  "Filter recursive fd results in one editable minifiles pane.
+Mark sources with m/u/U (also m/u in Evil visual mode), then RET to choose
+one destination for the batch.  S-TAB switches filter/results focus.  Edit
+basenames or delete complete rows, then save with =, :w or C-x C-s.  No
+creation, copying, editable parent paths, or Miller columns are enabled."
+  (interactive)
+  (require 'dforderless)
+  (require 'house-obsidian-sync)
+  (unless (executable-find "fd") (user-error "This picker requires fd"))
+  (let* ((state (dfm--make (dforderlessmv--relative-root) (selected-window)))
+         (dfm--current state))
+    (unwind-protect
+        (save-window-excursion
+          (dfm--show (dfm--state-session state))
+          (dfm--scan state)
+          (let (done)
+            (while (not done)
+              (condition-case err
+                  (let* ((event (dfm--read-event state))
+                         (action (if (consp event) (car event) event))
+                         (selected-path (if (consp event) (cdr event)
+                                          (dfm--selected-path state))))
+                    (with-current-buffer (dfm--state-buffer state)
+                      (pcase action
+                        ('quit (setq done (dfm--resolve-edits state)))
+                        ('save (when (eq (dfm--state-stage state) 'source)
+                                 (dfm--apply state (dfm--operations (dfm--state-session state)))))
+                        ('discard (when (yes-or-no-p "Discard edits and reload results? ")
+                                    (dfm--refresh (dfm--state-session state))))
+                        ('recover (minifiles--directory-recover)
+                                  (dfm--scan state))
+                        ('back (when (and (eq (dfm--state-stage state) 'destination)
+                                          (dfm--resolve-edits state))
+                                 (dfm--return-source state)))
+                        ('accept
+                         (if (dfm--dirty-p state)
+                             (dfm--resolve-edits state)
+                           (unless (dfm--state-ready state)
+                             (user-error "Wait for the current fd filter to finish"))
+                           (unless (or selected-path
+                                       (and (eq (dfm--state-stage state) 'source)
+                                            (> (hash-table-count (dfm--state-marks state)) 0)))
+                             (user-error "No result selected"))
+                           (if (eq (dfm--state-stage state) 'source)
+                               (progn
+                                 (setf (dfm--state-sources state) (dfm--sources state selected-path)
+                                       (dfm--state-source-query state) (dfm--state-query state)
+                                       (dfm--state-source-point state) selected-path
+                                       (dfm--state-stage state) 'destination
+                                       (dfm--state-focus-results state) nil
+                                       (dfm--state-query state) "")
+                                 (dfm--scan state))
+                             (let ((destination selected-path))
+                               (unless destination (user-error "No destination selected"))
+                               (dfm--apply state (dfm--move-operations state destination))
+                               (dfm--return-source state))))))))
+                (quit nil)
+                (error (setf (dfm--state-error state) (error-message-string err))
+                       (message "%s" (error-message-string err)))))))
+      (dfm--cleanup state))))
+
+(add-to-list 'minifiles--buffer-commands 'dforderless-minifiles-relative-picker-mv)
+(provide 'dforderless-minifiles-relative-picker-mv)
+;;; dforderless-minifiles-relative-picker-mv.el ends here

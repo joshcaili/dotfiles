@@ -1,0 +1,664 @@
+{
+  "styleCopies": 1,
+  "viewport": {
+    "width": 1352,
+    "height": 850,
+    "devicePixelRatio": 2,
+    "rootFont": "25px"
+  },
+  "note": "Real Obsidian commands/renderers. rAF + timer observes a paint opportunity, not physical scanout. Settings writes suppressed. Fresh session means plugin module caches, not OS disk cache.",
+  "layoutBefore": {
+    "main": {
+      "id": "e003154c3013091b",
+      "type": "split",
+      "children": [
+        {
+          "id": "967b46c508e808c6",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "5571ef864c53df87",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "empty",
+                "state": {},
+                "icon": "lucide-file",
+                "title": "New tab"
+              }
+            },
+            {
+              "id": "c66749f72cfa7552",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "tagstudio-preview-gallery-view",
+                "state": {
+                  "savedGalleryId": "cdb0364a-9b84-48af-a7db-a8833cc14a2d"
+                },
+                "icon": "lucide-ghost",
+                "title": "tagstudio-preview-gallery-view"
+              }
+            },
+            {
+              "id": "fac511eb74b436fa",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "markdown",
+                "state": {
+                  "file": "Storage/todo.md",
+                  "mode": "source",
+                  "source": false,
+                  "backlinks": true,
+                  "backlinkOpts": {
+                    "collapseAll": false,
+                    "extraContext": false,
+                    "sortOrder": "alphabetical",
+                    "showSearch": false,
+                    "searchQuery": "",
+                    "backlinkCollapsed": false,
+                    "unlinkedCollapsed": true
+                  }
+                },
+                "icon": "lucide-file",
+                "title": "todo"
+              }
+            }
+          ],
+          "currentTab": 2
+        }
+      ],
+      "direction": "vertical"
+    },
+    "left": {
+      "id": "0026271843ba9785",
+      "type": "split",
+      "children": [
+        {
+          "id": "9298e6174b69bf35",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "948eb37a85d5c498",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "file-explorer",
+                "state": {
+                  "sortOrder": "alphabetical",
+                  "autoReveal": false,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-folder-closed",
+                "title": "Files"
+              }
+            },
+            {
+              "id": "da0b83ddc6883770",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "search",
+                "state": {
+                  "query": "",
+                  "matchingCase": false,
+                  "explainSearch": false,
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical"
+                },
+                "icon": "lucide-search",
+                "title": "Search"
+              }
+            },
+            {
+              "id": "c43029501dd09888",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "bookmarks",
+                "state": {
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-bookmark",
+                "title": "Bookmarks"
+              }
+            }
+          ]
+        }
+      ],
+      "direction": "horizontal",
+      "width": 300,
+      "collapsed": true
+    },
+    "right": {
+      "id": "ca54de48e3519abb",
+      "type": "split",
+      "children": [
+        {
+          "id": "d5eb6af4d9589c61",
+          "type": "tabs",
+          "children": [
+            {
+              "id": "563861b1da6af735",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "backlink",
+                "state": {
+                  "file": "Storage/todo.md",
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                },
+                "icon": "links-coming-in",
+                "title": "Backlinks"
+              }
+            },
+            {
+              "id": "6f5b83bc48fff01a",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "outgoing-link",
+                "state": {
+                  "file": "Storage/todo.md",
+                  "linksCollapsed": false,
+                  "unlinkedCollapsed": true
+                },
+                "icon": "links-going-out",
+                "title": "Outgoing links"
+              }
+            },
+            {
+              "id": "21b2e7e7b3c705ef",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "tag",
+                "state": {
+                  "sortOrder": "frequency",
+                  "useHierarchy": true,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-tags",
+                "title": "Tags"
+              }
+            },
+            {
+              "id": "a4635d69ba2f62d2",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "all-properties",
+                "state": {
+                  "sortOrder": "frequency",
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-archive",
+                "title": "All properties"
+              }
+            },
+            {
+              "id": "23a43b0e2849caaf",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "outline",
+                "state": {
+                  "file": "Storage/todo.md",
+                  "followCursor": false,
+                  "showSearch": false,
+                  "searchQuery": ""
+                },
+                "icon": "lucide-list",
+                "title": "Outline"
+              }
+            },
+            {
+              "id": "9c20f4f38d748c47",
+              "type": "leaf",
+              "pane-relief:history-v1": {
+                "pos": 0,
+                "stack": [
+                  {
+                    "state": "{}",
+                    "eState": "{}"
+                  }
+                ]
+              },
+              "state": {
+                "type": "tagstudio-house-sidebar",
+                "state": {},
+                "icon": "tags",
+                "title": "House"
+              }
+            }
+          ],
+          "currentTab": 5
+        }
+      ],
+      "direction": "horizontal",
+      "width": 612.3402099609375,
+      "collapsed": true
+    },
+    "left-ribbon": {
+      "hiddenItems": {
+        "switcher:Open quick switcher": false,
+        "graph:Open graph view": false,
+        "canvas:Create new canvas": false,
+        "daily-notes:Open today's daily note": false,
+        "templates:Insert template": false,
+        "command-palette:Open command palette": false,
+        "audio-recorder:Start/stop recording": false,
+        "bases:Create new base": false,
+        "broken-links:View broken links": false,
+        "templater-obsidian:Templater": false,
+        "canvas-filter:Open Canvas Tag Studio": false
+      }
+    },
+    "active": "fac511eb74b436fa"
+  },
+  "bundleSha256": "a84d042c882ebd45d0b703825c794882643b5ba399a895c33a5aecc23a32b7e9",
+  "entries": 2426,
+  "warmups": [],
+  "samples": [
+    {
+      "scenario": "regular-empty",
+      "destination": "tab",
+      "trial": 0,
+      "warmup": false,
+      "visibilityAtStart": "visible",
+      "session": "warm",
+      "stages": {
+        "canvasRead": {
+          "calls": 110,
+          "syncMs": 0.19999998807907104,
+          "elapsedMs": 60.90000009536743,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.40000003576278687,
+          "elapsedMs": 2.5,
+          "maxSyncMs": 0.30000001192092896
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.40000003576278687,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 6.100000023841858,
+          "elapsedMs": 6.100000023841858,
+          "maxSyncMs": 6.100000023841858
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 2.099999964237213,
+          "elapsedMs": 2.099999964237213,
+          "maxSyncMs": 2.099999964237213
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6338,
+          "syncMs": 2.0000001192092896,
+          "elapsedMs": 2.0000001192092896,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "saveSettings-suppressed": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0,
+          "maxSyncMs": 0
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.699999988079071,
+          "elapsedMs": 0.699999988079071,
+          "maxSyncMs": 0.699999988079071
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 11.199999988079071,
+          "elapsedMs": 11.199999988079071,
+          "maxSyncMs": 11.199999988079071
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 2,
+          "elapsedMs": 114.80000001192093,
+          "maxSyncMs": 2
+        },
+        "renderTextCard": {
+          "calls": 8,
+          "syncMs": 0.4999999403953552,
+          "elapsedMs": 0.4999999403953552,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "renderMinimapCard": {
+          "calls": 59,
+          "syncMs": 0.7999999523162842,
+          "elapsedMs": 0.7999999523162842,
+          "maxSyncMs": 0.19999998807907104
+        }
+      },
+      "events": [
+        {
+          "name": "leafAcquired",
+          "leafId": "b19f2de01b757266",
+          "at": 357.60000002384186
+        },
+        {
+          "name": "onOpen",
+          "at": 358.10000002384186
+        },
+        {
+          "name": "setState",
+          "at": 360.5
+        },
+        {
+          "name": "onOpen",
+          "at": 360.80000001192093
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 369.10000002384186
+        },
+        {
+          "name": "mountGallery",
+          "at": 375.2000000476837
+        },
+        {
+          "name": "renderGallery",
+          "at": 375.30000001192093
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 478.9000000357628
+        }
+      ],
+      "longTasks": [
+        {
+          "at": -37.69999998807907,
+          "ms": 74,
+          "overlapMs": 36.30000001192093
+        },
+        {
+          "at": 439.5,
+          "ms": 50,
+          "overlapMs": 50
+        },
+        {
+          "at": 2316.100000023842,
+          "ms": 53,
+          "overlapMs": 53
+        }
+      ],
+      "fixtureQuery": "",
+      "commandPromiseMs": 362.5,
+      "shellMs": 377.9000000357628,
+      "firstCardsMs": 504.30000001192093,
+      "viewportMs": 520.7000000476837,
+      "settledMs": 2370.400000035763,
+      "records": 6338,
+      "width": 961,
+      "paneHeight": 761,
+      "virtualStats": {
+        "mounts": 67,
+        "cacheHits": 0,
+        "updates": 6,
+        "maxMounted": 62,
+        "layoutMs": 451.9000000357628,
+        "maxLayoutSliceMs": 5.399999976158142,
+        "repacks": 2
+      },
+      "signature": "a7febb89dba22426dc3401d7ce7e45a5991475ab210d3c916adfb87807dc2090",
+      "orderSignature": "590725aa2f8e064e013b20d42b58ea6714b35edba4bef9e999f678b0874f6850",
+      "rendererMetricDeltas": {
+        "Nodes": 15047,
+        "LayoutCount": 134,
+        "RecalcStyleCount": 346,
+        "LayoutDuration": 0.05466,
+        "RecalcStyleDuration": 0.603734,
+        "ScriptDuration": 0.681783,
+        "TaskDuration": 2.3059760000000002,
+        "JSHeapUsedSize": 33360228
+      },
+      "cpuTop": [
+        [
+          "(program) (:0)",
+          1113.9359999999995
+        ],
+        [
+          "getBoundingClientRect (:0)",
+          337.5469999999998
+        ],
+        [
+          "place (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56559)",
+          294.6759999999999
+        ],
+        [
+          "(idle) (:0)",
+          175.4269999999999
+        ],
+        [
+          "contains (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56580)",
+          151.645
+        ],
+        [
+          "(garbage collector) (:0)",
+          44.13800000000001
+        ],
+        [
+          "slice (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56883)",
+          44.126999999999995
+        ],
+        [
+          "renderGallery (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:64786)",
+          22.763000000000005
+        ],
+        [
+          "u (app://obsidian.md/app.js:1)",
+          19.275000000000002
+        ],
+        [
+          "hb (app://obsidian.md/app.js:198)",
+          18.957
+        ],
+        [
+          "exports.run (/Users/jesh/PermaDownload/SharedVault/.obsidian/plugins/canvas-filter/benchmarks/gallery-opening-obsidian.cjs:7)",
+          18.226000000000003
+        ],
+        [
+          "appendChild (:0)",
+          12.772
+        ],
+        [
+          " (app://obsidian.md/enhance.js:1)",
+          11.876999999999999
+        ],
+        [
+          "normalizeGalleryPath2 (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:26677)",
+          11.431
+        ],
+        [
+          "parseFromString (:0)",
+          7.744
+        ],
+        [
+          "t (app://obsidian.md/app.js:2)",
+          7.038
+        ],
+        [
+          "update (node:internal/crypto/hash:146)",
+          6.33
+        ],
+        [
+          " (app://obsidian.md/app.js:198)",
+          6.050999999999999
+        ],
+        [
+          "rememberGalleryCardDescriptor (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:63771)",
+          5.0969999999999995
+        ],
+        [
+          "measureNaturalHeight (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:65122)",
+          5.087999999999999
+        ],
+        [
+          " (/Users/jesh/PermaDownload/SharedVault/.obsidian/plugins/canvas-filter/benchmarks/gallery-opening-obsidian.cjs:52)",
+          4.1739999999999995
+        ],
+        [
+          "a (app://obsidian.md/app.js:1)",
+          4.051
+        ],
+        [
+          "querySelectorAll (:0)",
+          3.8739999999999997
+        ],
+        [
+          "Fq (app://obsidian.md/app.js:198)",
+          3.818
+        ],
+        [
+          "sortGalleryRecords (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:50141)",
+          3.768
+        ],
+        [
+          "Mye (app://obsidian.md/app.js:18)",
+          3.707
+        ],
+        [
+          "Yke (app://obsidian.md/app.js:22)",
+          3.17
+        ],
+        [
+          "K6e (app://obsidian.md/app.js:30)",
+          2.58
+        ],
+        [
+          " (app://obsidian.md/app.js:442)",
+          2.574
+        ],
+        [
+          "mount (app://obsidian.md/app.js:36)",
+          2.5709999999999997
+        ]
+      ],
+      "maxFrameGapMs": 350.0220000476111
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "regular-empty/tab",
+      "count": 1,
+      "records": 6338,
+      "firstMedianMs": 504.30000001192093,
+      "firstP95Ms": 504.30000001192093,
+      "viewportMedianMs": 520.7000000476837,
+      "settledMedianMs": 2370.400000035763,
+      "maxTaskMs": 74,
+      "maxFrameGapMs": 350.0220000476111
+    }
+  ]
+}

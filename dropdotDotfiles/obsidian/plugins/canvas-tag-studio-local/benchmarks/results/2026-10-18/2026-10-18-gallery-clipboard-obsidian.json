@@ -1,0 +1,90 @@
+{
+  "backend": "real Ladybug WASM in installed Obsidian Gallery",
+  "fixtureCards": 300,
+  "actions": [
+    {
+      "operation": "copy",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "paste onto two cards",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "undo paste",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "redo paste",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "cut attachments",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "paste cut attachments",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "undo cut paste",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "undo cut",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "redo cut",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    },
+    {
+      "operation": "redo cut paste",
+      "scrollTop": 2686.25048828125,
+      "loadedCards": 240,
+      "galleryRebuilds": 0,
+      "canvasReads": 0,
+      "mediaPlaying": true
+    }
+  ],
+  "graphRefreshes": 10,
+  "sidebarRefreshes": 10,
+  "fullRefreshStillWorks": true,
+  "userDatabaseUntouched": true
+}

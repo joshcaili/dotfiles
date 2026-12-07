@@ -1,0 +1,114 @@
+{
+  "fullSuite": {
+    "tests": 571,
+    "passed": 560,
+    "failed": 11,
+    "failures": [
+      "\u2716 branch keyboard shortcuts preserve ordinary shortcuts and ignore text, modals and native Canvas",
+      "\u2716 json: persisted storage variants retain direction and context",
+      "\u2716 ladybug: persisted storage variants retain direction and context",
+      "\u2716 engine refuses cancelled or changed contexts before any database edit",
+      "\u2716 json: removing membership and orphaned contains descendants is one atomic gesture",
+      "\u2716 json: full-graph containment cleanup saves its state and all definitions once",
+      "\u2716 json: create/connect, multiple removals and no-op batches use one commit per gesture",
+      "\u2716 ladybug: removing membership and orphaned contains descendants is one atomic gesture",
+      "\u2716 ladybug: full-graph containment cleanup saves its state and all definitions once",
+      "\u2716 ladybug: create/connect, multiple removals and no-op batches use one commit per gesture",
+      "\u2716 renderer entry-clipboard passes real JSON and Ladybug undo regressions",
+      "\u2716 failing tests:"
+    ]
+  },
+  "baselineComparison": {
+    "sameFailures": true,
+    "failures": [
+      "\u2716 branch keyboard shortcuts preserve ordinary shortcuts and ignore text, modals and native Canvas",
+      "\u2716 json: persisted storage variants retain direction and context",
+      "\u2716 ladybug: persisted storage variants retain direction and context",
+      "\u2716 engine refuses cancelled or changed contexts before any database edit",
+      "\u2716 json: removing membership and orphaned contains descendants is one atomic gesture",
+      "\u2716 json: full-graph containment cleanup saves its state and all definitions once",
+      "\u2716 json: create/connect, multiple removals and no-op batches use one commit per gesture",
+      "\u2716 ladybug: removing membership and orphaned contains descendants is one atomic gesture",
+      "\u2716 ladybug: full-graph containment cleanup saves its state and all definitions once",
+      "\u2716 ladybug: create/connect, multiple removals and no-op batches use one commit per gesture",
+      "\u2716 renderer entry-clipboard passes real JSON and Ladybug undo regressions",
+      "\u2716 failing tests:"
+    ]
+  },
+  "browser": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "queryParity": {
+    "orderedEntryQueries": 14,
+    "nodeQueries": 4
+  },
+  "currentCatalogParity": {
+    "note": "Same live vault and fixed fixture clock; isolated source collector and dense packer, no user tabs/settings/DB changed.",
+    "samples": [
+      {
+        "mode": "before",
+        "records": 6338,
+        "orderedRecords": "a3e5489263330844f964ce8c4d2ef8ec0083326852656f5e5d2a63805831857b",
+        "sizes": "efd92cf0f71eeec33a647bb01d6af1285385317e9ea155cd2c088f15e15074cd",
+        "rectangles": "1734db7677469ff6346e99197ea30c32870240e8dea077906ec6181cc9ab78a9",
+        "height": 843409
+      },
+      {
+        "mode": "after",
+        "records": 6338,
+        "orderedRecords": "a3e5489263330844f964ce8c4d2ef8ec0083326852656f5e5d2a63805831857b",
+        "sizes": "efd92cf0f71eeec33a647bb01d6af1285385317e9ea155cd2c088f15e15074cd",
+        "rectangles": "1734db7677469ff6346e99197ea30c32870240e8dea077906ec6181cc9ab78a9",
+        "height": 843409
+      }
+    ],
+    "identical": true
+  },
+  "houseReadonly": {
+    "trialsPerMode": 3,
+    "identicalOutputs": true,
+    "noWrites": true
+  },
+  "freshReloads": {
+    "samples": 24,
+    "oneOwnedStyle": true
+  },
+  "bundleSha256": "a84d042c882ebd45d0b703825c794882643b5ba399a895c33a5aecc23a32b7e9",
+  "stylesheetLifecycle": {
+    "nodeRegressionPassed": true,
+    "freshReloads": 24,
+    "singleStyleEveryReload": true
+  },
+  "finalWarm": {
+    "samples": 80,
+    "separateWarmups": 8,
+    "allValid": true,
+    "longTasksRecorded": 0,
+    "ownedStylesheets": 1
+  },
+  "stateVerification": {
+    "runtimeReady": true,
+    "entries": 2426,
+    "bundleSha256": "a84d042c882ebd45d0b703825c794882643b5ba399a895c33a5aecc23a32b7e9",
+    "styleCopies": 1,
+    "debuggerAttached": false,
+    "newStartupGuard": true,
+    "styleCleanupLoaded": true,
+    "savedDefinitionsMatchBeforeRecovery": true,
+    "settingsHash": "9ab4e4b6afc3471674825c4f9f898746a3110f26535ba92de9509091a57f8fb4",
+    "settingsMatchBeforeRecovery": false,
+    "activeLeaf": "todo",
+    "galleryLeaves": [
+      {
+        "id": "c66749f72cfa7552",
+        "state": {
+          "savedGalleryId": "cdb0364a-9b84-48af-a7db-a8833cc14a2d"
+        },
+        "selection": [],
+        "real": false
+      }
+    ]
+  }
+}

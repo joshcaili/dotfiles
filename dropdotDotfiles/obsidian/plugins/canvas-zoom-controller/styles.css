@@ -1,0 +1,20 @@
+.canvas-additive-selection-overlay {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 100;
+}
+
+.canvas-additive-selection-marquee {
+	position: absolute;
+	box-sizing: border-box;
+	border: 1px dashed var(--interactive-accent);
+	background: var(--text-selection);
+	pointer-events: none;
+}
+
+.canvas-node.canvas-additive-selection-preview {
+	outline: 2px dashed var(--interactive-accent);
+	outline-offset: 3px;
+}

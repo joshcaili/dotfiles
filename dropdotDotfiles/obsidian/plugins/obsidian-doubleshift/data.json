@@ -1,0 +1,11 @@
+{
+  "delay": 220,
+  "key": "Shift",
+  "shortcuts": [
+    {
+      "command": "app:toggle-right-sidebar",
+      "key": "MetaLeft",
+      "lastKeyUpTime": 0
+    }
+  ]
+}

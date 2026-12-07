@@ -1,0 +1,66 @@
+[
+  {
+    "id": "msg_user",
+    "type": "user",
+    "text": "Explain",
+    "time": {
+      "created": 1
+    }
+  },
+  {
+    "id": "msg_answer",
+    "type": "assistant",
+    "agent": "build",
+    "model": {
+      "id": "mock",
+      "providerID": "fixture"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "first complete"
+      },
+      {
+        "type": "text",
+        "text": "second"
+      },
+      {
+        "type": "tool",
+        "id": "call_1",
+        "name": "read",
+        "state": {
+          "status": "completed",
+          "input": {
+            "path": "a.el"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "result"
+            }
+          ],
+          "metadata": {
+            "final": true
+          }
+        },
+        "time": {
+          "created": 8,
+          "completed": 17
+        }
+      }
+    ],
+    "time": {
+      "created": 2,
+      "streamed": 18,
+      "completed": 19
+    }
+  },
+  {
+    "id": "msg_fixture020",
+    "type": "idle",
+    "outcome": "succeeded",
+    "time": {
+      "created": 20
+    }
+  }
+]

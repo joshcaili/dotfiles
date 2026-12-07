@@ -1,0 +1,10 @@
+{
+  "id": "video-paster",
+  "name": "Video Paster",
+  "version": "1.0.1",
+  "minAppVersion": "0.15.0",
+  "description": "Intercepts pasted and dropped video files, converting them to HTML5 video tags.",
+  "author": "Antigravity",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

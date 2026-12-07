@@ -1,0 +1,23 @@
+{
+  "runtimeReady": true,
+  "entries": 2426,
+  "bundleSha256": "a84d042c882ebd45d0b703825c794882643b5ba399a895c33a5aecc23a32b7e9",
+  "styleCopies": 1,
+  "debuggerAttached": false,
+  "newStartupGuard": true,
+  "styleCleanupLoaded": true,
+  "savedDefinitionsMatchBeforeRecovery": true,
+  "settingsHash": "9ab4e4b6afc3471674825c4f9f898746a3110f26535ba92de9509091a57f8fb4",
+  "settingsMatchBeforeRecovery": false,
+  "activeLeaf": "todo",
+  "galleryLeaves": [
+    {
+      "id": "c66749f72cfa7552",
+      "state": {
+        "savedGalleryId": "cdb0364a-9b84-48af-a7db-a8833cc14a2d"
+      },
+      "selection": [],
+      "real": false
+    }
+  ]
+}

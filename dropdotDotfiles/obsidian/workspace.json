@@ -1,0 +1,409 @@
+{
+  "main": {
+    "id": "e003154c3013091b",
+    "type": "split",
+    "children": [
+      {
+        "id": "c2145ee09ffb7dc7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bcf15f3d93441df5",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Storage/history.canvas",
+                "viewState": {
+                  "x": -7105.676848079647,
+                  "y": 12504.199125822557,
+                  "zoom": -1.239969548221027
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "history"
+            }
+          },
+          {
+            "id": "09cc3e8f0fd01ee4",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Storage/electgit.canvas",
+                "viewState": {
+                  "x": 14907.384950493217,
+                  "y": 13437.487657974372,
+                  "zoom": -1.053632260832872
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "electgit"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "0026271843ba9785",
+    "type": "split",
+    "children": [
+      {
+        "id": "9298e6174b69bf35",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "948eb37a85d5c498",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "da0b83ddc6883770",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "altstore",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "byCreatedTime"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "5547b22c9dd93395",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Converted Markdown/newcanvas.canvas",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "c43029501dd09888",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "ca54de48e3519abb",
+    "type": "split",
+    "children": [
+      {
+        "id": "d5eb6af4d9589c61",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "dde35e29ddaad7ea",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Storage/random3.canvas",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "dd349639397a6106",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "4a6fa6daa3a4f703",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "cee64caf232319f1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Storage/history.canvas",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "b7baf723a969060c",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "tags",
+              "title": "Canvas Tag Studio"
+            }
+          },
+          {
+            "id": "61bd158a4494278f",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-house-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-house-sidebar"
+            }
+          },
+          {
+            "id": "e94eced79dbe9f98",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "f7a3e44edbe88a8f",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "a69945bbd7e75bff",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "645b401c91bc5c3c",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "a802f7381ea8f4af",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "5eedbf2925980a64",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "83b20c800f43d08a",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "60784328c2c03e1e",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "ae5fa4df34211bdf",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "0933b5531da6ca21",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "tagstudio-canvas-sidebar"
+            }
+          },
+          {
+            "id": "c901e2f12399605c",
+            "type": "leaf",
+            "state": {
+              "type": "tagstudio-canvas-sidebar",
+              "state": {},
+              "icon": "tags",
+              "title": "Canvas Tag Studio"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 458
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "audio-recorder:Start/stop recording": false,
+      "bases:Create new base": false,
+      "broken-links:View broken links": false,
+      "templater-obsidian:Templater": false,
+      "canvas2document:C2D Step 1 - Convert Canvas to draft doc": false,
+      "canvas2document:C2D Step 2 - Make cleared document": false,
+      "canvas-tag-studio-local:Open Canvas Tag Studio": false
+    }
+  },
+  "active": "09cc3e8f0fd01ee4",
+  "lastOpenFiles": [
+    "Storage/random3.canvas",
+    "Storage/electgit.canvas",
+    "Storage/electronicanki.canvas",
+    "Storage/history.canvas",
+    "Storage/attachments/1796623308680.png",
+    "Storage/attachments/1796601645420.png",
+    "Storage/attachments/1796599726069.png",
+    "Storage/attachments/1796599613723.png",
+    "Storage/attachments/1796598275939.png",
+    "Storage/newcanvas.canvas",
+    "Storage/random.canvas",
+    "Storage/attachments/2666521C-19B6-4965-B0E2-95215830D6A2.mp4",
+    "Storage/attachments/1796526605848.png",
+    "Storage/attachments/1796526602647.png",
+    "Storage/attachments/1796526599083.png",
+    "Storage/attachments/1796526592037.png",
+    "Storage/attachments/1796526587947.png",
+    "Storage/attachments/AFA902A9-F182-4736-9AB9-49B126B574CF.mp4",
+    "Storage/attachments/1A559078-C211-4283-BAD2-26E35C422844.mp4",
+    "Storage/attachments/8C6C0CA0-4FFB-419D-8A31-61F3144368FE.mp4",
+    "Storage/emacs.canvas",
+    "Storage/financeStocks.canvas",
+    "Storage/electAI.canvas",
+    "IgnoreTag/Uni/og.canvas",
+    "Storage/dontIgnoreObsidianTag(CurrSem/332os operatingsystems.canvas",
+    "attachments/GalleryCards/CSI_Wireless_Flyer.pdf",
+    "Storage/test.md",
+    "Storage/Anime.base",
+    "IgnoreTag/Uni/cisco packet tracer jermy lab.md",
+    "attachments/GalleryCards/got/AQPBoiriJM3WAZyRFgtNFFe7Tmzp_RdoaTvHeIy2Pcqb797nTepjtJ8bDwvWxb3y8Oi10w0SXOhaIdVTwg8op9OAfl852oY0.mp4",
+    "attachments/GalleryCards/got copy/AQPcgP7-VX1-Emjq7rcoaFJgllD2BAYm9H0PP7M0gjmoV6sJUKjdibFBR5KNnQ4l6UY_JpqVZGyg1ZduYd2md75yhUWxs-NLcLQBEyM.mp4",
+    "Storage/wireshark.md",
+    "Storage/attachments/MOV_9482 4.mp4",
+    "Storage/attachments/MOV_9482 3.mp4",
+    "Converted Markdown/washing machine 3.md",
+    "Converted Markdown/vison eyesight myopia 3.md",
+    "Converted Markdown/username 3.md",
+    "Converted Markdown/zoxide 3.md",
+    "Converted Markdown/whycmpislefttoright 3.md",
+    "Converted Markdown/whycs50issodifficult 3.md",
+    "Converted Markdown/vods 3.md",
+    "Converted Markdown/xqc 3.md",
+    "Converted Markdown/ytdlp install 3.md",
+    "Converted Markdown/veritasium 3.md",
+    "Converted Markdown/whereIwanttowork jobs 3.md",
+    "Converted Markdown/vivaldi144hz 3.md",
+    "Converted Markdown/what i want to do 3.md",
+    "Converted Markdown/veggieborger 3.md",
+    "Converted Markdown/|278 2.md",
+    "Converted Markdown/windows10 3.md",
+    "Converted Markdown/windwons 3.md",
+    "Converted Markdown/wifiissues 3.md",
+    "Converted Markdown/why finals are easier 3.md",
+    "Converted Markdown/urinals toilets peeing 3.md",
+    "Converted Markdown/videos 3.md",
+    "Converted Markdown/videosilostphotosilost 3.md"
+  ]
+}

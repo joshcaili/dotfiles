@@ -1,0 +1,5 @@
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/vterm-module.dir
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/libvterm.dir
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/run.dir
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/edit_cache.dir
+/Users/jesh/.config/emacs/elpaca/builds/vterm/build/CMakeFiles/rebuild_cache.dir

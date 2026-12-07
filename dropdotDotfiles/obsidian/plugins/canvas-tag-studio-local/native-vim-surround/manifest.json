@@ -1,0 +1,9 @@
+{
+  "id": "native-vim-surround",
+  "name": "Native Vim Surround",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.4",
+  "description": "Surround text with Obsidian’s native Vim motions in Markdown editors and Canvas cards.",
+  "author": "Native Vim Surround contributors",
+  "isDesktopOnly": true
+}

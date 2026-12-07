@@ -1,1 +1,0 @@
-a = myHelperFunction(1);

@@ -1,0 +1,2 @@
+gawk: syntax-error.awk:2: x=|
+gawk: syntax-error.awk:2:   ^ syntax error

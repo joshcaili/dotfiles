@@ -1,0 +1,535 @@
+;; -*- mode: emacs-lisp; lexical-binding:t; coding: utf-8-emacs; -*-
+;; --------------------------------------------------------------------------
+;; Desktop File for Emacs
+;; --------------------------------------------------------------------------
+;; Created Mon Dec  7 17:04:24 2026
+;; Desktop file format version 208
+;; Emacs version 30.2
+
+;; Global section:
+(setq desktop-saved-frameset [frameset 1 (27415 11624 140448 0) (desktop . "208") "jesh@MacBookPro" nil nil ((((minibuffer . t) (fontsize . 0) (font . "-*-Brass Mono Code-bold-normal-normal-*-13-*-*-*-p-0-iso10646-1") (font-parameter . "Brass Mono Code-13:weight=bold") (border-width . 0) (internal-border-width . 15) (child-frame-border-width) (right-divider-width . 30) (bottom-divider-width . 0) (vertical-scroll-bars) (horizontal-scroll-bars) (foreground-color . "#000000") (background-color . "#fbf7f0") (line-spacing) (left-fringe . 8) (right-fringe . 8) (no-special-glyphs) (undecorated) (undecorated-round . t) (ns-appearance) (ns-transparent-titlebar) (z-group) (no-focus-on-map) (no-accept-focus) (menu-bar-lines . 0) (tab-bar-lines . 1) (tool-bar-lines . 0) (title) (inhibit-double-buffering) (icon-type) (auto-raise) (auto-lower) (cursor-type . box) (scroll-bar-width . 8) (scroll-bar-height . 17) (alpha) (alpha-background) (fullscreen) (environment "_=/opt/homebrew/bin/emacsclient" "OSLogRateLimit=64" "LOGNAME=jesh" "HOME=/Users/jesh" "SHLVL=1" "XPC_SERVICE_NAME=application.org.gnu.EmacsClient.274223891.274227980" "XPC_FLAGS=0x0" "PWD=/" "__CFBundleIdentifier=org.gnu.EmacsClient" "__CF_USER_TEXT_ENCODING=0x1F5:0x0:0x0" "SSH_AUTH_SOCK=/var/run/com.apple.launchd.dWrdagREJU/Listeners" "COMMAND_MODE=unix2003" "USER=jesh" "TMPDIR=/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/" "SHELL=/bin/zsh" "PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/opt/homebrew/sbin") (display . "MacBookPro") (scroll-bar-foreground . "#9f9690") (scroll-bar-background . "#fbf7f0") (display-type . color) (background-mode . light) (cursor-color . "#d00000") (tabs (current-tab (name . "config.yaml") (explicit-name))) (frameset--id . "2634-144F-E03E-3393") (frameset--mini t) (last-focus-update) (ghostel--frame-refocused) (height . 48) (width . 84) (modeline . t) (unsplittable) (left . 1279) (top . 688) (icon-name) (visibility . t) (explicit-name) (tool-bar-position . top)) ((min-height . 4) (min-width . 10) (min-height-ignore . 3) (min-width-ignore . 5) (min-height-safe . 1) (min-width-safe . 2) (min-pixel-height . 52) (min-pixel-width . 70) (min-pixel-height-ignore . 39) (min-pixel-width-ignore . 35) (min-pixel-height-safe . 13) (min-pixel-width-safe . 14)) leaf (pixel-width . 604) (pixel-height . 611) (total-width . 86) (total-height . 47) (normal-height . 1.0) (normal-width . 1.0) (buffer "config.yaml" (selected . t) (hscroll . 0) (fringes 8 8 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 325) (start . 1)) (prev-buffers ("*minifiles: ~/.config/*" 1 120)) (bufferlo-buffer-list ("config.yaml" "*minifiles: ~/.config/*"))) (((minibuffer . t) (fontsize . 0) (font . "-*-Brass Mono Code-bold-normal-normal-*-13-*-*-*-p-0-iso10646-1") (border-width . 0) (internal-border-width . 15) (child-frame-border-width) (right-divider-width . 30) (bottom-divider-width . 0) (vertical-scroll-bars) (horizontal-scroll-bars) (foreground-color . "#000000") (background-color . "#fbf7f0") (line-spacing) (left-fringe . 8) (right-fringe . 8) (no-special-glyphs) (undecorated) (undecorated-round . t) (ns-appearance) (ns-transparent-titlebar) (z-group) (no-focus-on-map) (no-accept-focus) (menu-bar-lines . 0) (tab-bar-lines . 1) (tool-bar-lines . 0) (title) (inhibit-double-buffering) (icon-type) (auto-raise) (auto-lower) (cursor-type . box) (scroll-bar-width . 8) (scroll-bar-height . 17) (alpha) (alpha-background) (fullscreen) (scroll-bar-foreground . "#9f9690") (scroll-bar-background . "#fbf7f0") (display-type . color) (background-mode . light) (cursor-color . "#d00000") (font-parameter . "Brass Mono Code-13:weight=bold") (environment) (tabs (current-tab (name . "*minifiles: ~/.config/*") (explicit-name))) (last-focus-update) (ghostel--frame-refocused) (frameset--id . "F5E5-B01E-DE83-5576") (frameset--mini t . t) (modeline . t) (unsplittable) (icon-name) (visibility . t) (display . "MacBookPro") (explicit-name) (tool-bar-position . top) (height . 48) (width . 84) (left . 1279) (top . 688)) ((min-height . 5) (min-width . 30) (min-height-ignore . 5) (min-width-ignore . 23) (min-height-safe . 1) (min-width-safe . 6) (min-pixel-height . 65) (min-pixel-width . 210) (min-pixel-height-ignore . 65) (min-pixel-width-ignore . 161) (min-pixel-height-safe . 13) (min-pixel-width-safe . 42)) hc (pixel-width . 604) (pixel-height . 611) (total-width . 86) (total-height . 47) (normal-height . 1.0) (normal-width . 1.0) (combination-limit) (leaf (pixel-width . 168) (pixel-height . 611) (total-width . 24) (total-height . 47) (normal-height . 1.0) (normal-width . 0.28044871794871795) (buffer "*minifiles: ~/*" (selected) (hscroll . 0) (fringes 8 8 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 179) (start . 1)) (prev-buffers ("*minifiles: ~/.local/share/chezmoi/*" 1 4) ("*minifiles: ~/*" 1 179) ("*minifiles: ~/.local/*" 1 13) ("*minifiles: ~/.local/share/*" 1 4) ("*Warnings*" 1 1))) (leaf (pixel-width . 203) (pixel-height . 611) (total-width . 29) (total-height . 47) (normal-height . 1.0) (normal-width . 0.3365384615384615) (buffer "*minifiles: ~/.config/*" (selected) (hscroll . 0) (fringes 8 8 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 120) (start . 1)) (prev-buffers ("*minifiles: ~/.local/share/chezmoi/*" 1 4))) (leaf (last . t) (pixel-width . 233) (pixel-height . 611) (total-width . 33) (total-height . 47) (normal-height . 1.0) (normal-width . 0.38301282051282054) (buffer "*minifiles: ~/.config/emacs/*" (selected) (hscroll . 0) (fringes 8 8 nil nil) (margins nil) (scroll-bars nil 0 t nil 0 t nil) (vscroll . 0) (dedicated) (point . 6) (start . 1)) (prev-buffers ("*minifiles: ~/.local/share/chezmoi/*" 1 4))) (bufferlo-buffer-list ("*minifiles: ~/.config/*" "*minifiles: ~/*" "*minifiles: ~/.config/emacs/*" "*minifiles: ~/.local/*" "*minifiles: ~/.local/share/*" "*minifiles: ~/.local/share/chezmoi/*" "*Warnings*" "*ghostel*" " *which-key*" "*chezmoi-ghostel*" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/<2>" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/<3>" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<4>" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<5>" "minifiles ~/PermaDownload/SharedVault/House/Tossed/" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/<2>" "styles.css" "COPYING" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<2>" "Accounting201HW" "hello.cpp" "karabiner.json" ".gitignore" "dusk.txt" "linearmouse.json" "rules.ts" "version.json" "test.md<LearningGItCommands>" "test.md<dev>" ".zshrc" "FLOW_CHART.js" "package.json" "App.js" "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<3>" "index.js" "fsdfa.txt" "index.css" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<2>" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<3>" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<4>" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<5>" "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<6>" "RELEASE_NOTES.md" "minifiles ~/.codex/" "config.yaml" "config" "hello.cpp~" " *string-pixel-width*" " *Echo Area 1*" " *Echo Area 0*" " elpaca--read-file" " *elpaca--finalize-queue*" " *code-conversion-work*" " *code-converting-work*" " *elpaca-activate*" " *elpaca--dependencies*" "*Messages*" " *Minibuf-0*" "*scratch*"))))])
+(setq desktop-missing-file-warning nil)
+(setq tags-file-name nil)
+(setq tags-table-list nil)
+(setq search-ring '(#("the alt text on the photo (l24), \"vietnamese rice, spring rolls, noodles, and fresh vegetables served on plates,\" is a real description. most alt text in this class is two words." 0 178 (isearch-case-fold-search t isearch-regexp-function nil)) #("mia jemsen" 0 10 (isearch-case-fold-search t isearch-regexp-function nil)) #("got it — i’ll use **top-down, horizontally spread trees** from now on, like this:\n\n```text\n        a\n        │\n        b\n      /   \\\n     c     d\n```\n\nand for **multiple selected roots**, i’d show it like:\n\n```text\n        a                 p\n        │                 │\n       [b]               [y]\n      /   \\               │\n     c     d              z\n```\n\nhere, **b** and **y** are the two explicitly selected roots.\n\nafter cutting both and pasting under `x`:\n\n```text\n             x\n          /     \\\n         b       y\n       /   \\     │\n      c     d    z\n```\n\nthat should make the hierarchy much easier to read than the file-tree style.\n" 0 646 (isearch-case-fold-search t isearch-regexp-function nil)) #("." 0 1 (isearch-case-fold-search t isearch-regexp-function nil))))
+(setq regexp-search-ring '(#("local" 0 5 (isearch-case-fold-search t)) #("dotfile" 0 7 (isearch-case-fold-search t)) #("element={<Profile" 0 17 (isearch-case-fold-search nil)) #("route path=\"/prof" 0 17 (isearch-case-fold-search t)) #("path" 0 4 (isearch-case-fold-search t)) #("dev" 0 3 (isearch-case-fold-search t)) #("ps1" 0 3 (isearch-case-fold-search t)) #("obsidian" 0 8 (isearch-case-fold-search t)) #("green" 0 5 (isearch-case-fold-search t)) #("button11" 0 8 (isearch-case-fold-search t)) #("button10" 0 8 (isearch-case-fold-search t)) #("8bitdo" 0 6 (isearch-case-fold-search t)) #("button12" 0 8 (isearch-case-fold-search t)) #("button13" 0 8 (isearch-case-fold-search t)) #("kar" 0 3 (isearch-case-fold-search t)) #("con" 0 3 (isearch-case-fold-search t))))
+(setq register-alist '((122) (121) (97) (117) (104) (105) (100) (48 . #("t" 0 1 (fontified t))) (103) (110) (108) (120) (113)))
+(setq file-name-history '("~/.local/share/chezmoi/config.yaml" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171715-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171705-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171653-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171642-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171628-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171620-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171613-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171606-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171057-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171050-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171043-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171036-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171029-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171022-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171015-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171008-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-171001-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170954-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170947-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170940-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170848-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170833-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170412-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-170312-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165955-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165948-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165941-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165934-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165927-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165920-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165913-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165907-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165900-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165853-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165824-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165817-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165810-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165804-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165757-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-165750-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154654-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154647-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154640-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154632-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154517-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154431-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154234-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-154128-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-153856-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-153801-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-153534-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-153124-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-152617-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-152344-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-152319-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-152308-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-152301-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151759-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151235-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151131-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151125-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151119-Emacs" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-151059-Emacs" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150332-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150303-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150301-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150300-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150259-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150257-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150255-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150254-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150252-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150251-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-150223-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-145221-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-145212-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-135704-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-135658-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-135634-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261201-135624-Vivaldi" #("/Users/jesh/dev/flowchart/src/flowcharts/FLOW_CHART.js" 0 54 (project "~/dev/flowchart/")) "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261122-004115-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261121-010153-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261121-010117-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261121-005653-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261121-004743-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-214606-ChatTemp" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-214601-app_mode_loader" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-204759-ChatTemp" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-204715-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201414-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201359-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201355-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201346-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201238-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201225-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201216-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201211-Vivaldi" "/var/folders/pz/vqd4xhqx1_vfpdwxzpx0twhm0000gn/T/emacs-everywhere-20261120-201205-Vivaldi"))
+
+;; Buffer section -- buffers listed in same order as in buffer list:
+(desktop-create-buffer 208
+  "/Users/jesh/.config/dotdrop/config.yaml"
+  "config.yaml"
+  'conf-colon-mode
+  '(corfu-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  325
+  '(325 nil)
+  nil
+  nil
+  '((buffer-display-time 27415 11583 436428 0) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (281))))
+
+(desktop-create-buffer 208
+  nil
+  "*ghostel*"
+  'ghostel-mode
+  '(text-scale-mode corfu-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode eldoc-mode evil-ghostel-mode)
+  144
+  '(1 nil)
+  nil
+  '("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/Storage/" ((kind . term) (name . "*ghostel*") (instance . 1)))
+  '((buffer-display-time 27415 11083 799514 0) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/LearningGItCommands/hello.cpp~"
+  "hello.cpp~"
+  'c++-mode
+  '(evil-local-mode font-lock-mode rainbow-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  197
+  '(197 nil)
+  t
+  nil
+  '((buffer-display-time 27415 6557 719869 292000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (197))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/Library/Application Support/com.mitchellh.ghostty/config"
+  "config"
+  'conf-unix-mode
+  '(corfu-mode evil-local-mode font-lock-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  885
+  '(882 nil)
+  nil
+  nil
+  '((buffer-display-time 27415 6550 538811 292000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (883 886 886 886 1))))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/.codex/"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode display-line-numbers-mode visual-line-mode drag-stuff-mode evil-motion-trainer-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1796086863.145257-195" :anchor "/Users/jesh/.codex/" :cwd "/Users/jesh/.codex/" :branch ("/Users/" "/Users/jesh/" "/Users/jesh/.config/" "/Users/jesh/.config/dotdrop/") :focus "/Users/jesh/.config/dotdrop/" :preview nil :replace-on-open nil :views (("/Users/" "jesh" "jesh") ("/Users/jesh/" ".config" ".agents") ("/Users/jesh/.codex/" "generated_images" ".tmp") ("/Users/jesh/.config/" "dotdrop" ".isolated-storage") ("/Users/jesh/.config/dotdrop/" "dotfiles" "dotfiles") ("/Users/jesh/.config/dotdrop/dotfiles/" "obsidian" "obsidian") ("/Users/jesh/.config/dotfiles-public/" ".git" ".git") ("/Users/jesh/.config/dotfiles-public/config/" "aerospace" "aerospace") ("/Users/jesh/.local/" "state" "bin")))
+  '((buffer-display-time 27414 59599 483924 716000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/testcommands/RELEASE_NOTES.md"
+  "RELEASE_NOTES.md"
+  'markdown-modern-mode
+  '(corfu-mode evil-local-mode markdown-modern-table-mode markdown-image-paste-mode buffer-face-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27413 60548 423626 282000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<6>"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795745767.55708-1031" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "wemo2026-04-08_20-02-11 copy" "wemo2026-04-08_20-02-11 copy")))
+  '((buffer-display-time 27413 60545 694247 282000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<5>"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795741830.532404-644" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/" "floor1" "floor0(basement)") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/" "1LivingRoom" "1Kitchen") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/" "1BrokenShelfPart.2026-09-23_19-22-02" "1BrokenShelfPart.2026-09-23_19-22-02") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/" "1BrokenCabinet&Shelf" "1BrokenCabinet&Shelf") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/1BrokenCabinet&Shelf/" "2026-10-29_20-04-31" "2026-10-26_19-28-59") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1hallwayShelfWhiteShort") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "IMG_20261115_164040" "IMG_20261115_164040")))
+  '((buffer-display-time 27408 45174 662041 284000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<4>"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795741761.785767-423" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor0(basement)/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor0(basement)/1DoubleDoor/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor0(basement)/1DoubleDoor/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/" "ChocolateChipCookies.2026-09-23_18-28-35" "ChocolateChipCookies.2026-09-23_18-28-35") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor0(basement)/" "1bathroombasement" "1bathroombasement") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor0(basement)/1DoubleDoor/" "rgiBasket2026-04-16_17-42-08" "2026-05-18_16-20-02") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1hallwayBookShelfWhiteTalln") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "wemo2026-04-08_20-02-11 copy" "wemo2026-04-08_20-02-11 copy")))
+  '((buffer-display-time 27408 44864 95226 284000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<3>"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795739374.360761-226" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "1BathroomUpper" "1BathroomUpper") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/" "1PhoneBox" "1Graybox copy 3") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/" "Screenshot 2026-04-09 at 17.01.53" "Screenshot 2026-04-09 at 17.01.53") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "2026-11-26_19-28-21" "2026-11-26_19-28-18")))
+  '((buffer-display-time 27408 44813 954018 284000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<2>"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795739335.844466-146" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "1hallwayShelfWhiteShort" "1hallwayShelfWhiteShort") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/" "1PhoneBox" "1PhoneBox") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1hallwayShelfWhiteShort/1PhoneBox/" "IMG_20261026_224203" "IMG_20261026_224025") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "2026-11-26_19-28-21" "2026-11-26_19-28-18")))
+  '((buffer-display-time 27408 42450 605151 284000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/"
+  'minifiles-buffer-mode
+  '(evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1795739130.643776-1" :anchor "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/" "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BusinessDad/") :focus "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BusinessDad/" :preview nil :replace-on-open nil :views (("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/" "_templates" "_templates") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/" "floor0(basement)" "ChocolateChipCookies.2026-09-23_18-28-35") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1hallwayBookShelfWhiteTalln") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "wemo2026-04-08_20-02-11 copy" "Image 8-16-26 at 21.49") ("/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/House/BusinessDad/" "2026-04-09_10-25-36" "2026-04-08_20-40-46")))
+  '((buffer-display-time 27408 42307 960496 284000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/flowchart/src/index.css"
+  "index.css"
+  'css-ts-mode
+  '(corfu-mode font-lock-mode rainbow-mode drag-stuff-mode visual-line-mode evil-collection-unimpaired-mode display-line-numbers-mode evil-local-mode evil-motion-trainer-mode)
+  414
+  '(414 nil)
+  nil
+  nil
+  '((buffer-display-time 27408 16290 500510 165000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/Library/Mobile Documents/com~apple~CloudDocs/Download2/SharedVault/fsdfa.txt"
+  "fsdfa.txt"
+  'text-mode
+  '(corfu-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  203
+  '(203 nil)
+  nil
+  nil
+  '((buffer-display-time 27408 9730 592366 165000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/flowchart/src/index.js"
+  "index.js"
+  'js-ts-mode
+  '(corfu-mode font-lock-mode rainbow-mode drag-stuff-mode visual-line-mode evil-collection-unimpaired-mode display-line-numbers-mode evil-local-mode evil-motion-trainer-mode)
+  160
+  '(160 nil)
+  nil
+  nil
+  '((buffer-display-time 27408 5767 415085 165000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (164 166 167))))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<3>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793763791.199938-425" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/1BrokenCabinet&Shelf/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/1BrokenCabinet&Shelf/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" "floor1" "ChocolateChipCookies.2026-09-23_18-28-35") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/" "1LivingRoom" "1FoodShelf.20260827_183930") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/" "1BrokenShelfPart.2026-09-23_19-22-02" "1BrokenShelfPart.2026-09-23_19-22-02") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/" "1BrokenCabinet&Shelf" "1BrokenCabinet&Shelf") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/1BrokenCabinet&Shelf/" "2026-10-29_18-21-29" "2026-10-26_19-28-59") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1BathroomUpper") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "IMG_20261030_195514" "IMG_20261030_195514")))
+  '((buffer-display-time 27408 4787 775066 165000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/flowchart/src/App.js"
+  "App.js"
+  'js-ts-mode
+  '(corfu-mode font-lock-mode rainbow-mode drag-stuff-mode visual-line-mode evil-collection-unimpaired-mode display-line-numbers-mode evil-local-mode evil-motion-trainer-mode)
+  1588
+  '(1912 nil)
+  nil
+  nil
+  '((buffer-display-time 27407 63179 797776 897000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1912 1912 1947 1947 1890 1890 2205 2205 660))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/flowchart/package.json"
+  "package.json"
+  'js-json-mode
+  '(corfu-mode font-lock-mode rainbow-mode drag-stuff-mode visual-line-mode evil-collection-unimpaired-mode display-line-numbers-mode evil-local-mode evil-motion-trainer-mode)
+  71
+  '(71 nil)
+  nil
+  nil
+  '((buffer-display-time 27407 63057 833328 897000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/flowchart/src/flowcharts/FLOW_CHART.js"
+  "FLOW_CHART.js"
+  'js-ts-mode
+  '(corfu-mode font-lock-mode rainbow-mode drag-stuff-mode visual-line-mode evil-collection-unimpaired-mode display-line-numbers-mode evil-local-mode evil-motion-trainer-mode)
+  537
+  '(537 nil)
+  nil
+  nil
+  '((buffer-display-time 27407 63054 99319 897000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (30728 5 30728 5 30728 1037))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.zshrc"
+  ".zshrc"
+  'sh-mode
+  '(corfu-mode evil-local-mode sh-electric-here-document-mode font-lock-mode rainbow-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1473
+  '(1473 nil)
+  nil
+  nil
+  '((buffer-display-time 27407 62559 492578 897000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1474 1474 1384 1384 1384 5524 5524 1886 1887 3 3 3 3 3 3 3))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/test.md"
+  "test.md"
+  'markdown-modern-mode
+  '(corfu-mode text-scale-mode evil-local-mode markdown-modern-table-mode markdown-image-paste-mode buffer-face-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  381
+  '(381 nil)
+  nil
+  nil
+  '((buffer-display-time 27404 61068 806484 897000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1 1 1 1 1 929 927 3000 1 670 123))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/LearningGItCommands/test.md"
+  "test.md"
+  'markdown-modern-mode
+  '(corfu-mode buffer-face-mode markdown-image-paste-mode markdown-modern-table-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 38896 189189 201000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.codex/version.json"
+  "version.json"
+  'js-json-mode
+  '(corfu-mode evil-local-mode evil-collection-unimpaired-mode display-line-numbers-mode visual-line-mode drag-stuff-mode evil-motion-trainer-mode font-lock-mode rainbow-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 29429 558283 58000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/karabiner/rules.ts"
+  "rules.ts"
+  'typescript-ts-mode
+  '(corfu-mode evil-local-mode evil-collection-unimpaired-mode display-line-numbers-mode visual-line-mode drag-stuff-mode evil-motion-trainer-mode font-lock-mode rainbow-mode)
+  22882
+  '(2838 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 29412 440885 58000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (2838 2838 2838 2838 2838 2838 2838 96662 2838 96662 2838 96662 94543 94543 2838 2838))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/linearmouse/linearmouse.json"
+  "linearmouse.json"
+  'js-json-mode
+  '(corfu-mode evil-local-mode evil-collection-unimpaired-mode display-line-numbers-mode visual-line-mode drag-stuff-mode evil-motion-trainer-mode font-lock-mode rainbow-mode)
+  1
+  '(nil nil)
+  nil
+  nil
+  '((buffer-display-time 27402 29426 544260 58000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/karabiner/dusk.txt"
+  "dusk.txt"
+  'text-mode
+  '(corfu-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 16069 408376 58000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/karabiner/.gitignore"
+  ".gitignore"
+  'fundamental-mode
+  '(corfu-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode font-lock-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 16063 741425 58000) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/.config/karabiner/karabiner.json"
+  "karabiner.json"
+  'js-json-mode
+  '(corfu-mode evil-local-mode evil-collection-unimpaired-mode display-line-numbers-mode visual-line-mode drag-stuff-mode evil-motion-trainer-mode font-lock-mode rainbow-mode)
+  1569465
+  '(1569465 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 16060 193276 58000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (1))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/LearningGItCommands/hello.cpp"
+  "hello.cpp"
+  'c++-mode
+  '(corfu-mode font-lock-mode rainbow-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  370
+  '(365 nil)
+  nil
+  nil
+  '((buffer-display-time 27402 15994 889960 58000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (367 370 370 370 370 370 370 370 370))))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/LearningGItCommands/catsfolder/Accounting/Accounting201/Accounting201HW"
+  "Accounting201HW"
+  'fundamental-mode
+  '(corfu-mode evil-local-mode font-lock-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(1 nil)
+  nil
+  nil
+  '((buffer-display-time 27395 25224 876849 362000) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<2>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793763535.457123-17" :anchor "/Users/jesh/PermaDownload/" :cwd "/Users/jesh/PermaDownload/" :branch ("/" "/Users/" "/Users/jesh/") :focus "/Users/jesh/" :preview nil :replace-on-open nil :views (("/" "Users" ".nofollow") ("/Users/" "jesh" "jesh") ("/Users/jesh/" "PermaDownload" ".agents") ("/Users/jesh/PermaDownload/" "l" "l")))
+  '((buffer-display-time 27395 24916 910328 362000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793763535.25029-1" :anchor "/Users/jesh/PermaDownload/" :cwd "/Users/jesh/PermaDownload/" :branch ("/Users/jesh/PermaDownload/") :focus "/Users/jesh/PermaDownload/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/" "" "")))
+  '((buffer-display-time 27395 17275 378920 529000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Applications/Emacs.app/Contents/Resources/etc/COPYING"
+  "COPYING"
+  'fundamental-mode
+  '(evil-local-mode font-lock-mode view-mode goto-address-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  31443
+  '(31443 nil)
+  t
+  nil
+  '((buffer-display-time 27395 14184 442461 613000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/jesh/dev/testcommands/styles.css"
+  "styles.css"
+  'css-ts-mode
+  '(corfu-mode font-lock-mode rainbow-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  199
+  '(199 nil)
+  nil
+  nil
+  '((buffer-display-time 27415 9675 648905 0) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (199 240 240 238 240 241 1 1 1 1 234 241))))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/<2>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793768686.839314-1361" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "suavecioPomade.2026-04-09_10-21-15" "suavecioPomade.2026-04-09_10-21-15")))
+  '((buffer-display-time 27391 14974 719423 579000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793768679.996315-1338" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "Screenshot 2026-04-09 at 17.02.01" "0newitems")))
+  '((buffer-display-time 27390 25648 742666 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/Tossed/"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793767714.565507-1275" :anchor "/Users/jesh/PermaDownload/SharedVault/House/Tossed/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/Tossed/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/Tossed/") :focus "/Users/jesh/PermaDownload/SharedVault/House/Tossed/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/Tossed/" "wemo2026-04-08_20-02-11" "wemo2026-04-08_20-02-11")))
+  '((buffer-display-time 27390 24720 326474 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<5>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793765114.970026-1079" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/" "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1TVtable/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1TVtable/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" "floor1" "ChocolateChipCookies.2026-09-23_18-28-35") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/" "1bathroomfirstfloor" "1bathroomfirstfloor") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/" "1BrokenShelfPart.2026-09-23_19-22-02" "1BrokenShelfPart.2026-09-23_19-22-02") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1BrokenShelfPart.2026-09-23_19-22-02/" "Rayovac2026-09-02_15-54-55" "1BrokenCabinet&Shelf") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1GlassCoffeeTable/" "IMG_20261029_194907" "camohat2026-04-16_17-21-53") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1TVtable/" "HongKongTissues" "BlueHD4KHDMI-Cable.20260824_175951") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1BathroomUpper") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "IMG_20261028_204200" "IMG_20261028_204200")))
+  '((buffer-display-time 27390 22178 676946 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/<4>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793764299.923566-745" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/" "House" ".git") ("/Users/jesh/PermaDownload/SharedVault/House/" "BigBlueHouse" "_templates") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/" "floor1" "floor0(basement)") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor0(basement)/" "1bathroombasement" "1bathroombasement") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor0(basement)/1UnderStairRoom/" "Cup-Holders.2026-05-18 at 16.47.53" "BenQ240HzMonitor.2026-05-18 at 16.54.30") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/" "1bathroomfirstfloor" "1bathroomfirstfloor") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1FoodShelf.20260827_183930/" "IMG_20261030_195514" "IMG_20261030_183008") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/" "1jeshroom" "1BathroomUpper") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/" "0newitems" "0newitems") ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor2/1jeshroom/0newitems/" "IMG_20261030_224441" "Image 8-16-26 at 21.49")))
+  '((buffer-display-time 27390 21342 836491 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/<3>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793764209.727898-706" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" "2026-10-26_19-28-26" "2026-10-26_18-30-47")))
+  '((buffer-display-time 27390 21245 175147 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/<2>"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793764201.863577-667" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" "Screenshot 2026-10-26 at 18-05-22" "2026-10-26_18-30-47")))
+  '((buffer-display-time 27390 21170 875666 38000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "minifiles ~/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/"
+  'minifiles-buffer-mode
+  '(font-lock-mode evil-local-mode evil-collection-unimpaired-mode evil-motion-trainer-mode display-line-numbers-mode visual-line-mode drag-stuff-mode)
+  1
+  '(nil nil)
+  t
+  '(:version 1 :id "1793764152.348621-628" :anchor "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :cwd "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :branch ("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/") :focus "/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" :preview nil :replace-on-open nil :views (("/Users/jesh/PermaDownload/SharedVault/House/BigBlueHouse/floor1/1LivingRoom/1computerCabinet/" "2026-10-26_19-28-26" "2026-10-26_18-41-25")))
+  '((buffer-display-time 27409 59097 491060 282000) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  nil
+  "*chezmoi-ghostel*"
+  'ghostel-mode
+  '(corfu-mode evil-ghostel-mode evil-motion-trainer-mode drag-stuff-mode visual-line-mode display-line-numbers-mode evil-collection-unimpaired-mode evil-local-mode eldoc-mode)
+  142
+  '(142 nil)
+  nil
+  '("/Users/jesh/.local/share/chezmoi/" ((kind . term) (project-root . "~/.local/share/chezmoi/") (instance . 1)))
+  '((buffer-display-time 27415 11081 51135 0) (overwrite-mode) (truncate-lines))
+  '((mark-ring nil)))
+

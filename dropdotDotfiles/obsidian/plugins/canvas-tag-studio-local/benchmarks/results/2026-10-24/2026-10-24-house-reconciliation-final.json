@@ -1,0 +1,67 @@
+{
+  "note": "Read-only same-projection reconciliation against the live vault; no gallery rendering. Writes are blocked.",
+  "entries": 2425,
+  "deepFrozen": true,
+  "samples": [
+    {
+      "mode": "before",
+      "trial": 0,
+      "ms": 3204.800000011921,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    },
+    {
+      "mode": "after",
+      "trial": 0,
+      "ms": 30.599999964237213,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    },
+    {
+      "mode": "before",
+      "trial": 1,
+      "ms": 3159.300000011921,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    },
+    {
+      "mode": "after",
+      "trial": 1,
+      "ms": 29.600000023841858,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    },
+    {
+      "mode": "before",
+      "trial": 2,
+      "ms": 3150.100000023842,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    },
+    {
+      "mode": "after",
+      "trial": 2,
+      "ms": 33,
+      "scanned": 973,
+      "created": 0,
+      "deleted": 0,
+      "failed": 0,
+      "signature": "40aecfe7e73ef670d0c1ffbbed35e2b288023c6bb928c4ca64baa6199bc156c9"
+    }
+  ]
+}

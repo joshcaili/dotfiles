@@ -1,0 +1,10 @@
+{
+	"id": "plugin-hider",
+	"name": "Plugin Hider",
+	"version": "1.0.0",
+	"minAppVersion": "1.0.0",
+	"description": "Tag and filter installed Community plugins, and save plugin enablement profiles.",
+	"author": "Antigravity",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "regular-search/tab",
+    "commonCounts": [
+      2
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "regular-search/current",
+    "commonCounts": [
+      2
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "regular-empty/tab",
+    "commonCounts": [
+      6338
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "regular-empty/current",
+    "commonCounts": [
+      6338
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "House/tab",
+    "commonCounts": [
+      0
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "House/current",
+    "commonCounts": [
+      0
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "School|Files/tab",
+    "commonCounts": [
+      28
+    ],
+    "identicalOrderForCommonCounts": true
+  },
+  {
+    "scenario": "School|Files/current",
+    "commonCounts": [
+      28
+    ],
+    "identicalOrderForCommonCounts": true
+  }
+]

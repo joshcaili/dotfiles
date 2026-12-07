@@ -1,0 +1,62 @@
+#!/bin/sh
+
+# post-new --- Notmuch rules that run after notmuch new
+#
+# Copyright (c) 2021-2023  Protesilaos Stavrou <info@protesilaos.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+## Commentary:
+#
+# The order of those commands matters.  Maybe I will write something
+# more sophisticated in the future.
+#
+# Part of my dotfiles: <https://git.sr.ht/~protesilaos/dotfiles>.
+
+
+# remove "unread" from "replied"
+notmuch tag -unread -new -- tag:replied
+
+# tag all "new" messages "inbox" and "unread"
+notmuch tag +inbox +unread -new -- tag:new
+
+# tag my replies as "sent"
+# notmuch tag -new -unread +inbox +sent -- '(from:"*@protesilaos.com*" not to:"*@protesilaos.com*" not tag:list)'
+notmuch tag -new -unread +inbox +sent -- '(from:"*@protesilaos.com*" not to:"*@protesilaos.com*" not tag:list not tag:archived)'
+
+# This is imperfect, but add the "coach" tag to any message that
+# includes those keywords in the subject line.  The starting date is
+# the one I made the announcement:
+# <https://protesilaos.com/news/2023-01-20-emacs-linux-life-coach/>.
+# I may refine this further based on patterns I observe.
+notmuch tag +coach -- date:2023-01-20..now subject:/[Tt]utor\|[Cc]oach\|[Ll]esson/
+
+# Another "mostly okay" but not 100% correct way of identifying my
+# package-related messages.
+notmuch tag +package -- "(to:~protesilaos/*@lists.sr.ht or to:protesilaos/*noreply.github.com or to:*incoming.gitlab.com) not tag:archived not tag:list"
+
+
+# mailing lists
+## emacs
+notmuch tag -inbox +list +emacs -- from:emacs-devel@gnu.org or to:emacs-devel@gnu.org
+notmuch tag -inbox +list +emacs -- from:emacs-orgmode@gnu.org or to:emacs-orgmode@gnu.org
+notmuch tag -inbox +list +emacs -- 'to:"/*@debbugs.gnu.org*/"'
+notmuch tag -inbox +list +emacs -- from:emacs-humanities@gnu.org or to:emacs-humanities@gnu.org not to:emacs-humanities-owner@gnu.org
+
+## Others
+notmuch tag -inbox +list +notmuch -- from:notmuch@notmuchmail.org or to:notmuch@notmuchmail.org
+notmuch tag -inbox +list +sourcehut -- 'to:"/*~sircmpwn/sr.ht-discuss@lists.sr.ht*/"'
+
+# include mailing lists sent to me into the "inbox"
+notmuch tag +inbox -- '(to:"*@protesilaos.com*" tag:list)'

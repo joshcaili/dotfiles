@@ -1,0 +1,18 @@
+{
+  "cssTheme": "Mado Miniflow",
+  "enabledCssSnippets": [
+    "testcenter",
+    "videosize",
+    "CanvasEmbeds copy"
+  ],
+  "interfaceFontFamily": "JetBrains Mono,PT Mono",
+  "textFontFamily": "Brass Mono Code,JetBrains Mono NL,BM Dohyeon",
+  "showRibbon": false,
+  "accentColor": "#c7ac4d",
+  "theme": "obsidian",
+  "nativeMenus": true,
+  "showViewHeader": true,
+  "baseFontSize": 22,
+  "translucency": false,
+  "monospaceFontFamily": ""
+}

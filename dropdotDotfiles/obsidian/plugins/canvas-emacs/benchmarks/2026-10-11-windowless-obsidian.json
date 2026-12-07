@@ -1,0 +1,168 @@
+{
+  "warmOpenMs": [
+    73,
+    83,
+    82,
+    65,
+    80,
+    85,
+    85,
+    64,
+    114,
+    64,
+    80,
+    63,
+    80,
+    91,
+    75,
+    53,
+    75,
+    83,
+    83,
+    52
+  ],
+  "medianMs": 80,
+  "p95Ms": 91,
+  "phases": [
+    {
+      "save": 0,
+      "open": 63,
+      "buffer": 61,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 10,
+      "open": 62,
+      "buffer": 60,
+      "capture": null,
+      "render": 5
+    },
+    {
+      "save": 10,
+      "open": 62,
+      "buffer": 61,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 13,
+      "open": 31,
+      "buffer": 29,
+      "capture": null,
+      "render": 19
+    },
+    {
+      "save": 10,
+      "open": 62,
+      "buffer": 60,
+      "capture": null,
+      "render": 6
+    },
+    {
+      "save": 17,
+      "open": 63,
+      "buffer": 61,
+      "capture": null,
+      "render": 5
+    },
+    {
+      "save": 16,
+      "open": 60,
+      "buffer": 59,
+      "capture": null,
+      "render": 8
+    },
+    {
+      "save": 22,
+      "open": 33,
+      "buffer": 31,
+      "capture": null,
+      "render": 5
+    },
+    {
+      "save": 11,
+      "open": 93,
+      "buffer": 92,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 12,
+      "open": 33,
+      "buffer": 31,
+      "capture": null,
+      "render": 17
+    },
+    {
+      "save": 11,
+      "open": 57,
+      "buffer": 56,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 10,
+      "open": 32,
+      "buffer": 31,
+      "capture": null,
+      "render": 18
+    },
+    {
+      "save": 10,
+      "open": 61,
+      "buffer": 59,
+      "capture": null,
+      "render": 8
+    },
+    {
+      "save": 48,
+      "open": 33,
+      "buffer": 30,
+      "capture": null,
+      "render": 6
+    },
+    {
+      "save": 10,
+      "open": 56,
+      "buffer": 54,
+      "capture": null,
+      "render": 6
+    },
+    {
+      "save": 10,
+      "open": 29,
+      "buffer": 27,
+      "capture": null,
+      "render": 13
+    },
+    {
+      "save": 10,
+      "open": 56,
+      "buffer": 55,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 15,
+      "open": 61,
+      "buffer": 59,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 10,
+      "open": 61,
+      "buffer": 60,
+      "capture": null,
+      "render": 7
+    },
+    {
+      "save": 16,
+      "open": 30,
+      "buffer": 29,
+      "capture": null,
+      "render": 5
+    }
+  ]
+}

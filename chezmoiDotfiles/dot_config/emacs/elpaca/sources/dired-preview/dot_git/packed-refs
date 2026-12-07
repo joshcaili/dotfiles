@@ -1,0 +1,11 @@
+# pack-refs with: peeled fully-peeled sorted 
+090eded80f801cb4f651490cdd9a78910ef63946 refs/remotes/origin/main
+6673bb1cd3f130ecb63641ea2510b38748bfcec3 refs/tags/0.1.0
+2f0a4055f575bdecd93798155f44d935a4f2cb6b refs/tags/0.2.0
+9b3577b6d80a4202b81098814178d0394b222e4b refs/tags/0.3.0
+6caf3b15802ddcbbb89ee7278e714c3158f76d83 refs/tags/0.4.0
+5324b4a24528ce707e12907b1079bb6b36763a33 refs/tags/0.5.0
+bfbd66d95c47c99b601c0b31d165c1e35ac5993b refs/tags/0.5.1
+3d6e743eeefafa47d7bdcdf3010007c0c255ee63 refs/tags/0.5.2
+fbb47740cf7f30df29539061e84c6827210d2846 refs/tags/0.6.0
+090eded80f801cb4f651490cdd9a78910ef63946 refs/tags/0.6.1

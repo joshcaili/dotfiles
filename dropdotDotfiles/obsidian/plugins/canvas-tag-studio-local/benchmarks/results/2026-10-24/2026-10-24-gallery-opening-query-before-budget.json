@@ -1,0 +1,103 @@
+{
+  "note": "Same live-data snapshot; Node timing includes runtime/JIT and cooperative scheduling overhead, not Obsidian opening time.",
+  "entries": 2425,
+  "samples": [
+    {
+      "query": ":Tag{name:garden}",
+      "hits": 2,
+      "baselineMs": 1232.486333,
+      "syncMs": 34.223041000000194,
+      "asyncMs": 36.277667000000065,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": "foodpr",
+      "hits": 0,
+      "baselineMs": 1368.6235419999998,
+      "syncMs": 108.45424999999977,
+      "asyncMs": 128.05295800000022,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": "garden",
+      "hits": 6,
+      "baselineMs": 2142.6159999999995,
+      "syncMs": 4190.213042,
+      "asyncMs": 4814.985458000001,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": "-:Tag{name:garden}",
+      "hits": 2423,
+      "baselineMs": 1182.4223749999983,
+      "syncMs": 29.08454200000051,
+      "asyncMs": 38.62287499999911,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Entry{}",
+      "hits": 2425,
+      "baselineMs": 1123.8325830000013,
+      "syncMs": 24.41087499999776,
+      "asyncMs": 24.326209000002564,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Entry{name:*}",
+      "hits": 2425,
+      "baselineMs": 1135.4806669999998,
+      "syncMs": 26.462333000003127,
+      "asyncMs": 30.848958999999013,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": "{name:garden}",
+      "hits": 6,
+      "baselineMs": 2884.555124999999,
+      "syncMs": 5005.0847920000015,
+      "asyncMs": 5880.329125,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Tag{name:garden} or :Tag{name:bottle}",
+      "hits": 5,
+      "baselineMs": 1258.018082999999,
+      "syncMs": 30.74029199999859,
+      "asyncMs": 34.15445899999759,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Tag{name:garden} and -:Tag{name:ignore}",
+      "hits": 2,
+      "baselineMs": 1153.7242909999986,
+      "syncMs": 30.97912499999802,
+      "asyncMs": 35.7766249999986,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Entry{} -contains-> :Entry{}",
+      "hits": 101,
+      "baselineMs": 1408.6089159999974,
+      "syncMs": 3802.4234580000048,
+      "asyncMs": 4641.667957999998,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": ":Entry{} -contains*-> :Entry{}",
+      "hits": 101,
+      "baselineMs": 1534.695166999998,
+      "syncMs": 3278.719333000001,
+      "asyncMs": 4392.737332999997,
+      "identicalOrderedIds": true
+    },
+    {
+      "query": "{name:garden} or {name:bottle}",
+      "hits": 804,
+      "baselineMs": 3002.117916999996,
+      "syncMs": 5380.373667,
+      "asyncMs": 6984.498832999998,
+      "identicalOrderedIds": true
+    }
+  ],
+  "nodeQueriesCompared": 4
+}

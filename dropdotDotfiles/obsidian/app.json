@@ -1,0 +1,27 @@
+{
+  "vimMode": true,
+  "showLineNumber": true,
+  "alwaysUpdateLinks": true,
+  "showInlineTitle": false,
+  "livePreview": true,
+  "newLinkFormat": "shortest",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Storage",
+  "attachmentFolderPath": "Storage/attachments",
+  "useMarkdownLinks": true,
+  "showUnsupportedFiles": true,
+  "pdfExportSettings": {
+    "includeName": false,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "1",
+    "downscalePercent": 100
+  },
+  "tabSize": 2,
+  "promptDelete": false,
+  "autoPairMarkdown": true,
+  "userIgnoreFilters": null,
+  "readableLineLength": false,
+  "foldIndent": false,
+  "settingsPopoutWindow": false
+}

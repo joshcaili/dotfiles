@@ -1,0 +1,14 @@
+zig-out/
+.zig-cache/
+zig-pkg/
+.build/
+.ghostel-build/
+.hypothesis/
+*.dylib
+*.so
+*.elc
+ghostel-autoloads.el
+ghostel-pkg.el
+ghostel-module.*
+!ghostel-module.zig
+public/

@@ -1,0 +1,10 @@
+{
+	"id": "canvas-embed-copy",
+	"name": "Canvas Embed Copy",
+	"version": "1.0.0",
+	"minAppVersion": "1.0.0",
+	"description": "Copy multiple canvas nodes and paste them as layout-preserved embeds anywhere.",
+	"author": "Antigravity",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}

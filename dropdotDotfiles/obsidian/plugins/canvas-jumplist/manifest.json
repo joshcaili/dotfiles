@@ -1,0 +1,9 @@
+{
+  "id": "canvas-jumplist",
+  "name": "Canvas Jumplist",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Back and forward history for selected Canvas nodes, with an optional Canvas Filter integration.",
+  "author": "jesh",
+  "isDesktopOnly": false
+}

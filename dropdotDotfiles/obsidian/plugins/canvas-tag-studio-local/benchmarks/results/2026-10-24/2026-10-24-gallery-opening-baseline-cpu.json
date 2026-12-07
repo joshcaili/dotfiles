@@ -1,0 +1,342 @@
+{
+  "note": "Real Obsidian commands/renderers. rAF + timer observes a paint opportunity, not physical scanout. Settings writes suppressed. Fresh session means plugin module caches, not OS disk cache.",
+  "bundleSha256": "e1e8f5e2b23c3c0efb37be5c170c36d6826e66a30c91c834cf614509d43696bc",
+  "entries": 2425,
+  "samples": [
+    {
+      "scenario": "regular-empty",
+      "destination": "tab",
+      "trial": 0,
+      "session": "warm",
+      "stages": {
+        "onOpen": {
+          "calls": 2,
+          "syncMs": 0.4000000059604645,
+          "elapsedMs": 4.300000011920929,
+          "maxSyncMs": 0.30000001192092896
+        },
+        "setState": {
+          "calls": 1,
+          "syncMs": 0,
+          "elapsedMs": 0.4000000059604645,
+          "maxSyncMs": 0
+        },
+        "mountSearchEditor": {
+          "calls": 1,
+          "syncMs": 9.099999994039536,
+          "elapsedMs": 9.099999994039536,
+          "maxSyncMs": 9.099999994039536
+        },
+        "mountGallery": {
+          "calls": 1,
+          "syncMs": 7.4000000059604645,
+          "elapsedMs": 7.4000000059604645,
+          "maxSyncMs": 7.4000000059604645
+        },
+        "canvasRead": {
+          "calls": 108,
+          "syncMs": 0.5,
+          "elapsedMs": 136.80000001192093,
+          "maxSyncMs": 0.19999998807907104
+        },
+        "createVirtualGalleryRecord": {
+          "calls": 6337,
+          "syncMs": 2.8000000715255737,
+          "elapsedMs": 2.8000000715255737,
+          "maxSyncMs": 0.6000000238418579
+        },
+        "commitGalleryCardCatalog": {
+          "calls": 1,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 0.9000000059604645,
+          "maxSyncMs": 0.9000000059604645
+        },
+        "startVirtualGallery": {
+          "calls": 1,
+          "syncMs": 12.599999994039536,
+          "elapsedMs": 12.599999994039536,
+          "maxSyncMs": 12.599999994039536
+        },
+        "renderGallery": {
+          "calls": 1,
+          "syncMs": 7.299999982118607,
+          "elapsedMs": 227,
+          "maxSyncMs": 7.299999982118607
+        },
+        "renderTextCard": {
+          "calls": 17,
+          "syncMs": 0.9000000059604645,
+          "elapsedMs": 0.9000000059604645,
+          "maxSyncMs": 0.10000002384185791
+        },
+        "renderMinimapCard": {
+          "calls": 99,
+          "syncMs": 3.299999952316284,
+          "elapsedMs": 3.299999952316284,
+          "maxSyncMs": 0.20000001788139343
+        }
+      },
+      "events": [
+        {
+          "name": "onOpen",
+          "at": 229.59999999403954
+        },
+        {
+          "name": "setState",
+          "at": 233.90000000596046
+        },
+        {
+          "name": "onOpen",
+          "at": 234.09999999403954
+        },
+        {
+          "name": "mountSearchEditor",
+          "at": 252
+        },
+        {
+          "name": "mountGallery",
+          "at": 261.19999998807907
+        },
+        {
+          "name": "renderGallery",
+          "at": 261.30000001192093
+        },
+        {
+          "name": "startVirtualGallery",
+          "at": 475.59999999403954
+        }
+      ],
+      "longTasks": [
+        {
+          "at": 433.80000001192093,
+          "ms": 54
+        },
+        {
+          "at": 1041.0999999940395,
+          "ms": 51
+        },
+        {
+          "at": 1456.0999999940395,
+          "ms": 54
+        },
+        {
+          "at": 1546.4000000059605,
+          "ms": 61
+        },
+        {
+          "at": 1714.800000011921,
+          "ms": 77
+        },
+        {
+          "at": 1832.0999999940395,
+          "ms": 53
+        },
+        {
+          "at": 1919.800000011921,
+          "ms": 82
+        },
+        {
+          "at": 2298.5,
+          "ms": 54
+        },
+        {
+          "at": 2406.699999988079,
+          "ms": 65
+        },
+        {
+          "at": 2523.300000011921,
+          "ms": 57
+        },
+        {
+          "at": 3051.9000000059605,
+          "ms": 71
+        },
+        {
+          "at": 3203.4000000059605,
+          "ms": 63
+        },
+        {
+          "at": 3358.0999999940395,
+          "ms": 74
+        },
+        {
+          "at": 3484.9000000059605,
+          "ms": 65
+        },
+        {
+          "at": 4382.4000000059605,
+          "ms": 62
+        },
+        {
+          "at": 4494.5,
+          "ms": 58
+        },
+        {
+          "at": 4994.4000000059605,
+          "ms": 67
+        },
+        {
+          "at": 5112.199999988079,
+          "ms": 63
+        },
+        {
+          "at": 5594.300000011921,
+          "ms": 59
+        }
+      ],
+      "commandPromiseMs": 242.09999999403954,
+      "shellMs": 269,
+      "firstCardsMs": 502.40000000596046,
+      "viewportMs": 1438.199999988079,
+      "settledMs": 6075.4000000059605,
+      "records": 6337,
+      "width": 956,
+      "virtualStats": {
+        "mounts": 116,
+        "cacheHits": 8,
+        "updates": 49,
+        "maxMounted": 104,
+        "layoutMs": 1391.0000002086163,
+        "maxLayoutSliceMs": 8.799999982118607
+      },
+      "signature": "92127888972b4ecf1e4796ca7065b374da9d75dcb4f26e84e8a6bfe9581362f9",
+      "orderSignature": "db289c4fc7f78ebdafea691196c30b29c684c0244011d75af4ad0a9ca5fe9db0",
+      "cpuTop": [
+        [
+          "(program) (:0)",
+          1873.4979999999998
+        ],
+        [
+          "(idle) (:0)",
+          1065.1639999999984
+        ],
+        [
+          "place (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56262)",
+          867.7979999999989
+        ],
+        [
+          "getBoundingClientRect (:0)",
+          801.0389999999987
+        ],
+        [
+          "contains (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56283)",
+          477.2509999999996
+        ],
+        [
+          "measureNaturalHeight (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:64740)",
+          337.78399999999976
+        ],
+        [
+          "slice (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:56571)",
+          117.05700000000002
+        ],
+        [
+          "(garbage collector) (:0)",
+          108.453
+        ],
+        [
+          "hb (app://obsidian.md/app.js:198)",
+          69.89500000000001
+        ],
+        [
+          "exports.run (/Users/jesh/PermaDownload/SharedVault/.obsidian/plugins/canvas-filter/benchmarks/gallery-opening-obsidian.cjs:7)",
+          32.37200000000001
+        ],
+        [
+          "appendChild (:0)",
+          28.121999999999993
+        ],
+        [
+          " (app://obsidian.md/enhance.js:1)",
+          23.939000000000004
+        ],
+        [
+          "u (app://obsidian.md/app.js:1)",
+          21.791000000000004
+        ],
+        [
+          "renderGallery (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:64401)",
+          21.271000000000004
+        ],
+        [
+          "parseFromString (:0)",
+          18.996000000000002
+        ],
+        [
+          "normalizeGalleryPath2 (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:26573)",
+          17.506999999999998
+        ],
+        [
+          "querySelectorAll (:0)",
+          17.16
+        ],
+        [
+          "t (app://obsidian.md/app.js:2)",
+          13.703000000000003
+        ],
+        [
+          "querySelector (:0)",
+          11.389
+        ],
+        [
+          "update (node:internal/crypto/hash:146)",
+          9.793000000000001
+        ],
+        [
+          "Zve (app://obsidian.md/app.js:15)",
+          7.657
+        ],
+        [
+          "HCe (app://obsidian.md/app.js:23)",
+          7.25
+        ],
+        [
+          "setAttribute (:0)",
+          6.332999999999999
+        ],
+        [
+          "sendSync (:0)",
+          6.2540000000000004
+        ],
+        [
+          " (/Users/jesh/PermaDownload/SharedVault/.obsidian/plugins/canvas-filter/benchmarks/gallery-opening-obsidian.cjs:98)",
+          6.229
+        ],
+        [
+          "Qwe (app://obsidian.md/app.js:22)",
+          6.195
+        ],
+        [
+          " (/Users/jesh/PermaDownload/SharedVault/.obsidian/plugins/canvas-filter/benchmarks/gallery-opening-obsidian.cjs:32)",
+          5.494
+        ],
+        [
+          "utf8Slice (:0)",
+          5.323
+        ],
+        [
+          " (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fvideo-paster?id=video-paster:424)",
+          5.207000000000001
+        ],
+        [
+          "get gallerySettings (app://obsidian.md/_plugin/603a0b057095ceb7/.obsidian%2Fplugins%2Fcanvas-filter?id=canvas-filter:63398)",
+          5.206999999999999
+        ]
+      ],
+      "maxFrameGapMs": 239.121999988085
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "regular-empty/tab",
+      "count": 1,
+      "records": 6337,
+      "firstMedianMs": 502.40000000596046,
+      "firstP95Ms": 502.40000000596046,
+      "viewportMedianMs": 1438.199999988079,
+      "settledMedianMs": 6075.4000000059605,
+      "maxTaskMs": 82,
+      "maxFrameGapMs": 239.121999988085
+    }
+  ]
+}

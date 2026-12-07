@@ -1,0 +1,10 @@
+{
+  "id": "dalfred-drop-down",
+  "name": "dAlfred drop down",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Alfred-style shortcuts (Cmd+1-9) for drop down menus and command palettes.",
+  "author": "Antigravity",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

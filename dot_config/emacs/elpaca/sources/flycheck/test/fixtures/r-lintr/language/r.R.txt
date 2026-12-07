@@ -1,3 +1,0 @@
-r.R:7:6: error: [error] unexpected end of input
-    b
-     ^

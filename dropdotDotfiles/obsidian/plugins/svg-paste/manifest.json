@@ -1,0 +1,9 @@
+{
+  "id": "svg-paste",
+  "name": "SVG Paste",
+  "version": "1.0.0",
+  "minAppVersion": "1.14.4",
+  "description": "Paste raw SVG as image attachments in Markdown notes and Canvas text cards.",
+  "author": "SVG Paste contributors",
+  "isDesktopOnly": true
+}

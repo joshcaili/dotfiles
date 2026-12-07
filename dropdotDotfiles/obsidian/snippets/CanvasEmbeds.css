@@ -1,0 +1,21 @@
+/* Give embedded notes inside Canvas text cards a visible frame */
+.canvas-node .markdown-embed,
+.canvas-node .internal-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  padding: 8px 10px;
+  margin: 4px 0;
+}
+
+/* Remove the extra default spacing around the embedded content */
+.canvas-node .markdown-embed-content {
+  padding: 0;
+}
+
+/* Optional: subtly distinguish nested embeds */
+.canvas-node .markdown-embed .markdown-embed {
+  background: var(--background-primary);
+  border-left-color: var(--text-muted);
+}

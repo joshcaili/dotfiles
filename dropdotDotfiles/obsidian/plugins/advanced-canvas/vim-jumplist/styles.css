@@ -1,0 +1,75 @@
+.vjl {
+  padding: 6px 4px;
+  font-size: var(--font-ui-small);
+}
+
+.vjl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: var(--font-semibold);
+  padding: 2px 6px 8px;
+}
+
+.vjl-clear {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.vjl-empty {
+  color: var(--text-muted);
+  padding: 8px 6px;
+}
+
+.vjl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.vjl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.vjl-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.vjl-current {
+  background: var(--background-modifier-active-hover, var(--background-secondary-alt));
+}
+
+.vjl-num {
+  min-width: 1.4em;
+  text-align: right;
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.vjl-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vjl-loc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.vjl-here {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.vjl-here:hover {
+  background: transparent;
+}

@@ -1,0 +1,22 @@
+{
+  "note": "Same live vault and fixed fixture clock; isolated source collector and dense packer, no user tabs/settings/DB changed.",
+  "samples": [
+    {
+      "mode": "before",
+      "records": 6338,
+      "orderedRecords": "a3e5489263330844f964ce8c4d2ef8ec0083326852656f5e5d2a63805831857b",
+      "sizes": "efd92cf0f71eeec33a647bb01d6af1285385317e9ea155cd2c088f15e15074cd",
+      "rectangles": "1734db7677469ff6346e99197ea30c32870240e8dea077906ec6181cc9ab78a9",
+      "height": 843409
+    },
+    {
+      "mode": "after",
+      "records": 6338,
+      "orderedRecords": "a3e5489263330844f964ce8c4d2ef8ec0083326852656f5e5d2a63805831857b",
+      "sizes": "efd92cf0f71eeec33a647bb01d6af1285385317e9ea155cd2c088f15e15074cd",
+      "rectangles": "1734db7677469ff6346e99197ea30c32870240e8dea077906ec6181cc9ab78a9",
+      "height": 843409
+    }
+  ],
+  "identical": true
+}
